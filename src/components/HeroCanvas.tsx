@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { canUse3D } from "@/lib/webgl";
 
 const WORDS = [
   "Hello", "Привет", "Привіт", "שלום", "مرحبا", "Hola", "Bonjour", "Hallo", "Ciao", "Olá",
@@ -13,17 +14,54 @@ interface Star { x: number; y: number; r: number; p: number }
 interface Pulse { from: Word; to: Word; born: number }
 
 /**
- * Hero animation: "hello" in many languages orbiting a glowing core, with translation pulses
- * travelling from one word through the core to another. Pauses when the tab is hidden and
- * draws a single still frame when the user prefers reduced motion.
+ * Hero animation. Where WebGL is available it loads the 3D globe (src/three/hero.ts); otherwise it
+ * draws a flat version: "hello" in many languages orbiting a glowing core, with translation
+ * pulses travelling between words. Both pause when hidden and respect reduced motion.
  */
 export function HeroCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cv = ref.current;
-    const ctx = cv?.getContext("2d");
-    if (!cv || !ctx) return;
+    if (!cv) return;
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
+    const flat = (canvas: HTMLCanvasElement) => {
+      if (!cancelled) cleanup = runFlat(canvas);
+    };
+    if (canUse3D()) {
+      import("@/three/hero")
+        .then(({ mountHero }) => {
+          if (cancelled) return;
+          try {
+            cleanup = mountHero(cv, {
+              words: WORDS,
+              font: getComputedStyle(document.body).fontFamily,
+              rtl: document.documentElement.dir === "rtl",
+            });
+          } catch {
+            // WebGL refused after all: this canvas is spent, so draw the flat version on a fresh one
+            const fresh = cv.cloneNode() as HTMLCanvasElement;
+            cv.replaceWith(fresh);
+            flat(fresh);
+          }
+        })
+        .catch(() => flat(cv));
+    } else flat(cv);
+    return () => {
+      cancelled = true;
+      cleanup?.();
+    };
+  }, []);
+
+  return <canvas id="sky" ref={ref} aria-hidden="true" />;
+}
+
+/** Flat 2D version for devices without WebGL or with reduced motion turned on. */
+function runFlat(cv: HTMLCanvasElement): (() => void) | undefined {
+  {
+    const ctx = cv.getContext("2d");
+    if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const font = getComputedStyle(document.body).fontFamily;
@@ -164,7 +202,5 @@ export function HeroCanvas() {
       window.removeEventListener("resize", onResize);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
-
-  return <canvas id="sky" ref={ref} aria-hidden="true" />;
+  }
 }
