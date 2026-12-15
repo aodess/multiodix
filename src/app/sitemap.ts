@@ -13,6 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entries.push({ url: `${SITE_URL}${localePath(l, page)}` });
     }
   }
-  entries.push({ url: `${SITE_URL}/chuyou/privacy/` }, { url: `${SITE_URL}/worldtalk/privacy/` });
+  entries.push({ url: `${SITE_URL}/chuyou/privacy/` }, { url: `${SITE_URL}/worldtalk/privacy/` }, { url: `${SITE_URL}/dzvin/privacy/` });
   return entries;
 }
