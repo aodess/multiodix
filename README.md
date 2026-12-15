@@ -1,9 +1,21 @@
 # Multiodix website
 
-The company website of **Multiodix**: our apps, the technology behind them, and their privacy policies.
+The company website of **Multiodix**, live at **[multiodix.com](https://multiodix.com)**: our apps, landing pages and Telegram bots, the technology behind them, and the apps' privacy policies.
 
-- **CHUYOU**: live speech translation in your headphones (iPhone).
-- **WorldTalk**: voice conversations between people who speak different languages.
+Multiodix builds mobile apps for iPhone and Android, web services, landing pages and Telegram bots, working with AI-assisted development (vibe coding).
+
+### Apps
+
+- **CHUYOU**: live speech translation in your headphones (iPhone, App Store).
+- **WorldTalk**: voice conversations between people who speak different languages (iPhone, App Store).
+- **DZVIN**: phone calls with live translation (iPhone, in testing).
+- **CHUYOU Ride**: an intercom for two through any headphones, no mobile network needed (iPhone, in testing).
+
+### Also on the site
+
+- **Landing pages**: a carousel of multilingual sites we built. Each opens in the visitor's language, or in English when that language is missing.
+- **Telegram bots**: a carousel of our bots, with links that open them in Telegram.
+- Official App Store and Google Play badges on every app.
 
 ## Stack
 
@@ -33,10 +45,10 @@ src/
     sitemap.ts     sitemap with every page in every language
     globals.css
   components/      page sections, header, footer, animations
-  content/         app data, official Google-data text, policy texts
+  content/         app data, landing pages and bots (showcase.ts), official Google-data text, policy texts
   lib/             i18n, metadata and site settings
   locales/         one JSON file per language
-public/            icons and images
+public/            icons, images, store badges
 ```
 
 ## Develop
