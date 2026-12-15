@@ -161,10 +161,3 @@ footer.bot a{color:var(--muted)}
   .hero .wrap{padding:0 0 70px}
   .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,12,0) 30%,rgba(6,7,12,.88) 50%,var(--bg) 70%)}
 }
-/* 3D phone stage: the CSS phone shows first, the WebGL phone replaces it when ready */
-.phone-stage{position:relative;width:min(460px,94vw);aspect-ratio:4/5;margin:0 auto;display:grid;place-items:center}
-.phone-stage .phone{height:88%;width:auto;margin:0}
-.phone-stage .phone3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease;pointer-events:none}
-.phone-stage.is-3d .phone3d{opacity:1}
-.phone-stage.is-3d .phone{opacity:0;transition:opacity .5s ease}
-@media (max-width:860px){.phone-stage{width:min(420px,96vw)}}

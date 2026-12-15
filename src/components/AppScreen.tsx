@@ -1,18 +1,12 @@
 import type { AppId } from "@/content/apps";
 import { asset } from "@/lib/site";
-import { PhoneStage } from "./PhoneStage";
 
-/**
- * Phone for an app page: a 3D phone with the app's screen running on it, and a pure-CSS phone
- * underneath that shows straight away and stays where WebGL is not available.
- */
+/** Animated phone screen for an app page. Pure CSS animation, no video download. */
 export function AppScreen({ app }: { app: AppId }) {
   return (
-    <PhoneStage app={app} iconUrl={asset(`/img/${app}.png`)}>
-      <div className="phone reveal" aria-hidden="true">
-        <div className={`screen screen-${app}`}>{app === "chuyou" ? <ChuyouScreen /> : <WorldTalkScreen />}</div>
-      </div>
-    </PhoneStage>
+    <div className="phone reveal" aria-hidden="true">
+      <div className={`screen screen-${app}`}>{app === "chuyou" ? <ChuyouScreen /> : <WorldTalkScreen />}</div>
+    </div>
   );
 }
 
