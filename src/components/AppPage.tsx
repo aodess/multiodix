@@ -1,0 +1,57 @@
+import { getApp, type AppId } from "@/content/apps";
+import { OfficialGoogleSection } from "@/content/official";
+import { getTranslator, type Locale } from "@/lib/i18n";
+import { asset } from "@/lib/site";
+import { AppScreen } from "./AppScreen";
+import { Effects } from "./Effects";
+import { SiteFooter } from "./SiteFooter";
+import { SiteHeader } from "./SiteHeader";
+
+export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
+  const t = getTranslator(locale);
+  const app = getApp(id);
+  return (
+    <>
+      <SiteHeader locale={locale} t={t} path={`/${id}/`} />
+      <main className={`wrap page page-${id}`}>
+        <div className="split">
+          <div className="reveal">
+            <img className="app-icon" src={asset(app.icon)} alt={app.name} width={84} height={84} />
+            <p className="app-name">{app.name}</p>
+            <h1 className="grad">{t(app.keys.h1)}</h1>
+            <p className="lead">{t(app.keys.desc)}</p>
+            <a className="btn" href={app.storeUrl}>{t("btn.download")}</a>
+          </div>
+          <AppScreen app={id} />
+        </div>
+
+        <h2>{t("app.how")}</h2>
+        <ol className="steps">
+          {app.keys.steps.map((k) => (
+            <li key={k} className="reveal">{t(k)}</li>
+          ))}
+        </ol>
+
+        <h2>{t("app.stack")}</h2>
+        <div className="stack reveal">
+          {app.stack.map((s) => (
+            <span key={s}>{s}</span>
+          ))}
+        </div>
+
+        <h2>{t("app.google")}</h2>
+        <div className="official reveal" lang="en" dir="ltr">
+          {locale !== "en" && <p className="note" lang={locale} dir="auto">{t("app.official")}</p>}
+          <OfficialGoogleSection app={id} />
+          <p className="more-links">
+            {app.links.map((l) => (
+              <a key={l.href} href={l.href}>{l.label}</a>
+            ))}
+          </p>
+        </div>
+      </main>
+      <SiteFooter t={t} />
+      <Effects />
+    </>
+  );
+}
