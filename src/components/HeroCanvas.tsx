@@ -44,9 +44,9 @@ export function HeroCanvas() {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       const wide = W > 860;
       const rtl = document.documentElement.dir === "rtl";
-      cx = wide ? (rtl ? W * 0.28 : W * 0.72) : W * 0.5;
-      cy = wide ? H * 0.5 : H * 0.36;
-      R = Math.min(wide ? W * 0.3 : W * 0.46, H * 0.42);
+      cx = wide ? (rtl ? W * 0.27 : W * 0.73) : W * 0.5;
+      cy = wide ? H * 0.5 : H * 0.27;
+      R = wide ? Math.min(W * 0.27, H * 0.42) : Math.min(W * 0.44, H * 0.24);
       stars = Array.from({ length: Math.round((W * H) / 5200) }, () => ({
         x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.2, p: Math.random() * 6.28,
       }));

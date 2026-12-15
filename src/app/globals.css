@@ -39,8 +39,8 @@ h1.title{font-size:clamp(36px,7vw,76px);line-height:1.04;letter-spacing:-1.5px;m
 /* sections */
 section.block{padding:100px 0;position:relative}
 h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.8px;margin-bottom:40px;font-weight:800}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
 /* app cards */
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
 .app{position:relative;border-radius:var(--radius);padding:30px;background:var(--card);border:1px solid var(--line);overflow:hidden;isolation:isolate;transition:transform .35s,border-color .35s}
@@ -100,7 +100,7 @@ footer.bot a{color:var(--muted)}
 .legal p,.legal li{color:#c9cfdc;margin:8px 0}
 .legal ul,.legal ol{padding-inline-start:22px}
 .legal a{color:#9fb0ff}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 
 /* --- app pages --- */
 .app-icon{border-radius:20px;display:block}
@@ -146,3 +146,18 @@ footer.bot a{color:var(--muted)}
 .scr-wt .mic img{border-radius:16px}
 @keyframes mx-mic{0%,100%{box-shadow:0 0 0 0 #c6f2dc55}50%{box-shadow:0 0 0 16px #c6f2dc00}}
 @media (prefers-reduced-motion:reduce){.scr-wt .bubble,.scr-chuyou .lines b{opacity:1}.scr-chuyou .rings span{display:none}}
+
+/* hero: keep the headline clear of the animation on wide screens */
+@media (min-width:861px){
+  h1.title{max-width:640px;font-size:clamp(40px,5.4vw,70px)}
+  .sub{max-width:560px}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,rgba(6,7,12,.82) 34%,rgba(6,7,12,0) 56%)}
+  [dir=rtl] .hero::before{background:linear-gradient(270deg,var(--bg) 0%,rgba(6,7,12,.82) 34%,rgba(6,7,12,0) 56%)}
+}
+
+/* hero on phones: animation on top, text below it */
+@media (max-width:860px){
+  .hero{align-items:flex-end}
+  .hero .wrap{padding:0 0 70px}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,12,0) 30%,rgba(6,7,12,.88) 50%,var(--bg) 70%)}
+}
