@@ -69,5 +69,9 @@
  "demo.note": "Demo cu date de exemplu",
  "btn.preview": "Previzualizare",
  "btn.open_tg": "Deschide în Telegram",
- "btn.close": "Închide"
+ "btn.close": "Închide",
+ "tester.email": "E-mailul tău",
+ "tester.send": "Trimite",
+ "tester.ok": "Cerere primită. Invitația va veni pe acest e-mail.",
+ "tester.err": "Trimiterea a eșuat. Încearcă mai târziu."
 }

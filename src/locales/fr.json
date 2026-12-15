@@ -69,5 +69,9 @@
  "demo.note": "Démo avec des données d'exemple",
  "btn.preview": "Aperçu",
  "btn.open_tg": "Ouvrir dans Telegram",
- "btn.close": "Fermer"
+ "btn.close": "Fermer",
+ "tester.email": "Votre e-mail",
+ "tester.send": "Envoyer",
+ "tester.ok": "Demande reçue. L'invitation sera envoyée à cet e-mail.",
+ "tester.err": "Envoi impossible. Réessayez plus tard."
 }

@@ -69,5 +69,9 @@
  "demo.note": "Örnek verilerle demo",
  "btn.preview": "Önizleme",
  "btn.open_tg": "Telegram'da aç",
- "btn.close": "Kapat"
+ "btn.close": "Kapat",
+ "tester.email": "E-postanız",
+ "tester.send": "Gönder",
+ "tester.ok": "Talep alındı. Davet bu e-postaya gönderilecek.",
+ "tester.err": "Gönderilemedi. Lütfen daha sonra tekrar deneyin."
 }

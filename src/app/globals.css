@@ -227,3 +227,9 @@ button.tile.bot{padding:22px 14px 18px}
 .stage{position:absolute;top:16px;inset-inline-end:16px;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 9px;border:1px solid}
 .stage.production{color:#7ff0c9;border-color:#45e3c855;background:#45e3c812}
 .stage.pre-production{color:#ffcfa8;border-color:#ff8a3d55;background:#ff8a3d12}
+
+/* Tester sign-up window */
+.tester-box form { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.tester-box input { flex: 1 1 200px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: inherit; font: inherit; }
+.tester-ok { margin: 14px 0; color: #5fd3a8; }
+.tester-err { width: 100%; margin: 0; color: #ff8a7a; font-size: .9em; }

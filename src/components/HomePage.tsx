@@ -1,6 +1,7 @@
 import type React from "react";
 import Link from "next/link";
-import { PROJECTS, testerMailto } from "@/content/apps";
+import { PROJECTS } from "@/content/apps";
+import { TesterForm } from "./TesterForm";
 import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, CONTACT_EMAIL } from "@/lib/site";
@@ -66,7 +67,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <Link className="btn ghost" href={localePath(locale, `/${p.page}/`)}>{t("btn.more")}</Link>
                     )}
                     {p.status === "testing" && (
-                      <a className="btn ghost tester" href={testerMailto(CONTACT_EMAIL, p.name)}>{t("btn.tester")}</a>
+                      <TesterForm app={p.id} name={p.name} lang={locale} label={t("btn.tester")} placeholder={t("tester.email")} send={t("tester.send")} ok={t("tester.ok")} err={t("tester.err")} close={t("btn.close")} />
                     )}
                   </div>
                 </article>

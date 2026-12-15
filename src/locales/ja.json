@@ -69,5 +69,9 @@
  "demo.note": "サンプルデータによるデモ",
  "btn.preview": "プレビュー",
  "btn.open_tg": "Telegram で開く",
- "btn.close": "閉じる"
+ "btn.close": "閉じる",
+ "tester.email": "メールアドレス",
+ "tester.send": "送信",
+ "tester.ok": "申し込みを受け付けました。招待はこのメールに届きます。",
+ "tester.err": "送信できませんでした。後でもう一度お試しください。"
 }

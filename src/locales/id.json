@@ -69,5 +69,9 @@
  "demo.note": "Demo dengan data contoh",
  "btn.preview": "Pratinjau",
  "btn.open_tg": "Buka di Telegram",
- "btn.close": "Tutup"
+ "btn.close": "Tutup",
+ "tester.email": "Email Anda",
+ "tester.send": "Kirim",
+ "tester.ok": "Permintaan diterima. Undangan akan dikirim ke email ini.",
+ "tester.err": "Gagal mengirim. Coba lagi nanti."
 }

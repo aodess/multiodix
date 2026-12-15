@@ -69,5 +69,9 @@
  "demo.note": "Demo met voorbeeldgegevens",
  "btn.preview": "Voorbeeld",
  "btn.open_tg": "Openen in Telegram",
- "btn.close": "Sluiten"
+ "btn.close": "Sluiten",
+ "tester.email": "Je e-mail",
+ "tester.send": "Versturen",
+ "tester.ok": "Aanvraag ontvangen. De uitnodiging komt naar dit e-mailadres.",
+ "tester.err": "Versturen mislukt. Probeer het later opnieuw."
 }

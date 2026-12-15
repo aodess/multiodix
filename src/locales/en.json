@@ -69,5 +69,9 @@
  "demo.note": "Demo with sample data",
  "btn.preview": "Preview",
  "btn.open_tg": "Open in Telegram",
- "btn.close": "Close"
+ "btn.close": "Close",
+ "tester.email": "Your email",
+ "tester.send": "Send",
+ "tester.ok": "Request received. We will send the invitation to this email.",
+ "tester.err": "Could not send. Please try again later."
 }
