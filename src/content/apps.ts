@@ -32,6 +32,7 @@ export const APPS: AppInfo[] = [
     name: "CHUYOU",
     icon: "/img/chuyou.png",
     storeUrl: "https://apps.apple.com/app/id6840530989",
+    promo: { src: "/video/chuyou-promo.mp4", poster: "/video/chuyou-promo.jpg" },
     chips: ["iPhone", "AirPods", "Swift", "Gemini"],
     stack: [
       "Swift", "SwiftUI", "AVFoundation", "Apple Speech & Translation", "Core ML",
