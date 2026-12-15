@@ -1,0 +1,45 @@
+import { type Locale, type Translate } from "@/lib/i18n";
+import { asset } from "@/lib/site";
+
+/**
+ * Official App Store and Google Play badges.
+ * A missing link shows the badge dimmed with a "Coming soon" label.
+ */
+export function StoreBadges({
+  locale,
+  t,
+  appStore,
+  googlePlay,
+}: {
+  locale: Locale;
+  t: Translate;
+  appStore?: string;
+  googlePlay?: string;
+}) {
+  const play = asset(`/badges/google-play-${locale}.png`);
+  const apple = asset("/badges/app-store.svg");
+  return (
+    <div className="stores">
+      {appStore ? (
+        <a className="store" href={appStore} aria-label={t("btn.download")}>
+          <img src={apple} alt={t("btn.download")} height={44} />
+        </a>
+      ) : (
+        <span className="store soon" title={t("badge.soon")}>
+          <img src={apple} alt={t("btn.download")} height={44} />
+          <em>{t("badge.soon")}</em>
+        </span>
+      )}
+      {googlePlay ? (
+        <a className="store" href={googlePlay} aria-label={t("btn.gp")}>
+          <img src={play} alt={t("btn.gp")} height={44} />
+        </a>
+      ) : (
+        <span className="store soon" title={t("badge.soon")}>
+          <img src={play} alt={t("btn.gp")} height={44} />
+          <em>{t("badge.soon")}</em>
+        </span>
+      )}
+    </div>
+  );
+}

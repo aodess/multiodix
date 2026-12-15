@@ -48,5 +48,21 @@
  "ride.tag": "イヤホンで使う二人用インカム",
  "ride.desc": "スマホ2台とイヤホンが、一緒に走るためのインカムになります。モバイル通信は不要です。",
  "badge.testing": "テスト中",
- "btn.tester": "テスターになる"
+ "btn.tester": "テスターになる",
+ "landings.title": "ランディングページ",
+ "bots.title": "Telegram ボット",
+ "badge.soon": "近日公開",
+ "badge.private": "非公開",
+ "l.barbara": "ペタク・ティクバのビューティーサロン",
+ "l.massage": "プロのマッサージ、15年以上",
+ "l.pauza": "ネゲヴ砂漠の秘密のオアシス",
+ "l.sugarmommy": "男性向けギフトブーケ",
+ "b.mc": "AI ラベルとメタデータを削除",
+ "b.mcs": "透かしなしの動画",
+ "b.games": "カップル向けゲーム 18+",
+ "b.reels": "Reels へのいいねとコメント",
+ "b.bloggers": "ブロガーのストーリー広告",
+ "b.crypto": "自動暗号資産トレード",
+ "b.zigzug": "カップル同士の出会い 18+",
+ "btn.gp": "Google Play で手に入れよう"
 }

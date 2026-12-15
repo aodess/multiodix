@@ -48,5 +48,21 @@
  "ride.tag": "이어폰으로 쓰는 2인용 인터컴",
  "ride.desc": "휴대폰 두 대와 이어폰이 함께 달리기 위한 인터컴이 됩니다. 모바일 네트워크가 필요 없습니다.",
  "badge.testing": "테스트 중",
- "btn.tester": "테스터 되기"
+ "btn.tester": "테스터 되기",
+ "landings.title": "우리의 랜딩 페이지",
+ "bots.title": "우리의 텔레그램 봇",
+ "badge.soon": "출시 예정",
+ "badge.private": "비공개",
+ "l.barbara": "페타티크바의 뷰티 살롱",
+ "l.massage": "전문 마사지, 15년 이상",
+ "l.pauza": "네게브 사막의 비밀 오아시스",
+ "l.sugarmommy": "남성용 선물 꽃다발",
+ "b.mc": "AI 라벨과 메타데이터 제거",
+ "b.mcs": "워터마크 없는 영상",
+ "b.games": "커플을 위한 게임 18+",
+ "b.reels": "Reels 좋아요와 댓글",
+ "b.bloggers": "블로거 스토리 광고",
+ "b.crypto": "자동 암호화폐 거래",
+ "b.zigzug": "커플이 커플을 찾는 곳 18+",
+ "btn.gp": "Google Play에서 받기"
 }

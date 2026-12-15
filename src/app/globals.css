@@ -177,3 +177,33 @@ footer.bot a{color:var(--muted)}
   .hero .wrap{padding:0 0 70px}
   .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,12,0) 30%,rgba(6,7,12,.88) 50%,var(--bg) 70%)}
 }
+
+/* Store badges */
+.stores{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+.page .stores{margin-top:30px}
+.store{position:relative;display:inline-flex;border-radius:10px;transition:transform .25s,box-shadow .25s}
+.store img{height:44px;width:auto;display:block}
+a.store:hover{transform:translateY(-2px);box-shadow:0 8px 26px #4f6bff40}
+.store.soon img{opacity:.45;filter:grayscale(.6)}
+.store.soon em{position:absolute;top:-9px;inset-inline-end:-6px;font-style:normal;font-size:11px;font-weight:700;color:#06070c;background:var(--a3);border-radius:999px;padding:2px 8px;white-space:nowrap}
+
+/* Carousels: landings and bots */
+.carousel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.carousel::-webkit-scrollbar{height:6px}
+.carousel::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:6px}
+.tile{position:relative;flex:0 0 clamp(220px,26vw,280px);aspect-ratio:1;border-radius:var(--radius);overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);text-decoration:none;color:var(--text);background:var(--card);transition:transform .35s,border-color .35s,box-shadow .35s}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#06070ce6)}
+.tile .cap{position:absolute;inset:auto 0 0;z-index:1;padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.tile .cap b{font-size:19px}
+.tile .cap small{color:#c9cfdc;font-size:14px;line-height:1.35}
+.tile:hover{transform:translateY(-4px);border-color:#ffffff33;box-shadow:0 16px 44px #0009}
+.tile:hover img{transform:scale(1.05)}
+.carousel.bots .tile{flex-basis:clamp(170px,18vw,210px)}
+.tile.bot{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 14px 18px;background:linear-gradient(160deg,#141a2b,#0d1019)}
+.tile.bot img{position:static;width:112px;height:112px;border-radius:50%;box-shadow:0 10px 30px #0009,0 0 0 3px #ffffff14}
+.tile.bot::after{display:none}
+.tile.bot .cap{position:static;padding:14px 0 0;align-items:center}
+.tile.bot .cap b{font-size:17px}
+.tile.bot .badge{top:10px;inset-inline-end:10px;font-size:10px;padding:3px 8px}
+.tile .badge{z-index:2}

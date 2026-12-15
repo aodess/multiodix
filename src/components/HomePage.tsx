@@ -1,6 +1,7 @@
 import type React from "react";
 import Link from "next/link";
 import { PROJECTS, testerMailto } from "@/content/apps";
+import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, CONTACT_EMAIL } from "@/lib/site";
 import { Effects } from "./Effects";
@@ -8,6 +9,7 @@ import { FeatureIcon } from "./FeatureIcon";
 import { HeroCanvas } from "./HeroCanvas";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
+import { StoreBadges } from "./StoreBadges";
 
 const FEATURES: { icon: "rt" | "dev" | "priv" | "lang"; title: MessageKey; text: MessageKey }[] = [
   { icon: "rt", title: "tech.rt.t", text: "tech.rt.d" },
@@ -58,16 +60,51 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <span key={c} className="chip">{c}</span>
                     ))}
                   </div>
+                  <StoreBadges locale={locale} t={t} appStore={p.storeUrl} googlePlay={p.playUrl} />
                   <div className="actions">
                     {p.page && (
                       <Link className="btn ghost" href={localePath(locale, `/${p.page}/`)}>{t("btn.more")}</Link>
                     )}
-                    {p.storeUrl && <a className="btn ghost" href={p.storeUrl}>{t("btn.store")}</a>}
                     {p.status === "testing" && (
                       <a className="btn ghost tester" href={testerMailto(CONTACT_EMAIL, p.name)}>{t("btn.tester")}</a>
                     )}
                   </div>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="block" id="landings">
+          <div className="wrap">
+            <h2 className="sec reveal">{t("landings.title")}</h2>
+            <div className="carousel reveal">
+              {LANDINGS.map((l) => (
+                <a key={l.id} className="tile" href={landingUrl(l, locale)} target="_blank" rel="noopener">
+                  <img src={asset(l.img)} alt={l.name} width={320} height={320} loading="lazy" />
+                  <span className="cap">
+                    <b>{l.name}</b>
+                    <small>{t(l.desc)}</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="block" id="bots">
+          <div className="wrap">
+            <h2 className="sec reveal">{t("bots.title")}</h2>
+            <div className="carousel bots reveal">
+              {BOTS.map((b) => (
+                <a key={b.id} className="tile bot" href={`https://t.me/${b.user}`} target="_blank" rel="noopener">
+                  {b.closed && <span className="badge">{t("badge.private")}</span>}
+                  <img src={asset(b.img)} alt={b.name} width={160} height={160} loading="lazy" />
+                  <span className="cap">
+                    <b>{b.name}</b>
+                    <small>{t(b.desc)}</small>
+                  </span>
+                </a>
               ))}
             </div>
           </div>

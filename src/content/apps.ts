@@ -7,6 +7,8 @@ export interface AppInfo {
   name: string;
   icon: string;
   storeUrl: string;
+  /** Google Play page; without it the Google Play badge shows "Coming soon". */
+  playUrl?: string;
   /** Short platform and technology tags on the home page card. */
   chips: string[];
   /** Full technology stack on the app page. */
@@ -91,6 +93,7 @@ export interface ProjectCard {
   /** App with its own page on this site. */
   page?: AppId;
   storeUrl?: string;
+  playUrl?: string;
   /** Accent glow of the card. */
   glow: string;
 }
@@ -106,6 +109,7 @@ export const PROJECTS: ProjectCard[] = [
     desc: a.keys.desc,
     page: a.id,
     storeUrl: a.storeUrl,
+    playUrl: a.playUrl,
     glow: a.id === "chuyou" ? "#1238ffaa" : "#3fae8a99",
   })),
   {

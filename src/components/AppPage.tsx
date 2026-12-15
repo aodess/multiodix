@@ -3,6 +3,7 @@ import { OfficialGoogleSection } from "@/content/official";
 import { getTranslator, type Locale } from "@/lib/i18n";
 import { asset } from "@/lib/site";
 import { AppScreen } from "./AppScreen";
+import { StoreBadges } from "./StoreBadges";
 import { Effects } from "./Effects";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -20,7 +21,7 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
             <p className="app-name">{app.name}</p>
             <h1 className="grad">{t(app.keys.h1)}</h1>
             <p className="lead">{t(app.keys.desc)}</p>
-            <a className="btn" href={app.storeUrl}>{t("btn.download")}</a>
+            <StoreBadges locale={locale} t={t} appStore={app.storeUrl} googlePlay={app.playUrl} />
           </div>
           <AppScreen app={id} />
         </div>
