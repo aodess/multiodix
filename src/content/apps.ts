@@ -22,6 +22,8 @@ export interface AppInfo {
   };
   /** Extra links shown under the official section. */
   links: { label: string; href: string }[];
+  /** Optional short promo video shown under the app's first screen (files in /public). */
+  promo?: { src: string; poster: string };
 }
 
 export const APPS: AppInfo[] = [
@@ -52,6 +54,7 @@ export const APPS: AppInfo[] = [
     name: "WorldTalk",
     icon: "/img/worldtalk.png",
     storeUrl: "https://apps.apple.com/app/id6838925225",
+    promo: { src: "/video/worldtalk-promo.mp4", poster: "/video/worldtalk-promo.jpg" },
     chips: ["iPhone", "React Native", "Expo", "Gemini"],
     stack: [
       "TypeScript", "React Native", "Expo", "Expo Router", "Reanimated", "SQLite",

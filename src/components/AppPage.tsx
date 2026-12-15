@@ -26,6 +26,21 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
           <AppScreen app={id} />
         </div>
 
+        {app.promo && (
+          <video
+            className="promo reveal"
+            src={asset(app.promo.src)}
+            poster={asset(app.promo.poster)}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            aria-label={`${app.name} promo video`}
+          />
+        )}
+
         <h2>{t("app.how")}</h2>
         <ol className="steps">
           {app.keys.steps.map((k) => (

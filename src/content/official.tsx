@@ -1,3 +1,4 @@
+import { asset } from "@/lib/site";
 import Link from "next/link";
 import type { AppId } from "./apps";
 
@@ -92,6 +93,10 @@ function WorldTalk() {
       <p>
         How we handle data is described in the{" "}
         <Link href="/worldtalk/privacy/">WorldTalk Privacy Policy</Link>.
+      </p>
+      <p>
+        A short video shows this Google sign-in and consent flow step by step:{" "}
+        <a href={asset("/video/worldtalk-google-oauth-demo.mp4")}>WorldTalk Google sign-in demo</a>.
       </p>
     </>
   );
