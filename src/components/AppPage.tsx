@@ -59,6 +59,17 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
         <div className="official reveal" lang="en" dir="ltr">
           {locale !== "en" && <p className="note" lang={locale} dir="auto">{t("app.official")}</p>}
           <OfficialGoogleSection app={id} />
+          {app.demo && (
+            <video
+              className="promo demo"
+              src={asset(app.demo.src)}
+              poster={asset(app.demo.poster)}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={`${app.name} Google sign-in demo video`}
+            />
+          )}
           <p className="more-links">
             {app.links.map((l) => (
               <a key={l.href} href={l.href}>{l.label}</a>

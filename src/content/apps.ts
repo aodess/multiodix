@@ -24,6 +24,8 @@ export interface AppInfo {
   links: { label: string; href: string }[];
   /** Optional short promo video shown under the app's first screen (files in /public). */
   promo?: { src: string; poster: string };
+  /** Optional demo of the Google sign-in and consent flow, shown with sound in the Google section. */
+  demo?: { src: string; poster: string };
 }
 
 export const APPS: AppInfo[] = [
@@ -56,6 +58,7 @@ export const APPS: AppInfo[] = [
     icon: "/img/worldtalk.png",
     storeUrl: "https://apps.apple.com/app/id6838925225",
     promo: { src: "/video/worldtalk-promo.mp4", poster: "/video/worldtalk-promo.jpg" },
+    demo: { src: "/video/worldtalk-google-oauth-demo.mp4", poster: "/video/worldtalk-google-oauth-demo.jpg" },
     chips: ["iPhone", "React Native", "Expo", "Gemini"],
     stack: [
       "TypeScript", "React Native", "Expo", "Expo Router", "Reanimated", "SQLite",
