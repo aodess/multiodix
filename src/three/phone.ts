@@ -48,6 +48,7 @@ export function mountPhone(canvas: HTMLCanvasElement, opts: PhoneOptions): () =>
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envScene = new RoomEnvironment();
   scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  scene.environmentIntensity = 1.25;
   envScene.dispose?.();
   pmrem.dispose();
 
@@ -67,7 +68,7 @@ export function mountPhone(canvas: HTMLCanvasElement, opts: PhoneOptions): () =>
   phone.add(new THREE.Mesh(
     new RoundedBoxGeometry(BODY_W, BODY_H, BODY_D, 8, 0.14),
     new THREE.MeshPhysicalMaterial({
-      color: opts.app === "chuyou" ? 0x232b52 : 0x1f262d,
+      color: opts.app === "chuyou" ? 0x3a4680 : 0x3a4550,
       metalness: 0.9,
       roughness: 0.3,
       clearcoat: 1,
@@ -148,7 +149,7 @@ export function mountPhone(canvas: HTMLCanvasElement, opts: PhoneOptions): () =>
       const bw = h * aspect * 0.78 + 0.08;
       const body = new THREE.Mesh(
         new RoundedBoxGeometry(bw, 0.2, 0.05, 4, 0.024),
-        new THREE.MeshPhysicalMaterial({ color, roughness: 0.25, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1 }),
+        new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0, envMapIntensity: 0.35, toneMapped: false }),
       );
       group.add(body);
       const label = new THREE.Mesh(new THREE.PlaneGeometry(h * aspect * 0.78, h * 0.78), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
@@ -179,8 +180,8 @@ export function mountPhone(canvas: HTMLCanvasElement, opts: PhoneOptions): () =>
     camera.aspect = W / H;
     // keep the phone plus a margin in view whatever the frame's shape
     const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const needH = 2.75;
-    const needW = opts.app === "worldtalk" ? 2.5 : 1.9;
+    const needH = 2.45;
+    const needW = opts.app === "worldtalk" ? 2.35 : 1.75;
     camera.position.set(0, 0, Math.max(needH / 2 / half, needW / 2 / half / camera.aspect));
     camera.updateProjectionMatrix();
   }

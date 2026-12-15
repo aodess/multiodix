@@ -102,8 +102,8 @@ const ARC_FRAG = /* glsl */ `
   varying float vX;
   void main() {
     float d = uHead - vX;
-    float pulse = step(0.0, d) * (1.0 - smoothstep(0.0, 0.32, d));
-    float trail = step(vX, uHead) * 0.14;
+    float pulse = step(0.0, d) * (1.0 - smoothstep(0.0, 0.38, d)) * 1.6;
+    float trail = step(vX, uHead) * 0.22;
     gl_FragColor = vec4(uColor, (pulse + trail) * uFade);
   }
 `;
@@ -235,19 +235,25 @@ export function mountHero(canvas: HTMLCanvasElement, opts: HeroOptions): () => v
     new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.22, 0, -0.3)),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(0.12, 0, 0.42)),
   ];
+  // each ring gets its words spaced evenly and all of them move at the ring's speed, so they never bunch up
+  const ringSpeeds = [0.1, -0.075, 0.06];
+  const ringRadii = [1.42, 1.66, 1.9];
+  const perRing = Math.ceil(opts.words.length / 3);
   const words: OrbitWord[] = opts.words.map((w, i) => {
+    const ring = i % 3;
+    const slot = Math.floor(i / 3);
     const tex = makeTextTexture(w, opts.font);
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
-    const h = 0.13;
+    const h = 0.12;
     sprite.scale.set(h * (tex.image.width / tex.image.height), h, 1);
     root.add(sprite);
     return {
       sprite,
-      radius: 1.38 + (i % 3) * 0.24,
-      angle: (i / opts.words.length) * Math.PI * 2 + (i % 3),
-      speed: (0.09 + (i % 5) * 0.014) * (i % 2 ? 1 : -1),
-      plane: planes[i % 3],
-      height: ((i * 7) % 5 - 2) * 0.03,
+      radius: ringRadii[ring],
+      angle: (slot / perRing) * Math.PI * 2 + ring * 0.9,
+      speed: ringSpeeds[ring],
+      plane: planes[ring],
+      height: 0,
     };
   });
 
@@ -258,12 +264,12 @@ export function mountHero(canvas: HTMLCanvasElement, opts: HeroOptions): () => v
     const a = randomUnit();
     let b = randomUnit();
     for (let k = 0; k < 6 && (a.angleTo(b) < 0.45 || a.angleTo(b) > 2.0); k++) b = randomUnit();
-    const lift = 1.12 + a.angleTo(b) * 0.28;
+    const lift = 1.15 + a.angleTo(b) * 0.36;
     const mid = a.clone().add(b).normalize().multiplyScalar(lift);
     const curve = new THREE.QuadraticBezierCurve3(a.clone().multiplyScalar(1.01), mid, b.clone().multiplyScalar(1.01));
     const color = new THREE.Color(ARC_COLORS[colorIndex++ % ARC_COLORS.length]);
     const mesh = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 64, light ? 0.006 : 0.0045, 5, false),
+      new THREE.TubeGeometry(curve, 72, light ? 0.009 : 0.007, 6, false),
       new THREE.ShaderMaterial({
         vertexShader: ARC_VERT,
         fragmentShader: ARC_FRAG,
@@ -328,7 +334,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: HeroOptions): () => v
     tilt.lerp(pointer, Math.min(1, dt * 2));
     root.rotation.set(tilt.y * 0.12, tilt.x * 0.2, 0);
 
-    if (t - lastArc > (light ? 0.75 : 0.42)) {
+    if (t - lastArc > (light ? 0.55 : 0.32)) {
       lastArc = t;
       spawnArc(t);
     }
@@ -341,7 +347,7 @@ export function mountHero(canvas: HTMLCanvasElement, opts: HeroOptions): () => v
       const pingAge = age - 1.45;
       if (pingAge > 0) {
         const k = Math.min(pingAge / 0.9, 1);
-        arc.ping.scale.setScalar(0.01 + k * 0.09);
+        arc.ping.scale.setScalar(0.01 + k * 0.12);
         arc.ping.material.opacity = (1 - k) * 0.9;
       }
       if (age > 2.8) {

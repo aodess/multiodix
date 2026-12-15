@@ -67,9 +67,10 @@ export function startLoop(canvas: HTMLCanvasElement, frame: (t: number, dt: numb
 
   const tick = (now: number) => {
     if (!alive) return;
-    const dt = Math.min((now - last) / 1000, 0.1);
-    last = now;
-    frame((now - t0) / 1000, dt);
+    // rAF timestamps can be slightly earlier than performance.now() at start: clamp to zero
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.1));
+    last = Math.max(last, now);
+    frame(Math.max(0, (now - t0) / 1000), dt);
     raf = onScreen && !document.hidden && !reduce ? requestAnimationFrame(tick) : 0;
   };
   const resume = () => {
