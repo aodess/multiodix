@@ -46,7 +46,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   className={`app ${p.id} reveal`}
                   style={{ ["--glow" as string]: p.glow } as React.CSSProperties}
                 >
-                  {p.status === "testing" && <span className="badge">{t("badge.testing")}</span>}
+                  <span className={`stage ${p.stage}`}>{p.stage === "production" ? "Production" : "Pre-production"}</span>
                   <div className="head">
                     <img className="icon" src={asset(p.icon)} alt={p.name} width={68} height={68} />
                     <div>

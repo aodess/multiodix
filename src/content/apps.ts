@@ -87,6 +87,8 @@ export interface ProjectCard {
   name: string;
   icon: string;
   status: "store" | "testing";
+  /** Small stage label on the card. */
+  stage: "production" | "pre-production";
   chips: string[];
   tag: MessageKey;
   desc: MessageKey;
@@ -104,6 +106,7 @@ export const PROJECTS: ProjectCard[] = [
     name: a.name,
     icon: a.icon,
     status: "store",
+    stage: "production",
     chips: a.chips,
     tag: a.keys.tag,
     desc: a.keys.desc,
@@ -117,6 +120,7 @@ export const PROJECTS: ProjectCard[] = [
     name: "DZVIN",
     icon: "/img/dzvin.png",
     status: "testing",
+    stage: "pre-production",
     chips: ["iPhone", "Swift", "CallKit", "Gemini"],
     tag: "dzvin.tag",
     desc: "dzvin.desc",
@@ -127,6 +131,7 @@ export const PROJECTS: ProjectCard[] = [
     name: "CHUYOU Ride",
     icon: "/img/ride.png",
     status: "testing",
+    stage: "pre-production",
     chips: ["iPhone", "Swift", "AirPods", "Offline"],
     tag: "ride.tag",
     desc: "ride.desc",
