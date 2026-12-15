@@ -64,5 +64,10 @@
  "b.bloggers": "ブロガーのストーリー広告",
  "b.crypto": "自動暗号資産トレード",
  "b.zigzug": "カップル同士の出会い 18+",
- "btn.gp": "Google Play で手に入れよう"
+ "btn.gp": "Google Play で手に入れよう",
+ "b.crypto.long": "Binance の現物取引用プライベートボット。トレンドに沿ってエントリーを探し、取引ごとに取引所で保護用のストップ注文を置き、各取引を通知し、すべてを Mini App に表示します。招待制です。",
+ "demo.note": "サンプルデータによるデモ",
+ "btn.preview": "プレビュー",
+ "btn.open_tg": "Telegram で開く",
+ "btn.close": "閉じる"
 }

@@ -64,5 +64,10 @@
  "b.bloggers": "Advertenties in stories van bloggers",
  "b.crypto": "Geautomatiseerde cryptohandel",
  "b.zigzug": "Stellen zoeken stellen 18+",
- "btn.gp": "Ontdek het op Google Play"
+ "btn.gp": "Ontdek het op Google Play",
+ "b.crypto.long": "Een privébot voor spothandel op Binance. Hij zoekt instapmomenten met de trend mee, plaatst voor elke trade een beschermende stoporder op de beurs, meldt elke trade en toont alles in zijn Mini App. Alleen toegang op uitnodiging.",
+ "demo.note": "Demo met voorbeeldgegevens",
+ "btn.preview": "Voorbeeld",
+ "btn.open_tg": "Openen in Telegram",
+ "btn.close": "Sluiten"
 }

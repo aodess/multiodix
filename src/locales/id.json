@@ -64,5 +64,10 @@
  "b.bloggers": "Iklan di story blogger",
  "b.crypto": "Trading kripto otomatis",
  "b.zigzug": "Pasangan mencari pasangan 18+",
- "btn.gp": "Dapatkan di Google Play"
+ "btn.gp": "Dapatkan di Google Play",
+ "b.crypto.long": "Bot pribadi untuk perdagangan spot di Binance. Mencari titik masuk searah tren, memasang order stop pelindung di bursa untuk setiap transaksi, melaporkan setiap transaksi, dan menampilkan semuanya di Mini App-nya. Akses hanya dengan undangan.",
+ "demo.note": "Demo dengan data contoh",
+ "btn.preview": "Pratinjau",
+ "btn.open_tg": "Buka di Telegram",
+ "btn.close": "Tutup"
 }

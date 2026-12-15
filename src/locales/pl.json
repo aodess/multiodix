@@ -64,5 +64,10 @@
  "b.bloggers": "Reklama w relacjach blogerów",
  "b.crypto": "Automatyczny handel kryptowalutami",
  "b.zigzug": "Para szuka pary 18+",
- "btn.gp": "Pobierz z Google Play"
+ "btn.gp": "Pobierz z Google Play",
+ "b.crypto.long": "Prywatny bot do handlu spot na Binance. Szuka wejść zgodnie z trendem, dla każdej transakcji stawia na giełdzie ochronne zlecenie stop, informuje o każdej transakcji i pokazuje wszystko w swojej Mini App. Dostęp tylko na zaproszenie.",
+ "demo.note": "Demo z przykładowymi danymi",
+ "btn.preview": "Podgląd",
+ "btn.open_tg": "Otwórz w Telegramie",
+ "btn.close": "Zamknij"
 }

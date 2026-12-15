@@ -64,5 +64,10 @@
  "b.bloggers": "Reklama v příbězích blogerů",
  "b.crypto": "Automatické obchodování s kryptem",
  "b.zigzug": "Pár hledá pár 18+",
- "btn.gp": "Nyní na Google Play"
+ "btn.gp": "Nyní na Google Play",
+ "b.crypto.long": "Soukromý bot pro spotové obchodování na Binance. Hledá vstupy ve směru trendu, ke každému obchodu zadá na burze ochranný stop příkaz, hlásí každý obchod a vše ukazuje ve své Mini App. Přístup jen na pozvánku.",
+ "demo.note": "Ukázka se vzorovými daty",
+ "btn.preview": "Náhled",
+ "btn.open_tg": "Otevřít v Telegramu",
+ "btn.close": "Zavřít"
 }

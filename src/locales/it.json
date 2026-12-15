@@ -64,5 +64,10 @@
  "b.bloggers": "Pubblicità nelle storie dei blogger",
  "b.crypto": "Trading cripto automatico",
  "b.zigzug": "Coppie cercano coppie 18+",
- "btn.gp": "Disponibile su Google Play"
+ "btn.gp": "Disponibile su Google Play",
+ "b.crypto.long": "Un bot privato per il trading spot su Binance. Cerca ingressi seguendo il trend, piazza un ordine stop di protezione sull'exchange per ogni operazione, segnala ogni operazione e mostra tutto nella sua Mini App. Accesso solo su invito.",
+ "demo.note": "Demo con dati di esempio",
+ "btn.preview": "Anteprima",
+ "btn.open_tg": "Apri in Telegram",
+ "btn.close": "Chiudi"
 }

@@ -96,17 +96,48 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="wrap">
             <h2 className="sec reveal">{t("bots.title")}</h2>
             <div className="carousel bots reveal">
-              {BOTS.map((b) => (
-                <a key={b.id} className="tile bot" href={`https://t.me/${b.user}`} target="_blank" rel="noopener">
-                  {b.closed && <span className="badge">{t("badge.private")}</span>}
-                  <img src={asset(b.img)} alt={b.name} width={160} height={160} loading="lazy" />
-                  <span className="cap">
-                    <b>{b.name}</b>
-                    <small>{t(b.desc)}</small>
-                  </span>
-                </a>
-              ))}
+              {BOTS.map((b) => {
+                const inner = (
+                  <>
+                    {b.closed && <span className="badge">{t("badge.private")}</span>}
+                    <img src={asset(b.img)} alt={b.name} width={160} height={160} loading="lazy" />
+                    <span className="cap">
+                      <b>{b.name}</b>
+                      <small>{t(b.desc)}</small>
+                    </span>
+                  </>
+                );
+                return b.demo ? (
+                  <button key={b.id} type="button" className="tile bot" popoverTarget={`preview-${b.id}`}>
+                    {inner}
+                  </button>
+                ) : (
+                  <a key={b.id} className="tile bot" href={`https://t.me/${b.user}`} target="_blank" rel="noopener">
+                    {inner}
+                  </a>
+                );
+              })}
             </div>
+            {BOTS.filter((b) => b.demo).map((b) => (
+              <div key={b.id} id={`preview-${b.id}`} className="preview" popover="auto">
+                <div className="preview-head">
+                  <img src={asset(b.img)} alt="" width={56} height={56} />
+                  <div>
+                    <h3>{b.name}</h3>
+                    {b.closed && <span className="badge static">{t("badge.private")}</span>}
+                  </div>
+                </div>
+                <p>{t(b.long ?? b.desc)}</p>
+                <div className="phone">
+                  <iframe src={asset(b.demo!)} title={b.name} loading="lazy" />
+                </div>
+                <p className="note">{t("demo.note")}</p>
+                <div className="actions">
+                  <a className="btn ghost" href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{t("btn.open_tg")}</a>
+                  <button type="button" className="btn ghost" popoverTarget={`preview-${b.id}`} popoverTargetAction="hide">{t("btn.close")}</button>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 

@@ -64,5 +64,10 @@
  "b.bloggers": "Reclame în story-urile bloggerilor",
  "b.crypto": "Tranzacționare cripto automată",
  "b.zigzug": "Cuplu caută cuplu 18+",
- "btn.gp": "Descarcă din Google Play"
+ "btn.gp": "Descarcă din Google Play",
+ "b.crypto.long": "Un bot privat pentru tranzacționare spot pe Binance. Caută intrări în direcția trendului, plasează pe bursă un ordin stop de protecție pentru fiecare tranzacție, anunță fiecare tranzacție și arată totul în Mini App-ul său. Acces doar pe bază de invitație.",
+ "demo.note": "Demo cu date de exemplu",
+ "btn.preview": "Previzualizare",
+ "btn.open_tg": "Deschide în Telegram",
+ "btn.close": "Închide"
 }

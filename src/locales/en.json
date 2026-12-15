@@ -64,5 +64,10 @@
  "b.bloggers": "Ads in bloggers' stories",
  "b.crypto": "Automated crypto trading",
  "b.zigzug": "Couples meet couples 18+",
- "btn.gp": "Get it on Google Play"
+ "btn.gp": "Get it on Google Play",
+ "b.crypto.long": "A private bot for spot trading on Binance. It looks for entries along the trend, puts a protective stop order on the exchange for every trade, reports each trade and shows everything in its Mini App. Access by invitation only.",
+ "demo.note": "Demo with sample data",
+ "btn.preview": "Preview",
+ "btn.open_tg": "Open in Telegram",
+ "btn.close": "Close"
 }

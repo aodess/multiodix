@@ -64,5 +64,10 @@
  "b.bloggers": "Blogger hikâyelerinde reklam",
  "b.crypto": "Otomatik kripto ticareti",
  "b.zigzug": "Çift çift arıyor 18+",
- "btn.gp": "Google Play'den alın"
+ "btn.gp": "Google Play'den alın",
+ "b.crypto.long": "Binance'te spot işlem için özel bir bot. Trend yönünde giriş arar, her işlem için borsada koruyucu bir stop emri koyar, her işlemi bildirir ve her şeyi Mini App'inde gösterir. Yalnızca davetle erişim.",
+ "demo.note": "Örnek verilerle demo",
+ "btn.preview": "Önizleme",
+ "btn.open_tg": "Telegram'da aç",
+ "btn.close": "Kapat"
 }

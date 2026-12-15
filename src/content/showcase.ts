@@ -60,6 +60,9 @@ export interface Bot {
   img: string;
   desc: MessageKey;
   closed?: boolean;
+  /** Longer text and a live demo shown in a preview window instead of opening the bot. */
+  long?: MessageKey;
+  demo?: string;
 }
 
 export const BOTS: Bot[] = [
@@ -69,5 +72,5 @@ export const BOTS: Bot[] = [
   { id: "reels", name: "Reels Activ", user: "reels_activ_bot", img: "/img/bots/reels.webp", desc: "b.reels" },
   { id: "bloggers", name: "Bloggers Market", user: "BloggersMarketBot", img: "/img/bots/bloggers.webp", desc: "b.bloggers" },
   { id: "zigzug", name: "ZigZug", user: "Zigzug_bot", img: "/img/bots/zigzug.webp", desc: "b.zigzug" },
-  { id: "crypto", name: "Crypto Bot", user: "criptoviy_bot", img: "/img/bots/crypto.webp", desc: "b.crypto", closed: true },
+  { id: "crypto", name: "Crypto Bot", user: "criptoviy_bot", img: "/img/bots/crypto.webp", desc: "b.crypto", closed: true, long: "b.crypto.long", demo: "/demo/crypto/" },
 ];

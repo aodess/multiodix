@@ -64,5 +64,10 @@
  "b.bloggers": "博主快拍广告",
  "b.crypto": "自动加密货币交易",
  "b.zigzug": "情侣交友 18+",
- "btn.gp": "在 Google Play 上获取"
+ "btn.gp": "在 Google Play 上获取",
+ "b.crypto.long": "用于 Binance 现货交易的私密机器人。它顺着趋势寻找入场点，为每笔交易在交易所设置保护性止损单，通报每笔交易，并在其 Mini App 中展示一切。仅限邀请使用。",
+ "demo.note": "使用示例数据的演示",
+ "btn.preview": "预览",
+ "btn.open_tg": "在 Telegram 中打开",
+ "btn.close": "关闭"
 }

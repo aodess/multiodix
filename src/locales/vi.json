@@ -64,5 +64,10 @@
  "b.bloggers": "Quảng cáo trong story của blogger",
  "b.crypto": "Giao dịch tiền mã hóa tự động",
  "b.zigzug": "Cặp đôi tìm cặp đôi 18+",
- "btn.gp": "Tải trên Google Play"
+ "btn.gp": "Tải trên Google Play",
+ "b.crypto.long": "Bot riêng tư để giao dịch giao ngay trên Binance. Tìm điểm vào theo xu hướng, đặt lệnh dừng bảo vệ trên sàn cho mỗi giao dịch, báo cáo từng giao dịch và hiển thị mọi thứ trong Mini App của mình. Chỉ truy cập theo lời mời.",
+ "demo.note": "Bản demo với dữ liệu mẫu",
+ "btn.preview": "Xem trước",
+ "btn.open_tg": "Mở trong Telegram",
+ "btn.close": "Đóng"
 }

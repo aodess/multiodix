@@ -64,5 +64,10 @@
  "b.bloggers": "Werbung in Blogger-Storys",
  "b.crypto": "Automatischer Kryptohandel",
  "b.zigzug": "Paare treffen Paare 18+",
- "btn.gp": "Jetzt bei Google Play"
+ "btn.gp": "Jetzt bei Google Play",
+ "b.crypto.long": "Ein privater Bot für Spot-Handel auf Binance. Er sucht Einstiege mit dem Trend, setzt für jeden Trade eine schützende Stop-Order an der Börse, meldet jeden Trade und zeigt alles in seiner Mini App. Zugang nur auf Einladung.",
+ "demo.note": "Demo mit Beispieldaten",
+ "btn.preview": "Vorschau",
+ "btn.open_tg": "In Telegram öffnen",
+ "btn.close": "Schließen"
 }
