@@ -83,6 +83,13 @@ function WorldTalk() {
         do not connect Google, the app translates on the phone itself. <Revoke />
       </p>
       <p>
+        That is why the app asks Google for permission to manage your Google Cloud resources:
+        finding or creating a project, turning on an API and creating a key are only possible with
+        this permission. A project with billing turned on is never used. The Google sign-in token is
+        used on the phone and is never sent to our servers. WorldTalk does not read, change or
+        delete anything else in your Google account.
+      </p>
+      <p>
         How we handle data is described in the{" "}
         <Link href="/worldtalk/privacy/">WorldTalk Privacy Policy</Link>.
       </p>
