@@ -73,3 +73,63 @@ export function getApp(id: AppId): AppInfo {
   if (!app) throw new Error(`Unknown app: ${id}`);
   return app;
 }
+
+/**
+ * Everything shown on the home page. To add a project, add one entry here
+ * (and its tag and desc keys in the locale files).
+ * status "store": published, has its own page and a store link.
+ * status "testing": not published yet, visitors can ask to join as testers.
+ */
+export interface ProjectCard {
+  id: string;
+  name: string;
+  icon: string;
+  status: "store" | "testing";
+  chips: string[];
+  tag: MessageKey;
+  desc: MessageKey;
+  /** App with its own page on this site. */
+  page?: AppId;
+  storeUrl?: string;
+  /** Accent glow of the card. */
+  glow: string;
+}
+
+export const PROJECTS: ProjectCard[] = [
+  ...APPS.map((a): ProjectCard => ({
+    id: a.id,
+    name: a.name,
+    icon: a.icon,
+    status: "store",
+    chips: a.chips,
+    tag: a.keys.tag,
+    desc: a.keys.desc,
+    page: a.id,
+    storeUrl: a.storeUrl,
+    glow: a.id === "chuyou" ? "#1238ffaa" : "#3fae8a99",
+  })),
+  {
+    id: "dzvin",
+    name: "DZVIN",
+    icon: "/img/dzvin.png",
+    status: "testing",
+    chips: ["iPhone", "Swift", "CallKit", "Gemini"],
+    tag: "dzvin.tag",
+    desc: "dzvin.desc",
+    glow: "#ff8a3d88",
+  },
+  {
+    id: "ride",
+    name: "CHUYOU Ride",
+    icon: "/img/ride.png",
+    status: "testing",
+    chips: ["iPhone", "Swift", "AirPods", "Offline"],
+    tag: "ride.tag",
+    desc: "ride.desc",
+    glow: "#e2365b88",
+  },
+];
+
+export function testerMailto(email: string, name: string): string {
+  return `mailto:${email}?subject=${encodeURIComponent(`${name}: beta tester`)}`;
+}

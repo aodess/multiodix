@@ -1,5 +1,6 @@
+import type React from "react";
 import Link from "next/link";
-import { APPS } from "@/content/apps";
+import { PROJECTS, testerMailto } from "@/content/apps";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, CONTACT_EMAIL } from "@/lib/site";
 import { Effects } from "./Effects";
@@ -37,24 +38,34 @@ export function HomePage({ locale }: { locale: Locale }) {
           <div className="wrap">
             <h2 className="sec reveal">{t("apps.title")}</h2>
             <div className="apps">
-              {APPS.map((app) => (
-                <article key={app.id} className={`app ${app.id} reveal`}>
+              {PROJECTS.map((p) => (
+                <article
+                  key={p.id}
+                  className={`app ${p.id} reveal`}
+                  style={{ ["--glow" as string]: p.glow } as React.CSSProperties}
+                >
+                  {p.status === "testing" && <span className="badge">{t("badge.testing")}</span>}
                   <div className="head">
-                    <img className="icon" src={asset(app.icon)} alt={app.name} width={68} height={68} />
+                    <img className="icon" src={asset(p.icon)} alt={p.name} width={68} height={68} />
                     <div>
-                      <h3>{app.name}</h3>
-                      <div className="tag">{t(app.keys.tag)}</div>
+                      <h3>{p.name}</h3>
+                      <div className="tag">{t(p.tag)}</div>
                     </div>
                   </div>
-                  <p className="desc">{t(app.keys.desc)}</p>
+                  <p className="desc">{t(p.desc)}</p>
                   <div className="chips">
-                    {app.chips.map((c) => (
+                    {p.chips.map((c) => (
                       <span key={c} className="chip">{c}</span>
                     ))}
                   </div>
                   <div className="actions">
-                    <Link className="btn ghost" href={localePath(locale, `/${app.id}/`)}>{t("btn.more")}</Link>
-                    <a className="btn ghost" href={app.storeUrl}>{t("btn.store")}</a>
+                    {p.page && (
+                      <Link className="btn ghost" href={localePath(locale, `/${p.page}/`)}>{t("btn.more")}</Link>
+                    )}
+                    {p.storeUrl && <a className="btn ghost" href={p.storeUrl}>{t("btn.store")}</a>}
+                    {p.status === "testing" && (
+                      <a className="btn ghost tester" href={testerMailto(CONTACT_EMAIL, p.name)}>{t("btn.tester")}</a>
+                    )}
                   </div>
                 </article>
               ))}
