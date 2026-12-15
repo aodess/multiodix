@@ -50,6 +50,14 @@ export const APPS: AppInfo[] = [
       h1: "chuyou.h1",
       steps: ["chuyou.s1", "chuyou.s2", "chuyou.s3"],
     },
+    features: [
+      { icon: "ear", t: "chuyou.f1t", d: "chuyou.f1d" },
+      { icon: "users", t: "chuyou.f2t", d: "chuyou.f2d" },
+      { icon: "dev", t: "chuyou.f3t", d: "chuyou.f3d" },
+      { icon: "radar", t: "chuyou.f4t", d: "chuyou.f4d" },
+      { icon: "bolt", t: "chuyou.f5t", d: "chuyou.f5d" },
+      { icon: "free", t: "chuyou.f6t", d: "chuyou.f6d" },
+    ],
     links: [
       { label: "Terms of use", href: "https://web-production-86d2dc27.up.railway.app/terms" },
       { label: "Support", href: "https://web-production-86d2dc27.up.railway.app/support" },
