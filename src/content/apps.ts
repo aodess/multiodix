@@ -1,3 +1,4 @@
+import type { FeatureIconName } from "@/components/FeatureIcon";
 import type { MessageKey } from "@/lib/i18n";
 
 export type AppId = "chuyou" | "worldtalk";
@@ -26,6 +27,8 @@ export interface AppInfo {
   promo?: { src: string; poster: string };
   /** Optional demo of the Google sign-in and consent flow, shown with sound in the Google section. */
   demo?: { src: string; poster: string };
+  /** Optional feature cards on the app page ("What's inside"). */
+  features?: { icon: FeatureIconName; t: MessageKey; d: MessageKey }[];
 }
 
 export const APPS: AppInfo[] = [
@@ -59,6 +62,14 @@ export const APPS: AppInfo[] = [
     storeUrl: "https://apps.apple.com/app/id6838925225",
     promo: { src: "/video/worldtalk-promo.mp4", poster: "/video/worldtalk-promo.jpg" },
     demo: { src: "/video/worldtalk-google-oauth-demo.mp4", poster: "/video/worldtalk-google-oauth-demo.jpg" },
+    features: [
+      { icon: "mic", t: "worldtalk.f1t", d: "worldtalk.f1d" },
+      { icon: "chat", t: "worldtalk.f2t", d: "worldtalk.f2d" },
+      { icon: "feed", t: "worldtalk.f3t", d: "worldtalk.f3d" },
+      { icon: "radar", t: "worldtalk.f4t", d: "worldtalk.f4d" },
+      { icon: "free", t: "worldtalk.f5t", d: "worldtalk.f5d" },
+      { icon: "users", t: "worldtalk.f6t", d: "worldtalk.f6d" },
+    ],
     chips: ["iPhone", "React Native", "Expo", "Gemini"],
     stack: [
       "TypeScript", "React Native", "Expo", "Expo Router", "Reanimated", "SQLite",

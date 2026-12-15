@@ -3,6 +3,7 @@ import { OfficialGoogleSection } from "@/content/official";
 import { getTranslator, type Locale } from "@/lib/i18n";
 import { asset } from "@/lib/site";
 import { AppScreen } from "./AppScreen";
+import { FeatureIcon } from "./FeatureIcon";
 import { StoreBadges } from "./StoreBadges";
 import { Effects } from "./Effects";
 import { SiteFooter } from "./SiteFooter";
@@ -39,6 +40,21 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
             preload="metadata"
             aria-label={`${app.name} promo video`}
           />
+        )}
+
+        {app.features && (
+          <>
+            <h2>{t("app.features")}</h2>
+            <div className="grid4 app-features">
+              {app.features.map((f) => (
+                <div key={f.t} className="feat reveal">
+                  <FeatureIcon name={f.icon} />
+                  <h4>{t(f.t)}</h4>
+                  <p>{t(f.d)}</p>
+                </div>
+              ))}
+            </div>
+          </>
         )}
 
         <h2>{t("app.how")}</h2>
