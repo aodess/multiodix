@@ -23,6 +23,8 @@ export function pageMetadata(locale: Locale, path: string, title?: string, descr
       type: "website",
       url: localePath(locale, path),
       locale,
+      images: [{ url: asset("/og.png"), width: 1200, height: 630, alt: "Multiodix" }],
     },
+    twitter: { card: "summary_large_image", images: [asset("/og.png")] },
   };
 }
