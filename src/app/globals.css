@@ -52,7 +52,8 @@ h1.title{font-size:clamp(36px,7vw,76px);line-height:1.04;letter-spacing:-1.5px;m
 .badge{position:absolute;top:18px;inset-inline-end:18px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffcfa8;border:1px solid #ff8a3d55;background:#ff8a3d14;border-radius:999px;padding:4px 10px}
 .badge::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff8a3d;margin-inline-end:7px;vertical-align:middle;animation:pulse 2s infinite}
 /* sections */
-section.block{padding:100px 0;position:relative}
+section.block{padding:56px 0;position:relative}
+#apps{padding-top:100px}
 h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.8px;margin-bottom:40px;font-weight:800}
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .js .reveal.in{opacity:1;transform:none}
@@ -64,7 +65,7 @@ h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.8px;margin-bottom:40px;
 .app:hover::before{opacity:.9}
 .app.chuyou{--glow:#1238ffaa}
 .app.worldtalk{--glow:#3fae8a99}
-.app .head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.app .head{display:flex;align-items:center;gap:16px;margin:16px 0 18px}
 .app .icon{width:68px;height:68px;border-radius:17px;box-shadow:0 8px 30px #0008}
 .app h3{font-size:26px;letter-spacing:-.3px}
 .app:has(.badge) .head{margin-top:16px}
@@ -201,7 +202,7 @@ a.store:hover{transform:translateY(-2px);box-shadow:0 8px 26px #4f6bff40}
 .tile:hover{transform:translateY(-4px);border-color:#ffffff33;box-shadow:0 16px 44px #0009}
 .tile:hover img{transform:scale(1.05)}
 .carousel.bots .tile{flex-basis:clamp(170px,18vw,210px)}
-.tile.bot{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 14px 18px;background:linear-gradient(160deg,#141a2b,#0d1019)}
+.tile.bot{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 18px 20px;background:linear-gradient(160deg,#141a2b,#0d1019)}
 .tile.bot img{position:static;width:112px;height:112px;border-radius:50%;box-shadow:0 10px 30px #0009,0 0 0 3px #ffffff14}
 .tile.bot::after{display:none}
 .tile.bot .cap{position:static;padding:14px 0 0;align-items:center}
@@ -211,7 +212,7 @@ a.store:hover{transform:translateY(-2px);box-shadow:0 8px 26px #4f6bff40}
 
 /* Preview window for a private bot */
 button.tile{font:inherit;cursor:pointer;padding:0}
-button.tile.bot{padding:22px 14px 18px}
+button.tile.bot{padding:22px 18px 20px}
 .preview{margin:auto;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,#141a2b,#0b0e17);color:var(--text);box-shadow:0 30px 90px #000c}
 .preview::backdrop{background:#03040acc;backdrop-filter:blur(6px)}
 .preview-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
@@ -236,3 +237,16 @@ button.tile.bot{padding:22px 14px 18px}
 .tester-err { width: 100%; margin: 0; color: #ff8a7a; font-size: .9em; }
 .official .demo{margin:24px 0 8px;max-width:100%}
 .app-features{margin-bottom:8px}
+
+/* Decorative divider between sections: a glowing line with a small orbit */
+.sep{position:relative;height:96px;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.sep::before{content:"";position:absolute;left:50%;top:50%;width:min(620px,78vw);height:1px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#4f6bff55 25%,#9b5cff99 50%,#45e3c855 75%,transparent)}
+.sep::after{content:"";position:absolute;top:50%;left:50%;width:70px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,transparent,#c9d2ff,transparent);filter:drop-shadow(0 0 6px #9b5cff);animation:sep-run 5.5s ease-in-out infinite}
+@keyframes sep-run{0%{transform:translateX(calc(-1 * min(300px,38vw)));opacity:0}15%,85%{opacity:1}100%{transform:translateX(calc(min(300px,38vw) - 70px));opacity:0}}
+.sep .orb{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#0b0e18 55%,transparent 72%)}
+.sep .orb::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #ffffff24;box-shadow:0 0 18px #9b5cff33}
+.sep .orb i{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#b9c4ff 40%,var(--a2));box-shadow:0 0 14px #9b5cffcc,0 0 30px #4f6bff66;animation:pulse 3s ease-in-out infinite}
+.sep .orb b{position:absolute;inset:0;animation:sep-orbit 4s linear infinite}
+.sep .orb b::before{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--a3);box-shadow:0 0 10px var(--a3)}
+@keyframes sep-orbit{to{transform:rotate(360deg)}}
+@media (max-width:760px){.sep{height:76px}#apps{padding-top:80px}}

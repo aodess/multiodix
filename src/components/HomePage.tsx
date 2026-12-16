@@ -31,9 +31,6 @@ export function HomePage({ locale }: { locale: Locale }) {
             <span className="kicker">{t("hero.kicker")}</span>
             <h1 className="title grad">{t("hero.title")}</h1>
             <p className="sub">{t("hero.sub")}</p>
-            <a className="btn" href="#apps">
-              {t("hero.cta")} <span aria-hidden="true" className="arrow">→</span>
-            </a>
           </div>
         </section>
 
@@ -76,6 +73,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>
+
         <section className="block" id="landings">
           <div className="wrap">
             <h2 className="sec reveal">{t("landings.title")}</h2>
@@ -92,6 +91,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+
+        <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>
 
         <section className="block" id="bots">
           <div className="wrap">
@@ -142,6 +143,8 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>
+
         <section className="block" id="tech">
           <div className="wrap">
             <h2 className="sec reveal">{t("tech.title")}</h2>
@@ -156,6 +159,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+
+        <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>
 
         <section className="block contact" id="contact">
           <div className="wrap reveal">
