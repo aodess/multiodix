@@ -91,6 +91,7 @@ export const APPS: AppInfo[] = [
       steps: ["worldtalk.s1", "worldtalk.s2", "worldtalk.s3"],
     },
     links: [
+      { label: "Web version", href: "https://worldtalk.multiodix.com/" },
       { label: "Delete account", href: "https://web-production-2a4c66e1.up.railway.app/legal/delete-account.html" },
     ],
   },
