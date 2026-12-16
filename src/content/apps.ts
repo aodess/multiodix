@@ -59,8 +59,8 @@ export const APPS: AppInfo[] = [
       { icon: "free", t: "chuyou.f6t", d: "chuyou.f6d" },
     ],
     links: [
-      { label: "Terms of use", href: "https://web-production-86d2dc27.up.railway.app/terms" },
-      { label: "Support", href: "https://web-production-86d2dc27.up.railway.app/support" },
+      { label: "Terms of use", href: "/chuyou/terms/" },
+      { label: "Support", href: "/chuyou/support/" },
     ],
   },
   {
