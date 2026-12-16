@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CHUYOU — invite</title><meta name="robots" content="noindex"></head>
+<body style="margin:0;background:#000;color:#fff;font-family:-apple-system,Helvetica,sans-serif;text-align:center;padding:60px 24px">
+<div style="font-size:34px;letter-spacing:.3em;font-weight:500">CHUYOU</div>
+<p style="color:#cdd;margin:18px 0 10px;font-size:18px">Твой друг ходит в наушниках и понимает всех вокруг, на каком бы языке они ни говорили.</p>
+<p style="color:#9aa;margin:0 0 36px">Your friend walks around in headphones and understands everyone, whatever language they speak.</p>
+<p>Invite code · Код приглашения</p><div id="c" style="font-size:40px;letter-spacing:.2em;color:#ffd60a;margin:8px 0 28px"></div>
+<p style="color:#9aa">Install from this page — the gift arrives by itself, you both get free tokens. If it doesn't, enter the code.<br>Установи по этой ссылке — подарок придёт сам, вам обоим бесплатные токены. Если не пришёл — введи код.</p>
+<a href="https://apps.apple.com/app/id6840530989" style="display:inline-block;margin-top:28px;background:#40aaff;color:#000;padding:16px 28px;border-radius:14px;text-decoration:none;font-weight:600">App Store</a>
+<script>
+var c=(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,8).toUpperCase();
+document.getElementById('c').textContent=c;
+// The app server records the click so the gift arrives by itself after install.
+if(c.length>=6){fetch('https://web-production-86d2dc27.up.railway.app/i/'+c,{mode:'no-cors',cache:'no-store'}).catch(function(){});}
+</script></body></html>
