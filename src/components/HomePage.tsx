@@ -6,18 +6,34 @@ import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
 import { Effects } from "./Effects";
-import { FeatureIcon } from "./FeatureIcon";
+import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
 import { HeroCanvas } from "./HeroCanvas";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { StoreBadges } from "./StoreBadges";
 
-const FEATURES: { icon: "rt" | "dev" | "priv" | "lang"; title: MessageKey; text: MessageKey }[] = [
-  { icon: "rt", title: "tech.rt.t", text: "tech.rt.d" },
+/** "How we build" cards, in selling order: what you get, where, how, how fast, then languages and privacy. */
+const FEATURES: { icon: FeatureIconName; title: MessageKey; text: MessageKey }[] = [
+  { icon: "key", title: "tech.key.t", text: "tech.key.d" },
   { icon: "dev", title: "tech.dev.t", text: "tech.dev.d" },
-  { icon: "priv", title: "tech.priv.t", text: "tech.priv.d" },
-  { icon: "lang", title: "tech.lang.t", text: "tech.lang.d" },
+  { icon: "code", title: "tech.rt.t", text: "tech.rt.d" },
 ];
+const FEATURES_AFTER: { icon: FeatureIconName; title: MessageKey; text: MessageKey }[] = [
+  { icon: "lang", title: "tech.lang.t", text: "tech.lang.d" },
+  { icon: "priv", title: "tech.priv.t", text: "tech.priv.d" },
+];
+/** Delivery times; each line is "what — how long". */
+const SPEED: MessageKey[] = ["tech.speed.1", "tech.speed.2", "tech.speed.3", "tech.speed.4", "tech.speed.5"];
+
+function Feat({ f, i, t }: { f: { icon: FeatureIconName; title: MessageKey; text: MessageKey }; i: number; t: (k: MessageKey) => string }) {
+  return (
+    <div className="feat reveal" style={{ "--d": `${(i % 3) * 0.12}s` } as React.CSSProperties}>
+      <FeatureIcon name={f.icon} />
+      <h4>{t(f.title)}</h4>
+      <p>{t(f.text)}</p>
+    </div>
+  );
+}
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getTranslator(locale);
@@ -153,14 +169,25 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="block" id="tech">
           <div className="wrap">
             <h2 className="sec reveal">{t("tech.title")}</h2>
-            <div className="grid4">
-              {FEATURES.map((f) => (
-                <div key={f.icon} className="feat reveal">
-                  <FeatureIcon name={f.icon} />
-                  <h4>{t(f.title)}</h4>
-                  <p>{t(f.text)}</p>
-                </div>
-              ))}
+            <div className="grid4 flip">
+              {FEATURES.map((f, i) => <Feat key={f.icon} f={f} i={i} t={t} />)}
+              <div className="feat speed reveal">
+                <FeatureIcon name="clock" />
+                <h4>{t("tech.speed.t")}</h4>
+                <p>{t("tech.speed.d")}</p>
+                <ul>
+                  {SPEED.map((k) => {
+                    const line = t(k);
+                    const cut = line.lastIndexOf(" — ");
+                    return cut > 0 ? (
+                      <li key={k}><span>{line.slice(0, cut)}</span><b>{line.slice(cut + 3)}</b></li>
+                    ) : (
+                      <li key={k}><span>{line}</span></li>
+                    );
+                  })}
+                </ul>
+              </div>
+              {FEATURES_AFTER.map((f, i) => <Feat key={f.icon} f={f} i={i + 1} t={t} />)}
             </div>
           </div>
         </section>

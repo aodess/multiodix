@@ -110,6 +110,17 @@ h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.005em;margin-bottom:40p
 .feat .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:16px;background:linear-gradient(135deg,#4f6bff33,#9b5cff33);border:1px solid #ffffff1a}
 .feat h4{font-size:18px;margin-bottom:6px}
 .feat p{color:var(--muted);font-size:15px}
+/* "How we build": bento grid, cards turn in from the side as they scroll into view */
+.grid4.flip{perspective:1400px;grid-auto-flow:dense}
+@media (min-width:900px){.grid4.flip{grid-template-columns:repeat(3,1fr)}.grid4.flip .speed{grid-column:span 2;grid-row:span 2}}
+@media (max-width:899px){.grid4.flip .speed{grid-column:1/-1}}
+.js .flip .feat.reveal{opacity:0;transform:rotateY(var(--ry,-32deg)) rotateX(12deg) translateY(48px) scale(.93);transform-origin:50% 85%;transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform 1.15s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .flip .feat.reveal:nth-child(even){--ry:32deg}
+.js .flip .feat.reveal.in{opacity:1;transform:none}
+.speed{background:radial-gradient(120% 90% at 100% 0%,#ffb64814,transparent 60%),linear-gradient(160deg,#141a2b,#0d1019)}
+.speed ul{list-style:none;margin:14px 0 0;padding:0}
+.speed li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:13px 0;border-top:1px solid var(--line);color:var(--body);font-size:15px}
+.speed li b{color:var(--amber);font-weight:700;white-space:nowrap}
 /* contact + footer */
 .contact{text-align:center}
 .contact .tg-line{margin:30px auto 10px}
@@ -149,7 +160,7 @@ footer.bot a{color:var(--muted)}
 .legal p,.legal li{color:var(--body);margin:8px 0}
 .legal ul,.legal ol{padding-inline-start:22px}
 .legal a{color:var(--lilac)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal,.js .flip .feat.reveal{opacity:1;transform:none}}
 
 /* --- app pages --- */
 .app-icon{border-radius:20px;display:block}
