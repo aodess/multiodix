@@ -180,7 +180,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     const line = t(k);
                     const cut = line.lastIndexOf(" — ");
                     return cut > 0 ? (
-                      <li key={k}><span>{line.slice(0, cut)}</span><b>{line.slice(cut + 3)}</b></li>
+                      <li key={k}><span>{line.slice(0, cut)}</span><b>{line.slice(cut + 3).split(/(\d+\s*–\s*\d+)/).map((part, j) => (j % 2 ? <bdi key={j} dir="ltr">{part}</bdi> : part))}</b></li>
                     ) : (
                       <li key={k}><span>{line}</span></li>
                     );
