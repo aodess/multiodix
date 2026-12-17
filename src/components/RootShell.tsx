@@ -5,6 +5,8 @@ import { languageRedirectScript } from "@/lib/lang-detect";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { FONT_FACE_CSS, fontPreloads } from "@/lib/fonts";
 
+const BRAND_SPELLINGS = ["Мультиодикс", "Мультіодікс", "מולטיאודיקס"];
+
 /** Tells search engines who runs the site (shown in Google's knowledge panel and results). */
 const ORG_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
@@ -13,12 +15,14 @@ const ORG_JSON_LD = JSON.stringify({
       "@type": "Organization",
       "@id": `${SITE_URL}/#org`,
       name: "Multiodix",
+      // The same name as people type it in Russian, Ukrainian and Hebrew, so a search in those letters finds us.
+      alternateName: BRAND_SPELLINGS,
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/favicon.svg`,
       email: CONTACT_EMAIL,
     },
     // Lets Google show "Multiodix" as the site name in results.
-    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: "Multiodix", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: "Multiodix", alternateName: BRAND_SPELLINGS, url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
   ],
 });
 
