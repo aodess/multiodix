@@ -54,7 +54,7 @@ src/
   app/
     (en)/          English pages at the site root, including the privacy policies
     [lang]/        the same pages for every other language
-    sitemap.ts     sitemap with every page in every language
+    sitemap.ts     sitemap with every page in every language, collected from the page folders
     globals.css
   components/      page sections, header, footer, animations
   content/         app data, landing pages and bots (showcase.ts), official Google-data text, policy texts
@@ -81,6 +81,8 @@ GitHub Pages. On the production domain no base path is needed.
    (and to `APPS` too if it gets its own page).
 2. Add its `tag` and `desc` texts to all 24 files in `src/locales/`.
 3. For its own page: add it under `src/app/(en)/<app>/` and `src/app/[lang]/<app>/`.
+   Nothing else is needed for search engines: the sitemap is built from these folders, so the new page
+   appears in it in all 24 languages by itself, and after the deploy IndexNow sends it to Bing and Yandex.
 4. Tester sign-ups go to the DZVIN server (`/testers`); a new app id has to be added to its list
    `TESTER_APPS` in `aodess/dzvin` `server/server.js`.
 
