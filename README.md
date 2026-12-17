@@ -2,14 +2,20 @@
 
 The company website of **Multiodix**, live at **[multiodix.com](https://multiodix.com)**: our apps, landing pages and Telegram bots, the technology behind them, and the apps' privacy policies.
 
-Multiodix builds mobile apps for iPhone and Android, web services, landing pages and Telegram bots, working with AI-assisted development (vibe coding).
+Multiodix is a team of developers building native and cross-platform apps for iPhone and Android (Swift, TypeScript, React Native), web services and Telegram bots (Node.js, Python), focused on live communication across languages.
 
 ### Apps
 
 - **CHUYOU**: live speech translation in your headphones (iPhone, App Store).
 - **WorldTalk**: voice conversations between people who speak different languages (iPhone, App Store).
-- **DZVIN**: phone calls with live translation (iPhone, in testing).
-- **CHUYOU Ride**: an intercom for two through any headphones, no mobile network needed (iPhone, in testing).
+- **DZVIN**: phone calls with live translation (iPhone; version 1.0 in Apple's review).
+- **CHUYOU Ride**: an intercom for two through any headphones, no mobile network needed (iPhone, App Store).
+- **Dating Games**: Truth or Dare and Never Have I Ever for couples, each partner in their own language (iPhone and Android, coming to the App Store and Google Play).
+
+A card shows "Production" with a working store badge as soon as the App Store or Google Play publishes the app:
+before every build `scripts/store-status.mjs` asks both stores about each `appStoreId` / `playId` in
+`src/content/apps.ts`, and the site rebuilds itself every morning. Until then the card shows "Coming soon"
+(or "In review") and a "Become a tester" button.
 
 ### Also on the site
 
@@ -23,6 +29,9 @@ Multiodix builds mobile apps for iPhone and Android, web services, landing pages
 - Static export: the whole site builds to plain HTML, CSS and JavaScript in `out/`
 - 24 languages, with right-to-left layout for Hebrew, Arabic and Persian
 - No tracking, no cookies, no external fonts
+- Fonts are self-hosted from npm (`@fontsource`): Science Gothic for headings, Geologica for text,
+  IBM Plex Sans Hebrew, Vazirmatn (Arabic, Persian), Anek Devanagari (Hindi) and Chakra Petch (Thai headings).
+  Each file has a unicode-range, so a visitor downloads only the scripts of their language.
 
 ## How languages work
 
@@ -64,8 +73,18 @@ GitHub Pages. On the production domain no base path is needed.
 
 ## Adding an app
 
-1. Add the app to `src/content/apps.ts`.
-2. Add its texts to `src/locales/en.json` and the other language files.
-3. Add a page under `src/app/(en)/<app>/` and `src/app/[lang]/<app>/`.
+1. Add a card to `PROJECTS` in `src/content/apps.ts` with its `appStoreId` and/or `playId`
+   (and to `APPS` too if it gets its own page).
+2. Add its `tag` and `desc` texts to all 24 files in `src/locales/`.
+3. For its own page: add it under `src/app/(en)/<app>/` and `src/app/[lang]/<app>/`.
+4. Tester sign-ups go to the DZVIN server (`/testers`); a new app id has to be added to its list
+   `TESTER_APPS` in `aodess/dzvin` `server/server.js`.
+
+## Design
+
+- Colours of text: warm bone `#ede6d8` for headings, `#cbc5bb` for body text, amber `#ffb648` for actions.
+- Buttons are chamfered panels: the main one is an amber key with a small level meter that plays on hover;
+  the outlined one has an indicator light that turns on under the pointer (orange and blinking on "Become a tester").
+- The glowing line with an orbit (`.sep`) separates the sections, including right under the first screen.
 
 © Multiodix. All rights reserved. The source is published for reference only.

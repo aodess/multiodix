@@ -1,5 +1,6 @@
 import type { FeatureIconName } from "@/components/FeatureIcon";
 import type { MessageKey } from "@/lib/i18n";
+import storeStatus from "./store-status.json";
 
 export type AppId = "chuyou" | "worldtalk";
 
@@ -106,25 +107,45 @@ export function getApp(id: AppId): AppInfo {
 /**
  * Everything shown on the home page. To add a project, add one entry here
  * (and its tag and desc keys in the locale files).
- * status "store": published, has its own page and a store link.
- * status "testing": not published yet, visitors can ask to join as testers.
+ * appStoreId / playId: the build asks the stores whether the app is out yet (scripts/store-status.mjs).
+ * Once a store has it, the card becomes "Production" with a working store badge and the tester button goes away.
+ * Until then the badge says "Coming soon" (or "In review" with review: true) and visitors can ask to test it.
  */
 export interface ProjectCard {
   id: string;
   name: string;
   icon: string;
-  status: "store" | "testing";
-  /** Small stage label on the card. */
-  stage: "production" | "pre-production";
   chips: string[];
   tag: MessageKey;
   desc: MessageKey;
   /** App with its own page on this site. */
   page?: AppId;
+  /** Store links known in advance (apps that were published before the automatic check). */
   storeUrl?: string;
   playUrl?: string;
+  /** App Store Connect app id and Google Play package, checked at build time. */
+  appStoreId?: string;
+  playId?: string;
+  /** The App Store version is waiting for Apple's review. */
+  review?: boolean;
   /** Accent glow of the card. */
   glow: string;
+}
+
+export interface ProjectState {
+  storeUrl?: string;
+  playUrl?: string;
+  live: boolean;
+  stage: "production" | "pre-production";
+}
+
+const STATUS = storeStatus as { apple: Record<string, boolean>; play: Record<string, boolean> };
+
+export function projectState(p: ProjectCard): ProjectState {
+  const storeUrl = p.storeUrl ?? (p.appStoreId && STATUS.apple[p.appStoreId] ? `https://apps.apple.com/app/id${p.appStoreId}` : undefined);
+  const playUrl = p.playUrl ?? (p.playId && STATUS.play[p.playId] ? `https://play.google.com/store/apps/details?id=${p.playId}` : undefined);
+  const live = Boolean(storeUrl || playUrl);
+  return { storeUrl, playUrl, live, stage: live ? "production" : "pre-production" };
 }
 
 export const PROJECTS: ProjectCard[] = [
@@ -132,8 +153,6 @@ export const PROJECTS: ProjectCard[] = [
     id: a.id,
     name: a.name,
     icon: a.icon,
-    status: "store",
-    stage: "production",
     chips: a.chips,
     tag: a.keys.tag,
     desc: a.keys.desc,
@@ -146,23 +165,33 @@ export const PROJECTS: ProjectCard[] = [
     id: "dzvin",
     name: "DZVIN",
     icon: "/img/dzvin.png",
-    status: "testing",
-    stage: "pre-production",
     chips: ["iPhone", "Swift", "CallKit", "Gemini"],
     tag: "dzvin.tag",
     desc: "dzvin.desc",
+    appStoreId: "6844648493",
+    review: true,
     glow: "#ff8a3d88",
   },
   {
     id: "ride",
     name: "CHUYOU Ride",
     icon: "/img/ride.png",
-    status: "testing",
-    stage: "pre-production",
     chips: ["iPhone", "Swift", "AirPods", "Offline"],
     tag: "ride.tag",
     desc: "ride.desc",
+    appStoreId: "6840959029",
     glow: "#e2365b88",
+  },
+  {
+    id: "datinggames",
+    name: "Dating Games",
+    icon: "/img/dating.png",
+    chips: ["iPhone", "Android", "React Native", "Expo"],
+    tag: "dating.tag",
+    desc: "dating.desc",
+    appStoreId: "6848487269",
+    playId: "com.aodess.datinggames",
+    glow: "#e0307a88",
   },
 ];
 

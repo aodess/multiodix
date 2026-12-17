@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages (multiodix.com)
 on:
   push:
     branches: [main]
+  # Daily rebuild: picks up apps that the App Store or Google Play released overnight
+  # (scripts/store-status.mjs) and the current CHUYOU terms. Public repo, so the minutes are free.
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions:

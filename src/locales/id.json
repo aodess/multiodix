@@ -5,7 +5,7 @@
  "lang.label": "Bahasa",
  "hero.kicker": "Pengembangan aplikasi",
  "hero.title": "Aplikasi untuk semua platform",
- "hero.sub": "Multiodix membuat aplikasi seluler untuk iPhone dan Android, layanan web, dan landing page. Kami bekerja dengan vibe coding: menulis kode bersama AI, cepat dan cermat.",
+ "hero.sub": "Multiodix memiliki tim pengembang profesional. Kami menulis dengan Swift, TypeScript, Python, dan Node.js: aplikasi native dan lintas platform untuk iPhone dan Android, layanan web, serta bot Telegram untuk komunikasi langsung tanpa hambatan bahasa: terjemahan suara real-time, panggilan, perpesanan, dan game.",
  "hero.cta": "Proyek kami",
  "apps.title": "Proyek kami",
  "chuyou.tag": "Juru bahasa langsung di earbud Anda",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Messenger tempat semua orang mendengar bahasanya sendiri",
  "worldtalk.desc": "WorldTalk adalah messenger dengan feed dunia dan radar orang di sekitar, tanpa hambatan bahasa. Anda berbicara dan menulis dalam bahasa Anda; orang lain melihat dan mendengar Anda dalam bahasa mereka. Terjemahan suara langsung dalam 93 bahasa, didukung Gemini.",
  "tech.title": "Cara kami membangun",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Kami membangun bersama AI, sehingga ide cepat menjadi aplikasi yang berfungsi.",
+ "tech.rt.t": "AI real-time",
+ "tech.rt.d": "Gemini Live, Soniox, dan mesin audio buatan kami menerjemahkan ucapan dan menyuarakannya dalam hitungan detik.",
  "tech.dev.t": "Semua platform",
  "tech.dev.d": "iPhone, Android, layanan web, dan landing page dari satu tim.",
  "tech.priv.t": "Privasi yang utama",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Dua mesin suara",
  "chuyou.f5d": "Pengenalan real time Soniox plus Google Gemini yang berjalan di akun Google gratis milik Anda. Semua bahasa Gemini di Pro.",
  "chuyou.f6t": "Coba gratis",
- "chuyou.f6d": "Setiap akun baru mendapat menit terjemahan gratis. Paket Standard dan Pro hanya dijual melalui App Store."
+ "chuyou.f6d": "Setiap akun baru mendapat menit terjemahan gratis. Paket Standard dan Pro hanya dijual melalui App Store.",
+ "dating.tag": "Truth or Dare untuk pasangan, masing-masing dalam bahasanya",
+ "dating.desc": "Permainan untuk berdua: Truth or Dare dan Never Have I Ever, dengan tiga level dari genit hingga berani. Masing-masing memilih bahasanya sendiri dan melihat kartu yang sama dalam bahasa itu. Main di satu ponsel atau undang pasangan lewat tautan atau kode QR; pertanyaannya ada di dalam aplikasi, jadi tetap jalan tanpa internet. 18+.",
+ "badge.review": "Dalam peninjauan"
 }

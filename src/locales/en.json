@@ -5,7 +5,7 @@
  "lang.label": "Language",
  "hero.kicker": "App development",
  "hero.title": "Apps for every platform",
- "hero.sub": "Multiodix builds mobile apps for iPhone and Android, web services and landing pages. We work with vibe coding: we write code together with AI, quickly and carefully.",
+ "hero.sub": "Multiodix is a team of professional developers. We write in Swift, TypeScript, Python and Node.js: native and cross-platform apps for iPhone and Android, web services and Telegram bots for live communication across languages — real-time speech translation, calls, messaging and games.",
  "hero.cta": "Our projects",
  "apps.title": "Our projects",
  "chuyou.tag": "A live interpreter in your earbuds",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "A messenger where everyone hears their own language",
  "worldtalk.desc": "WorldTalk is a messenger with a world feed and a radar of people nearby, built without a language barrier. You speak and write in your language; everyone else sees and hears you in theirs. Live speech translation in 93 languages, powered by Gemini.",
  "tech.title": "How we build",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "We build together with AI, so an idea quickly becomes a working app.",
+ "tech.rt.t": "Real-time AI",
+ "tech.rt.d": "Gemini Live, Soniox and our own audio engine translate speech and voice it within seconds.",
  "tech.dev.t": "Every platform",
  "tech.dev.d": "iPhone, Android, web services and landing pages from one team.",
  "tech.priv.t": "Privacy first",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Two speech engines",
  "chuyou.f5d": "Soniox real-time recognition plus Google Gemini, which runs on your own free Google account. All Gemini languages in Pro.",
  "chuyou.f6t": "Try it free",
- "chuyou.f6d": "Every new account gets free translation minutes. Standard and Pro packages are sold only through the App Store."
+ "chuyou.f6d": "Every new account gets free translation minutes. Standard and Pro packages are sold only through the App Store.",
+ "dating.tag": "Truth or Dare for couples, each in their own language",
+ "dating.desc": "A game for two: Truth or Dare and Never Have I Ever, with three levels from flirty to bold. Each partner picks their own language and sees the same card in it. Play on one phone or invite your partner by link or QR code; the questions live inside the app, so it works offline. 18+.",
+ "badge.review": "In review"
 }

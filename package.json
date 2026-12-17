@@ -8,12 +8,18 @@
     "build": "next build",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node scripts/fetch-legal.mjs"
+    "prebuild": "node scripts/fetch-legal.mjs && node scripts/store-status.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
+    "@fontsource-variable/anek-devanagari": "^5.3.1",
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource-variable/science-gothic": "^5.3.1",
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/ibm-plex-sans-hebrew": "^5.3.1",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

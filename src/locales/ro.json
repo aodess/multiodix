@@ -5,7 +5,7 @@
  "lang.label": "Limbă",
  "hero.kicker": "Dezvoltare de aplicații",
  "hero.title": "Aplicații pentru toate platformele",
- "hero.sub": "Multiodix creează aplicații mobile pentru iPhone și Android, servicii web și pagini de prezentare. Lucrăm prin vibe coding: scriem cod împreună cu IA, rapid și atent.",
+ "hero.sub": "La Multiodix lucrează o echipă de dezvoltatori profesioniști. Scriem în Swift, TypeScript, Python și Node.js aplicații native și multiplatformă pentru iPhone și Android, servicii web și boți Telegram pentru comunicare live fără bariere de limbă: traducerea vorbirii în timp real, apeluri, mesagerie și jocuri.",
  "hero.cta": "Proiectele noastre",
  "apps.title": "Proiectele noastre",
  "chuyou.tag": "Un interpret live în căștile tale",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Un messenger în care fiecare își aude propria limbă",
  "worldtalk.desc": "WorldTalk este un messenger cu un feed mondial și un radar al oamenilor din apropiere, fără barieră de limbă. Vorbești și scrii în limba ta; ceilalți te văd și te aud în limba lor. Traducere vocală live în 93 de limbi, cu Gemini.",
  "tech.title": "Cum construim",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Construim împreună cu IA, astfel o idee devine repede o aplicație funcțională.",
+ "tech.rt.t": "IA în timp real",
+ "tech.rt.d": "Gemini Live, Soniox și propriul nostru motor audio traduc vorbirea și o redau cu voce în câteva secunde.",
  "tech.dev.t": "Toate platformele",
  "tech.dev.d": "iPhone, Android, servicii web și pagini de prezentare de la o singură echipă.",
  "tech.priv.t": "Confidențialitatea pe primul loc",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Două motoare de vorbire",
  "chuyou.f5d": "Recunoaștere în timp real Soniox plus Google Gemini, care rulează pe propriul tău cont Google gratuit. Toate limbile Gemini în Pro.",
  "chuyou.f6t": "Încearcă gratuit",
- "chuyou.f6d": "Fiecare cont nou primește minute de traducere gratuite. Pachetele Standard și Pro se vând doar prin App Store."
+ "chuyou.f6d": "Fiecare cont nou primește minute de traducere gratuite. Pachetele Standard și Pro se vând doar prin App Store.",
+ "dating.tag": "Adevăr sau provocare pentru cupluri, fiecare în limba lui",
+ "dating.desc": "Un joc în doi: Adevăr sau provocare și Eu niciodată, cu trei niveluri, de la flirt la îndrăzneț. Fiecare își alege limba și vede aceeași carte în ea. Jucați pe un singur telefon sau invită-ți partenerul cu un link sau un cod QR; întrebările sunt în aplicație, așa că merge și offline. 18+.",
+ "badge.review": "În verificare"
 }

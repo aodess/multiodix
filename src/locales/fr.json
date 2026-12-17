@@ -5,7 +5,7 @@
  "lang.label": "Langue",
  "hero.kicker": "Développement d'applications",
  "hero.title": "Des applications pour toutes les plateformes",
- "hero.sub": "Multiodix crée des applications mobiles pour iPhone et Android, des services web et des pages d'atterrissage. Nous travaillons en vibe coding : nous écrivons le code avec l'IA, vite et avec soin.",
+ "hero.sub": "Chez Multiodix travaille une équipe de développeurs professionnels. Nous codons en Swift, TypeScript, Python et Node.js des applications natives et multiplateformes pour iPhone et Android, des services web et des bots Telegram pour communiquer en direct sans barrière de langue : traduction vocale en temps réel, appels, messagerie et jeux.",
  "hero.cta": "Nos projets",
  "apps.title": "Nos projets",
  "chuyou.tag": "Un interprète en direct dans vos écouteurs",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Une messagerie où chacun entend sa propre langue",
  "worldtalk.desc": "WorldTalk est une messagerie avec un fil mondial et un radar des personnes à proximité, sans barrière de la langue. Vous parlez et écrivez dans votre langue ; les autres vous voient et vous entendent dans la leur. Traduction vocale en direct dans 93 langues, propulsée par Gemini.",
  "tech.title": "Notre approche",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Nous créons avec l'IA : une idée devient vite une application qui fonctionne.",
+ "tech.rt.t": "IA en temps réel",
+ "tech.rt.d": "Gemini Live, Soniox et notre propre moteur audio traduisent la parole et la restituent à voix haute en quelques secondes.",
  "tech.dev.t": "Toutes les plateformes",
  "tech.dev.d": "iPhone, Android, services web et pages d'atterrissage, par une seule équipe.",
  "tech.priv.t": "La confidentialité d'abord",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Deux moteurs vocaux",
  "chuyou.f5d": "Reconnaissance en temps réel Soniox et Google Gemini, qui tourne sur votre propre compte Google gratuit. Toutes les langues de Gemini en Pro.",
  "chuyou.f6t": "Essayez gratuitement",
- "chuyou.f6d": "Chaque nouveau compte reçoit des minutes de traduction gratuites. Les forfaits Standard et Pro sont vendus uniquement via l'App Store."
+ "chuyou.f6d": "Chaque nouveau compte reçoit des minutes de traduction gratuites. Les forfaits Standard et Pro sont vendus uniquement via l'App Store.",
+ "dating.tag": "Action ou vérité pour les couples, chacun dans sa langue",
+ "dating.desc": "Un jeu à deux : Action ou vérité et Je n'ai jamais, avec trois niveaux, du flirt à l'audace. Chacun choisit sa langue et y voit la même carte. Jouez sur un seul téléphone ou invitez votre partenaire par lien ou QR code ; les questions sont dans l'application, elle fonctionne donc hors ligne. 18+.",
+ "badge.review": "En validation"
 }

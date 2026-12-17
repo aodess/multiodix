@@ -5,7 +5,7 @@
  "lang.label": "Ngôn ngữ",
  "hero.kicker": "Phát triển ứng dụng",
  "hero.title": "Ứng dụng cho mọi nền tảng",
- "hero.sub": "Multiodix xây dựng ứng dụng di động cho iPhone và Android, dịch vụ web và trang đích. Chúng tôi làm việc theo vibe coding: viết mã cùng AI, nhanh và cẩn thận.",
+ "hero.sub": "Multiodix là đội ngũ lập trình viên chuyên nghiệp. Chúng tôi viết bằng Swift, TypeScript, Python và Node.js: ứng dụng native và đa nền tảng cho iPhone và Android, dịch vụ web và bot Telegram để giao tiếp trực tiếp không rào cản ngôn ngữ: dịch giọng nói theo thời gian thực, cuộc gọi, nhắn tin và trò chơi.",
  "hero.cta": "Dự án của chúng tôi",
  "apps.title": "Dự án của chúng tôi",
  "chuyou.tag": "Phiên dịch trực tiếp trong tai nghe của bạn",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Ứng dụng nhắn tin nơi ai cũng nghe ngôn ngữ của mình",
  "worldtalk.desc": "WorldTalk là ứng dụng nhắn tin có bảng tin thế giới và radar người ở gần, không có rào cản ngôn ngữ. Bạn nói và viết bằng ngôn ngữ của mình; người khác thấy và nghe bạn bằng ngôn ngữ của họ. Dịch giọng nói trực tiếp 93 ngôn ngữ, nhờ Gemini.",
  "tech.title": "Cách chúng tôi xây dựng",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Chúng tôi xây dựng cùng AI, nên ý tưởng nhanh chóng trở thành ứng dụng chạy được.",
+ "tech.rt.t": "AI thời gian thực",
+ "tech.rt.d": "Gemini Live, Soniox và bộ máy âm thanh riêng của chúng tôi dịch lời nói và đọc lại chỉ trong vài giây.",
  "tech.dev.t": "Mọi nền tảng",
  "tech.dev.d": "iPhone, Android, dịch vụ web và trang đích từ một đội ngũ.",
  "tech.priv.t": "Quyền riêng tư là trên hết",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Hai bộ máy giọng nói",
  "chuyou.f5d": "Nhận dạng thời gian thực của Soniox cùng Google Gemini chạy trên tài khoản Google miễn phí của bạn. Mọi ngôn ngữ của Gemini trong Pro.",
  "chuyou.f6t": "Dùng thử miễn phí",
- "chuyou.f6d": "Mỗi tài khoản mới nhận phút dịch miễn phí. Gói Standard và Pro chỉ bán qua App Store."
+ "chuyou.f6d": "Mỗi tài khoản mới nhận phút dịch miễn phí. Gói Standard và Pro chỉ bán qua App Store.",
+ "dating.tag": "Thật hay thách cho cặp đôi, mỗi người một ngôn ngữ",
+ "dating.desc": "Trò chơi cho hai người: Thật hay thách và Tôi chưa từng, với ba cấp độ từ tán tỉnh đến táo bạo. Mỗi người chọn ngôn ngữ của mình và thấy cùng một thẻ bằng ngôn ngữ đó. Chơi trên một điện thoại hoặc mời người ấy bằng liên kết hay mã QR; câu hỏi có sẵn trong ứng dụng nên vẫn chơi được khi không có mạng. 18+.",
+ "badge.review": "Đang duyệt"
 }

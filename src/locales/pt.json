@@ -5,7 +5,7 @@
  "lang.label": "Idioma",
  "hero.kicker": "Desenvolvimento de apps",
  "hero.title": "Apps para todas as plataformas",
- "hero.sub": "A Multiodix cria apps móveis para iPhone e Android, serviços web e landing pages. Trabalhamos com vibe coding: escrevemos código junto com a IA, com rapidez e cuidado.",
+ "hero.sub": "Na Multiodix trabalha uma equipe de desenvolvedores profissionais. Programamos em Swift, TypeScript, Python e Node.js apps nativos e multiplataforma para iPhone e Android, serviços web e bots do Telegram para comunicação ao vivo sem barreiras de idioma: tradução de voz em tempo real, chamadas, mensagens e jogos.",
  "hero.cta": "Nossos projetos",
  "apps.title": "Nossos projetos",
  "chuyou.tag": "Um intérprete ao vivo nos seus fones",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Um mensageiro onde cada um ouve o próprio idioma",
  "worldtalk.desc": "WorldTalk é um mensageiro com um feed mundial e um radar de pessoas por perto, sem barreira de idioma. Você fala e escreve no seu idioma; os outros veem e ouvem você no deles. Tradução de voz ao vivo em 93 idiomas, com Gemini.",
  "tech.title": "Como criamos",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Criamos junto com a IA, e uma ideia vira rapidamente um app que funciona.",
+ "tech.rt.t": "IA em tempo real",
+ "tech.rt.d": "Gemini Live, Soniox e nosso próprio motor de áudio traduzem a fala e dão voz a ela em segundos.",
  "tech.dev.t": "Todas as plataformas",
  "tech.dev.d": "iPhone, Android, serviços web e landing pages de uma só equipe.",
  "tech.priv.t": "Privacidade em primeiro lugar",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Dois motores de voz",
  "chuyou.f5d": "Reconhecimento em tempo real da Soniox e Google Gemini, que roda na sua própria conta Google gratuita. Todos os idiomas do Gemini no Pro.",
  "chuyou.f6t": "Experimente grátis",
- "chuyou.f6d": "Toda conta nova ganha minutos de tradução grátis. Os pacotes Standard e Pro são vendidos só pela App Store."
+ "chuyou.f6d": "Toda conta nova ganha minutos de tradução grátis. Os pacotes Standard e Pro são vendidos só pela App Store.",
+ "dating.tag": "Verdade ou desafio para casais, cada um no seu idioma",
+ "dating.desc": "Um jogo a dois: Verdade ou desafio e Eu nunca, com três níveis, do flerte ao ousado. Cada um escolhe o seu idioma e vê a mesma carta nele. Joguem num só celular ou convide o parceiro por link ou QR code; as perguntas ficam dentro do app, então ele funciona offline. 18+.",
+ "badge.review": "Em análise"
 }

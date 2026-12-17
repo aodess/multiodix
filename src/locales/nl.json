@@ -5,7 +5,7 @@
  "lang.label": "Taal",
  "hero.kicker": "App-ontwikkeling",
  "hero.title": "Apps voor elk platform",
- "hero.sub": "Multiodix bouwt mobiele apps voor iPhone en Android, webdiensten en landingspagina's. We werken met vibe coding: we schrijven code samen met AI, snel en zorgvuldig.",
+ "hero.sub": "Bij Multiodix werkt een team van professionele ontwikkelaars. We schrijven in Swift, TypeScript, Python en Node.js native en cross-platform apps voor iPhone en Android, webdiensten en Telegram-bots voor live communicatie zonder taalbarrière: spraakvertaling in realtime, bellen, berichten en games.",
  "hero.cta": "Onze projecten",
  "apps.title": "Onze projecten",
  "chuyou.tag": "Een live tolk in je oordopjes",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Een messenger waarin iedereen zijn eigen taal hoort",
  "worldtalk.desc": "WorldTalk is een messenger met een wereldfeed en een radar van mensen in de buurt, zonder taalbarrière. Jij spreekt en schrijft in je eigen taal; anderen zien en horen je in die van hen. Live spraakvertaling in 93 talen, met Gemini.",
  "tech.title": "Hoe we bouwen",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "We bouwen samen met AI, zodat een idee snel een werkende app wordt.",
+ "tech.rt.t": "AI in realtime",
+ "tech.rt.d": "Gemini Live, Soniox en onze eigen audio-engine vertalen spraak en spreken die binnen seconden uit.",
  "tech.dev.t": "Elk platform",
  "tech.dev.d": "iPhone, Android, webdiensten en landingspagina's van één team.",
  "tech.priv.t": "Privacy voorop",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Twee spraakengines",
  "chuyou.f5d": "Realtime herkenning van Soniox plus Google Gemini, dat draait op je eigen gratis Google-account. Alle Gemini-talen in Pro.",
  "chuyou.f6t": "Probeer het gratis",
- "chuyou.f6d": "Elk nieuw account krijgt gratis vertaalminuten. Standard- en Pro-pakketten zijn alleen via de App Store te koop."
+ "chuyou.f6d": "Elk nieuw account krijgt gratis vertaalminuten. Standard- en Pro-pakketten zijn alleen via de App Store te koop.",
+ "dating.tag": "Truth or dare voor stellen, ieder in de eigen taal",
+ "dating.desc": "Een spel voor twee: Truth or dare en Ik heb nog nooit, met drie niveaus van flirterig tot gewaagd. Ieder kiest de eigen taal en ziet dezelfde kaart in die taal. Speel op één telefoon of nodig je partner uit met een link of QR-code; de vragen zitten in de app, dus hij werkt ook offline. 18+.",
+ "badge.review": "In beoordeling"
 }

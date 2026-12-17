@@ -5,7 +5,7 @@
  "lang.label": "Dil",
  "hero.kicker": "Uygulama geliştirme",
  "hero.title": "Her platform için uygulamalar",
- "hero.sub": "Multiodix, iPhone ve Android için mobil uygulamalar, web servisleri ve açılış sayfaları geliştirir. Vibe coding ile çalışıyoruz: kodu yapay zekâyla birlikte, hızlı ve özenle yazıyoruz.",
+ "hero.sub": "Multiodix'te profesyonel geliştiricilerden oluşan bir ekip çalışır. Swift, TypeScript, Python ve Node.js ile iPhone ve Android için yerel ve çapraz platform uygulamalar, web servisleri ve Telegram botları geliştiriyoruz; dil engeli olmadan canlı iletişim için: gerçek zamanlı konuşma çevirisi, aramalar, mesajlaşma ve oyunlar.",
  "hero.cta": "Projelerimiz",
  "apps.title": "Projelerimiz",
  "chuyou.tag": "Kulaklığında canlı bir tercüman",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Herkesin kendi dilini duyduğu bir mesajlaşma uygulaması",
  "worldtalk.desc": "WorldTalk, dünya akışı ve yakındaki insanlar için radarı olan, dil engeli olmayan bir mesajlaşma uygulamasıdır. Kendi dilinde konuşur ve yazarsın; diğerleri seni kendi dillerinde görür ve duyar. Gemini ile 93 dilde canlı konuşma çevirisi.",
  "tech.title": "Nasıl geliştiriyoruz",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Yapay zekâyla birlikte üretiyoruz; böylece bir fikir hızla çalışan bir uygulamaya dönüşüyor.",
+ "tech.rt.t": "Gerçek zamanlı yapay zekâ",
+ "tech.rt.d": "Gemini Live, Soniox ve kendi ses motorumuz konuşmayı saniyeler içinde çevirip seslendirir.",
  "tech.dev.t": "Her platform",
  "tech.dev.d": "iPhone, Android, web servisleri ve açılış sayfaları tek ekipten.",
  "tech.priv.t": "Önce gizlilik",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "İki konuşma motoru",
  "chuyou.f5d": "Soniox gerçek zamanlı tanıma ve kendi ücretsiz Google hesabında çalışan Google Gemini. Pro'da Gemini'nin tüm dilleri.",
  "chuyou.f6t": "Ücretsiz dene",
- "chuyou.f6d": "Her yeni hesap ücretsiz çeviri dakikaları alır. Standart ve Pro paketleri yalnızca App Store'da satılır."
+ "chuyou.f6d": "Her yeni hesap ücretsiz çeviri dakikaları alır. Standart ve Pro paketleri yalnızca App Store'da satılır.",
+ "dating.tag": "Çiftler için Doğruluk mu Cesaret mi, herkes kendi dilinde",
+ "dating.desc": "İki kişilik bir oyun: Doğruluk mu Cesaret mi ve Ben Daha Önce Hiç, flörtten cesura üç seviyeyle. Her partner kendi dilini seçer ve aynı kartı o dilde görür. Tek telefonda oynayın ya da partnerinizi bağlantı veya QR kodla davet edin; sorular uygulamanın içinde, bu yüzden çevrimdışı da çalışır. 18+.",
+ "badge.review": "İncelemede"
 }

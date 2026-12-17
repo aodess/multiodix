@@ -5,7 +5,7 @@
  "lang.label": "Jazyk",
  "hero.kicker": "Vývoj aplikací",
  "hero.title": "Aplikace pro všechny platformy",
- "hero.sub": "Multiodix vytváří mobilní aplikace pro iPhone a Android, webové služby a landing pages. Pracujeme metodou vibe coding: píšeme kód společně s AI, rychle a pečlivě.",
+ "hero.sub": "V Multiodix pracuje tým profesionálních vývojářů. Ve Swiftu, TypeScriptu, Pythonu a Node.js píšeme nativní i multiplatformní aplikace pro iPhone a Android, webové služby a boty pro Telegram pro živou komunikaci bez jazykových bariér: překlad řeči v reálném čase, hovory, zprávy a hry.",
  "hero.cta": "Naše projekty",
  "apps.title": "Naše projekty",
  "chuyou.tag": "Živý tlumočník ve vašich sluchátkách",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Messenger, ve kterém každý slyší svůj jazyk",
  "worldtalk.desc": "WorldTalk je messenger se světovým feedem a radarem lidí v okolí, bez jazykové bariéry. Mluvíte a píšete svým jazykem, ostatní vás vidí a slyší ve svém. Živý překlad řeči do 93 jazyků díky Gemini.",
  "tech.title": "Jak tvoříme",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Tvoříme společně s AI, takže se z nápadu rychle stane fungující aplikace.",
+ "tech.rt.t": "AI v reálném čase",
+ "tech.rt.d": "Gemini Live, Soniox a náš vlastní zvukový engine přeloží řeč a namluví ji během několika sekund.",
  "tech.dev.t": "Všechny platformy",
  "tech.dev.d": "iPhone, Android, webové služby a landing pages od jednoho týmu.",
  "tech.priv.t": "Soukromí na prvním místě",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Dva řečové enginy",
  "chuyou.f5d": "Rozpoznávání Soniox v reálném čase a Google Gemini, které běží na vašem bezplatném účtu Google. Všechny jazyky Gemini v Pro.",
  "chuyou.f6t": "Vyzkoušejte zdarma",
- "chuyou.f6d": "Každý nový účet dostane minuty překladu zdarma. Balíčky Standard a Pro se prodávají jen přes App Store."
+ "chuyou.f6d": "Každý nový účet dostane minuty překladu zdarma. Balíčky Standard a Pro se prodávají jen přes App Store.",
+ "dating.tag": "Pravda, nebo úkol pro páry, každý ve svém jazyce",
+ "dating.desc": "Hra pro dva: Pravda, nebo úkol a Nikdy jsem nikdy, se třemi úrovněmi od flirtu po odvážné. Každý si zvolí svůj jazyk a vidí v něm stejnou kartu. Hrajte na jednom telefonu, nebo partnera pozvěte odkazem či QR kódem; otázky jsou přímo v aplikaci, takže funguje i offline. 18+.",
+ "badge.review": "Ve schvalování"
 }

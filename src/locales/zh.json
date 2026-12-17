@@ -5,7 +5,7 @@
  "lang.label": "语言",
  "hero.kicker": "应用开发",
  "hero.title": "面向所有平台的应用",
- "hero.sub": "Multiodix 为 iPhone 和 Android 开发移动应用，也打造网络服务和落地页。我们采用氛围编程（vibe coding）：与 AI 一起快速、细致地编写代码。",
+ "hero.sub": "Multiodix 拥有一支专业的开发团队。我们使用 Swift、TypeScript、Python 和 Node.js，为 iPhone 和 Android 开发原生与跨平台应用，并打造网络服务和 Telegram 机器人，让人们跨越语言障碍实时交流：实时语音翻译、通话、即时通讯和游戏。",
  "hero.cta": "我们的项目",
  "apps.title": "我们的项目",
  "chuyou.tag": "耳机里的实时口译",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "人人都听到自己语言的通讯应用",
  "worldtalk.desc": "WorldTalk 是一款没有语言障碍的通讯应用,带有全球动态和附近的人雷达。你用自己的语言说话和书写,其他人用他们的语言看到和听到你。基于 Gemini 的 93 种语言实时语音翻译。",
  "tech.title": "我们的方法",
- "tech.rt.t": "氛围编程",
- "tech.rt.d": "我们与 AI 一起开发，让想法很快变成可用的应用。",
+ "tech.rt.t": "实时 AI",
+ "tech.rt.d": "Gemini Live、Soniox 和我们自研的音频引擎可在几秒内完成语音翻译并朗读出来。",
  "tech.dev.t": "所有平台",
  "tech.dev.d": "iPhone、Android、网络服务和落地页，由同一个团队完成。",
  "tech.priv.t": "隐私优先",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "双语音引擎",
  "chuyou.f5d": "Soniox 实时识别,加上在你自己免费 Google 账号上运行的 Google Gemini。Pro 支持 Gemini 的所有语言。",
  "chuyou.f6t": "免费试用",
- "chuyou.f6d": "每个新账号都会获得免费翻译时长。标准版和 Pro 套餐仅通过 App Store 销售。"
+ "chuyou.f6d": "每个新账号都会获得免费翻译时长。标准版和 Pro 套餐仅通过 App Store 销售。",
+ "dating.tag": "情侣版真心话大冒险，各用各的语言",
+ "dating.desc": "双人游戏：真心话大冒险和“我从来没有”，分为三个等级，从调情到大胆。每人选择自己的语言，看到的是同一张卡片的对应译文。可以在一部手机上玩，也可以通过链接或二维码邀请伴侣；题目内置在应用中，离线也能玩。18+。",
+ "badge.review": "审核中"
 }

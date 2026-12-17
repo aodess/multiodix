@@ -5,7 +5,7 @@
  "lang.label": "Sprache",
  "hero.kicker": "App-Entwicklung",
  "hero.title": "Apps für jede Plattform",
- "hero.sub": "Multiodix entwickelt mobile Apps für iPhone und Android, Webdienste und Landingpages. Wir arbeiten mit Vibe Coding: Wir schreiben Code gemeinsam mit KI, schnell und sorgfältig.",
+ "hero.sub": "Bei Multiodix arbeitet ein Team professioneller Entwickler. Wir schreiben in Swift, TypeScript, Python und Node.js native und plattformübergreifende Apps für iPhone und Android, Webdienste und Telegram-Bots für Live-Kommunikation ohne Sprachbarrieren: Sprachübersetzung in Echtzeit, Anrufe, Messaging und Spiele.",
  "hero.cta": "Unsere Projekte",
  "apps.title": "Unsere Projekte",
  "chuyou.tag": "Ein Live-Dolmetscher in deinen Kopfhörern",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Ein Messenger, in dem jeder seine eigene Sprache hört",
  "worldtalk.desc": "WorldTalk ist ein Messenger mit einem Welt-Feed und einem Radar für Menschen in der Nähe, ganz ohne Sprachbarriere. Du sprichst und schreibst in deiner Sprache; alle anderen sehen und hören dich in ihrer. Live-Sprachübersetzung in 93 Sprachen, mit Gemini.",
  "tech.title": "Wie wir entwickeln",
- "tech.rt.t": "Vibe Coding",
- "tech.rt.d": "Wir entwickeln gemeinsam mit KI, so wird aus einer Idee schnell eine funktionierende App.",
+ "tech.rt.t": "KI in Echtzeit",
+ "tech.rt.d": "Gemini Live, Soniox und unsere eigene Audio-Engine übersetzen Sprache und sprechen sie in Sekunden aus.",
  "tech.dev.t": "Jede Plattform",
  "tech.dev.d": "iPhone, Android, Webdienste und Landingpages aus einem Team.",
  "tech.priv.t": "Datenschutz zuerst",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Zwei Sprach-Engines",
  "chuyou.f5d": "Soniox-Echtzeiterkennung plus Google Gemini, das auf deinem eigenen kostenlosen Google-Konto läuft. Alle Gemini-Sprachen in Pro.",
  "chuyou.f6t": "Kostenlos testen",
- "chuyou.f6d": "Jedes neue Konto erhält kostenlose Übersetzungsminuten. Standard- und Pro-Pakete gibt es nur über den App Store."
+ "chuyou.f6d": "Jedes neue Konto erhält kostenlose Übersetzungsminuten. Standard- und Pro-Pakete gibt es nur über den App Store.",
+ "dating.tag": "Wahrheit oder Pflicht für Paare – jeder in seiner Sprache",
+ "dating.desc": "Ein Spiel zu zweit: Wahrheit oder Pflicht und Ich hab noch nie, mit drei Stufen von flirty bis gewagt. Jeder wählt seine Sprache und sieht dieselbe Karte darin. Spielt auf einem Handy oder ladet den Partner per Link oder QR-Code ein; die Fragen stecken in der App, deshalb läuft sie auch offline. Ab 18.",
+ "badge.review": "In Prüfung"
 }

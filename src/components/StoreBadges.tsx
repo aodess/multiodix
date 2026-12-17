@@ -3,18 +3,21 @@ import { asset } from "@/lib/site";
 
 /**
  * Official App Store and Google Play badges.
- * A missing link shows the badge dimmed with a "Coming soon" label.
+ * A missing link shows the badge dimmed with a "Coming soon" label ("In review" while Apple reviews it).
  */
 export function StoreBadges({
   locale,
   t,
   appStore,
   googlePlay,
+  review,
 }: {
   locale: Locale;
   t: Translate;
   appStore?: string;
   googlePlay?: string;
+  /** The App Store version is waiting for Apple's review. */
+  review?: boolean;
 }) {
   const play = asset(`/badges/google-play-${locale}.png`);
   const apple = asset("/badges/app-store.svg");
@@ -25,9 +28,9 @@ export function StoreBadges({
           <img src={apple} alt={t("btn.download")} height={44} />
         </a>
       ) : (
-        <span className="store soon" title={t("badge.soon")}>
+        <span className="store soon" title={t(review ? "badge.review" : "badge.soon")}>
           <img src={apple} alt={t("btn.download")} height={44} />
-          <em>{t("badge.soon")}</em>
+          <em>{t(review ? "badge.review" : "badge.soon")}</em>
         </span>
       )}
       {googlePlay ? (

@@ -5,7 +5,7 @@
  "lang.label": "Idioma",
  "hero.kicker": "Desarrollo de aplicaciones",
  "hero.title": "Aplicaciones para todas las plataformas",
- "hero.sub": "Multiodix crea aplicaciones móviles para iPhone y Android, servicios web y páginas de aterrizaje. Trabajamos con vibe coding: escribimos código junto con la IA, rápido y con cuidado.",
+ "hero.sub": "En Multiodix trabaja un equipo de desarrolladores profesionales. Programamos en Swift, TypeScript, Python y Node.js apps nativas y multiplataforma para iPhone y Android, servicios web y bots de Telegram para comunicarse en vivo sin barreras de idioma: traducción de voz en tiempo real, llamadas, mensajería y juegos.",
  "hero.cta": "Nuestros proyectos",
  "apps.title": "Nuestros proyectos",
  "chuyou.tag": "Un intérprete en vivo en tus auriculares",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Un mensajero donde cada uno oye su propio idioma",
  "worldtalk.desc": "WorldTalk es un mensajero con un feed mundial y un radar de personas cercanas, sin barrera de idioma. Hablas y escribes en tu idioma; los demás te ven y te oyen en el suyo. Traducción de voz en vivo en 93 idiomas, con Gemini.",
  "tech.title": "Cómo trabajamos",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Creamos junto con la IA, así una idea se convierte pronto en una aplicación que funciona.",
+ "tech.rt.t": "IA en tiempo real",
+ "tech.rt.d": "Gemini Live, Soniox y nuestro propio motor de audio traducen el habla y le dan voz en segundos.",
  "tech.dev.t": "Todas las plataformas",
  "tech.dev.d": "iPhone, Android, servicios web y páginas de aterrizaje de un solo equipo.",
  "tech.priv.t": "La privacidad, primero",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Dos motores de voz",
  "chuyou.f5d": "Reconocimiento en tiempo real de Soniox y Google Gemini, que funciona con tu propia cuenta gratuita de Google. Todos los idiomas de Gemini en Pro.",
  "chuyou.f6t": "Pruébalo gratis",
- "chuyou.f6d": "Cada cuenta nueva recibe minutos de traducción gratis. Los paquetes Standard y Pro se venden solo en el App Store."
+ "chuyou.f6d": "Cada cuenta nueva recibe minutos de traducción gratis. Los paquetes Standard y Pro se venden solo en el App Store.",
+ "dating.tag": "Verdad o reto para parejas, cada uno en su idioma",
+ "dating.desc": "Un juego para dos: Verdad o reto y Yo nunca, con tres niveles, de coqueto a atrevido. Cada uno elige su idioma y ve la misma carta en él. Jugad en un solo teléfono o invita a tu pareja con un enlace o un código QR; las preguntas están dentro de la app, así que funciona sin conexión. +18.",
+ "badge.review": "En revisión"
 }

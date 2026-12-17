@@ -1,6 +1,6 @@
 import type React from "react";
 import Link from "next/link";
-import { PROJECTS } from "@/content/apps";
+import { PROJECTS, projectState } from "@/content/apps";
 import { TesterForm } from "./TesterForm";
 import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
@@ -34,17 +34,21 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
 
+        <div className="sep sep-hero" aria-hidden="true"><span className="orb"><i /><b /></span></div>
+
         <section className="block" id="apps">
           <div className="wrap">
             <h2 className="sec reveal">{t("apps.title")}</h2>
             <div className="apps">
-              {PROJECTS.map((p) => (
+              {PROJECTS.map((p) => {
+                const st = projectState(p);
+                return (
                 <article
                   key={p.id}
                   className={`app ${p.id} reveal`}
                   style={{ ["--glow" as string]: p.glow } as React.CSSProperties}
                 >
-                  <span className={`stage ${p.stage}`}>{p.stage === "production" ? "Production" : "Pre-production"}</span>
+                  <span className={`stage ${st.stage}`}>{st.stage === "production" ? "Production" : "Pre-production"}</span>
                   <div className="head">
                     <img className="icon" src={asset(p.icon)} alt={p.name} width={68} height={68} />
                     <div>
@@ -58,17 +62,18 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <span key={c} className="chip">{c}</span>
                     ))}
                   </div>
-                  <StoreBadges locale={locale} t={t} appStore={p.storeUrl} googlePlay={p.playUrl} />
+                  <StoreBadges locale={locale} t={t} appStore={st.storeUrl} googlePlay={st.playUrl} review={p.review} />
                   <div className="actions">
                     {p.page && (
                       <Link className="btn ghost" href={localePath(locale, `/${p.page}/`)}>{t("btn.more")}</Link>
                     )}
-                    {p.status === "testing" && (
+                    {!st.live && (
                       <TesterForm app={p.id} name={p.name} lang={locale} label={t("btn.tester")} placeholder={t("tester.email")} send={t("tester.send")} ok={t("tester.ok")} err={t("tester.err")} close={t("btn.close")} />
                     )}
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>

@@ -5,7 +5,7 @@
  "lang.label": "Lingua",
  "hero.kicker": "Sviluppo di app",
  "hero.title": "App per ogni piattaforma",
- "hero.sub": "Multiodix crea app mobili per iPhone e Android, servizi web e landing page. Lavoriamo con il vibe coding: scriviamo il codice insieme all'IA, in modo rapido e accurato.",
+ "hero.sub": "In Multiodix lavora un team di sviluppatori professionisti. Scriviamo in Swift, TypeScript, Python e Node.js app native e multipiattaforma per iPhone e Android, servizi web e bot Telegram per comunicare dal vivo senza barriere linguistiche: traduzione vocale in tempo reale, chiamate, messaggistica e giochi.",
  "hero.cta": "I nostri progetti",
  "apps.title": "I nostri progetti",
  "chuyou.tag": "Un interprete dal vivo nei tuoi auricolari",
@@ -15,8 +15,8 @@
  "worldtalk.tag": "Un messenger dove ognuno sente la propria lingua",
  "worldtalk.desc": "WorldTalk è un messenger con un feed mondiale e un radar delle persone vicine, senza barriere linguistiche. Parli e scrivi nella tua lingua; gli altri ti vedono e ti sentono nella loro. Traduzione vocale dal vivo in 93 lingue, con Gemini.",
  "tech.title": "Come lavoriamo",
- "tech.rt.t": "Vibe coding",
- "tech.rt.d": "Creiamo insieme all'IA, così un'idea diventa presto un'app funzionante.",
+ "tech.rt.t": "IA in tempo reale",
+ "tech.rt.d": "Gemini Live, Soniox e il nostro motore audio traducono il parlato e gli danno voce in pochi secondi.",
  "tech.dev.t": "Ogni piattaforma",
  "tech.dev.d": "iPhone, Android, servizi web e landing page da un unico team.",
  "tech.priv.t": "Prima la privacy",
@@ -98,5 +98,8 @@
  "chuyou.f5t": "Due motori vocali",
  "chuyou.f5d": "Riconoscimento in tempo reale Soniox più Google Gemini, che gira sul tuo account Google gratuito. Tutte le lingue di Gemini in Pro.",
  "chuyou.f6t": "Provalo gratis",
- "chuyou.f6d": "Ogni nuovo account riceve minuti di traduzione gratuiti. I pacchetti Standard e Pro si acquistano solo sull'App Store."
+ "chuyou.f6d": "Ogni nuovo account riceve minuti di traduzione gratuiti. I pacchetti Standard e Pro si acquistano solo sull'App Store.",
+ "dating.tag": "Obbligo o verità per coppie, ognuno nella sua lingua",
+ "dating.desc": "Un gioco per due: Obbligo o verità e Non ho mai, con tre livelli, dal flirt all'audace. Ognuno sceglie la propria lingua e vede la stessa carta in quella lingua. Giocate su un solo telefono o invita il partner con un link o un codice QR; le domande sono dentro l'app, quindi funziona anche offline. 18+.",
+ "badge.review": "In revisione"
 }
