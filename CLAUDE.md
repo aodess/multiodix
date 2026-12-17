@@ -65,7 +65,7 @@
   в журналах не записано. Search Console для multiodix.com Claude не открывал: нужен вход в Google владельца
   (chenkoeniy@gmail.com) — встроенный браузер на его компьютере. Там: ресурс «Домен» multiodix.com → Файлы Sitemap →
   `https://multiodix.com/sitemap.xml` → «Проверка URL» → «Запросить индексирование» для `/`, `/ru/`, `/he/`, `/uk/`.
-- 18.12.2026: в разметку Organization/WebSite добавлено `alternateName` — «Мультиодикс», «Мультіодікс», «מולטיאודיקס»
+- 18.12.2026: в разметку Organization/WebSite добавлено `alternateName` — имя на всех 11 языках сайта с нелатинским письмом (ru, uk, he, ar, fa, el, zh, ja, ko, hi, th; список `BRAND_SPELLINGS` в `RootShell.tsx`, по слову владельца)
   (на странице не видно, только для поисковиков). Видимые тексты и заголовки не менялись.
 - 18.12.2026: IndexNow (Bing, Яндекс, Seznam, Naver): ключ — файл `public/<ключ>.txt`, после каждой выкладки по пушу
   workflow отправляет все адреса из sitemap. Google в IndexNow не участвует.

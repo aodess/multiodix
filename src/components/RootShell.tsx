@@ -5,7 +5,21 @@ import { languageRedirectScript } from "@/lib/lang-detect";
 import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
 import { FONT_FACE_CSS, fontPreloads } from "@/lib/fonts";
 
-const BRAND_SPELLINGS = ["Мультиодикс", "Мультіодікс", "מולטיאודיקס"];
+// One spelling for every language of the site that does not use Latin letters:
+// ru, uk, he, ar, fa, el, zh, ja, ko, hi, th. The other 13 languages write "Multiodix" as it is.
+const BRAND_SPELLINGS = [
+  "Мультиодикс",
+  "Мультіодікс",
+  "מולטיאודיקס",
+  "مولتيوديكس",
+  "مولتیودیکس",
+  "Μουλτιόντιξ",
+  "穆尔蒂奥迪克斯",
+  "マルチオディクス",
+  "멀티오딕스",
+  "मल्टीओडिक्स",
+  "มัลติโอดิกซ์",
+];
 
 /** Tells search engines who runs the site (shown in Google's knowledge panel and results). */
 const ORG_JSON_LD = JSON.stringify({
