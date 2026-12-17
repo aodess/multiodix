@@ -111,5 +111,17 @@
  "chuyou.f6d": "Elk nieuw account krijgt gratis vertaalminuten. Standard- en Pro-pakketten zijn alleen via de App Store te koop.",
  "dating.tag": "Truth or dare voor stellen, ieder in de eigen taal",
  "dating.desc": "Een spel voor twee: Truth or dare en Ik heb nog nooit, met drie niveaus van flirterig tot gewaagd. Ieder kiest de eigen taal en ziet dezelfde kaart in die taal. Speel op één telefoon of nodig je partner uit met een link of QR-code; de vragen zitten in de app, dus hij werkt ook offline. 18+.",
- "badge.review": "In beoordeling"
+ "badge.review": "In beoordeling",
+ "tst.title": "{app} voor Android: word tester",
+ "tst.note": "Op Android zit {app} in een gesloten test in Google Play. Meedoen is gratis en kost een minuut. Open de app een paar keer in twee weken: zo help je ons hem in Google Play voor iedereen uit te brengen.",
+ "tst.soon": "Aanmelden als tester kan over een paar dagen. De knoppen werken dan hier.",
+ "tst.s1h": "Word lid van de testersgroep",
+ "tst.s1p": "Er opent een Google-pagina. Tik op ‘Lid worden van groep’. Gebruik hetzelfde Google-account als in Google Play op je telefoon.",
+ "tst.s1b": "Lid worden",
+ "tst.s2h": "Bevestig je deelname",
+ "tst.s2p": "Tik op de Google Play-pagina op ‘Tester worden’.",
+ "tst.s2b": "Tester worden",
+ "tst.s3h": "Installeer de app",
+ "tst.s3p": "Installeer {app} via Google Play. De testversie werkt zichzelf bij, zoals elke app.",
+ "tst.s3b": "Openen in Google Play"
 }

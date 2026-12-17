@@ -111,5 +111,17 @@
  "chuyou.f6d": "Jedes neue Konto erhält kostenlose Übersetzungsminuten. Standard- und Pro-Pakete gibt es nur über den App Store.",
  "dating.tag": "Wahrheit oder Pflicht für Paare – jeder in seiner Sprache",
  "dating.desc": "Ein Spiel zu zweit: Wahrheit oder Pflicht und Ich hab noch nie, mit drei Stufen von flirty bis gewagt. Jeder wählt seine Sprache und sieht dieselbe Karte darin. Spielt auf einem Handy oder ladet den Partner per Link oder QR-Code ein; die Fragen stecken in der App, deshalb läuft sie auch offline. Ab 18.",
- "badge.review": "In Prüfung"
+ "badge.review": "In Prüfung",
+ "tst.title": "{app} für Android: werde Tester",
+ "tst.note": "Auf Android ist {app} im geschlossenen Test bei Google Play. Mitmachen ist kostenlos und dauert eine Minute. Öffne die App zwei Wochen lang ab und zu: So hilfst du uns, sie für alle bei Google Play zu veröffentlichen.",
+ "tst.soon": "Die Anmeldung für Tester öffnet in den nächsten Tagen. Die Buttons funktionieren dann direkt hier.",
+ "tst.s1h": "Tritt der Testergruppe bei",
+ "tst.s1p": "Eine Google-Seite öffnet sich. Tippe auf „Gruppe beitreten“. Nutze dasselbe Google-Konto wie bei Google Play auf deinem Handy.",
+ "tst.s1b": "Gruppe beitreten",
+ "tst.s2h": "Bestätige die Teilnahme",
+ "tst.s2p": "Tippe auf der Google-Play-Seite auf „Tester werden“.",
+ "tst.s2b": "Tester werden",
+ "tst.s3h": "Installiere die App",
+ "tst.s3p": "Installiere {app} über Google Play. Die Testversion aktualisiert sich selbst wie jede App.",
+ "tst.s3b": "In Google Play öffnen"
 }

@@ -111,5 +111,17 @@
  "chuyou.f6d": "Ogni nuovo account riceve minuti di traduzione gratuiti. I pacchetti Standard e Pro si acquistano solo sull'App Store.",
  "dating.tag": "Obbligo o verità per coppie, ognuno nella sua lingua",
  "dating.desc": "Un gioco per due: Obbligo o verità e Non ho mai, con tre livelli, dal flirt all'audace. Ognuno sceglie la propria lingua e vede la stessa carta in quella lingua. Giocate su un solo telefono o invita il partner con un link o un codice QR; le domande sono dentro l'app, quindi funziona anche offline. 18+.",
- "badge.review": "In revisione"
+ "badge.review": "In revisione",
+ "tst.title": "{app} per Android: diventa tester",
+ "tst.note": "Su Android, {app} è in test chiuso su Google Play. Partecipare è gratis e richiede un minuto. Apri l’app qualche volta per due settimane: così ci aiuti a pubblicarla su Google Play per tutti.",
+ "tst.soon": "Le iscrizioni dei tester aprono nei prossimi giorni. I pulsanti funzioneranno proprio qui.",
+ "tst.s1h": "Entra nel gruppo dei tester",
+ "tst.s1p": "Si apre una pagina Google. Tocca «Iscriviti al gruppo». Usa lo stesso account Google di Google Play sul telefono.",
+ "tst.s1b": "Entra nel gruppo",
+ "tst.s2h": "Conferma la partecipazione",
+ "tst.s2p": "Nella pagina di Google Play tocca «Diventa un tester».",
+ "tst.s2b": "Diventa tester",
+ "tst.s3h": "Installa l’app",
+ "tst.s3p": "Installa {app} da Google Play. La versione di prova si aggiorna da sola, come ogni app.",
+ "tst.s3b": "Apri in Google Play"
 }

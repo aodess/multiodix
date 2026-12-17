@@ -1,7 +1,6 @@
 import type React from "react";
 import Link from "next/link";
-import { PROJECTS, projectState } from "@/content/apps";
-import { TesterForm } from "./TesterForm";
+import { EXTERNAL_TESTER_PAGES, PROJECTS, projectState, TESTER_PAGES } from "@/content/apps";
 import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
@@ -83,8 +82,11 @@ export function HomePage({ locale }: { locale: Locale }) {
                     {p.page && (
                       <Link className="btn ghost" href={localePath(locale, `/${p.page}/`)}>{t("btn.more")}</Link>
                     )}
-                    {!st.live && (
-                      <TesterForm app={p.id} name={p.name} lang={locale} label={t("btn.tester")} placeholder={t("tester.email")} send={t("tester.send")} ok={t("tester.ok")} err={t("tester.err")} close={t("btn.close")} />
+                    {!st.playUrl && !p.iosOnly && TESTER_PAGES[p.id] && (
+                      <Link className="btn ghost tester" href={localePath(locale, `/${TESTER_PAGES[p.id].slug}/testers/`)}>{t("btn.tester")}</Link>
+                    )}
+                    {!st.playUrl && !p.iosOnly && EXTERNAL_TESTER_PAGES[p.id] && (
+                      <a className="btn ghost tester" href={`${EXTERNAL_TESTER_PAGES[p.id]}?lang=${locale}`}>{t("btn.tester")}</a>
                     )}
                   </div>
                 </article>

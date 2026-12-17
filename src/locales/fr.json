@@ -111,5 +111,17 @@
  "chuyou.f6d": "Chaque nouveau compte reçoit des minutes de traduction gratuites. Les forfaits Standard et Pro sont vendus uniquement via l'App Store.",
  "dating.tag": "Action ou vérité pour les couples, chacun dans sa langue",
  "dating.desc": "Un jeu à deux : Action ou vérité et Je n'ai jamais, avec trois niveaux, du flirt à l'audace. Chacun choisit sa langue et y voit la même carte. Jouez sur un seul téléphone ou invitez votre partenaire par lien ou QR code ; les questions sont dans l'application, elle fonctionne donc hors ligne. 18+.",
- "badge.review": "En validation"
+ "badge.review": "En validation",
+ "tst.title": "{app} sur Android : devenez testeur",
+ "tst.note": "Sur Android, {app} est en test fermé sur Google Play. C’est gratuit et prend une minute. Ouvrez l’appli plusieurs fois pendant deux semaines : vous nous aidez ainsi à la publier sur Google Play pour tous.",
+ "tst.soon": "Les inscriptions des testeurs ouvrent dans les prochains jours. Les boutons fonctionneront ici même.",
+ "tst.s1h": "Rejoignez le groupe de testeurs",
+ "tst.s1p": "Une page Google s’ouvre. Appuyez sur « Rejoindre le groupe ». Utilisez le même compte Google que dans Google Play sur votre téléphone.",
+ "tst.s1b": "Rejoindre le groupe",
+ "tst.s2h": "Confirmez votre participation",
+ "tst.s2p": "Sur la page Google Play, appuyez sur « Devenir testeur ».",
+ "tst.s2b": "Devenir testeur",
+ "tst.s3h": "Installez l’appli",
+ "tst.s3p": "Installez {app} depuis Google Play. La version de test se met à jour toute seule, comme toute appli.",
+ "tst.s3b": "Ouvrir dans Google Play"
 }

@@ -111,5 +111,17 @@
  "chuyou.f6d": "Toda conta nova ganha minutos de tradução grátis. Os pacotes Standard e Pro são vendidos só pela App Store.",
  "dating.tag": "Verdade ou desafio para casais, cada um no seu idioma",
  "dating.desc": "Um jogo a dois: Verdade ou desafio e Eu nunca, com três níveis, do flerte ao ousado. Cada um escolhe o seu idioma e vê a mesma carta nele. Joguem num só celular ou convide o parceiro por link ou QR code; as perguntas ficam dentro do app, então ele funciona offline. 18+.",
- "badge.review": "Em análise"
+ "badge.review": "Em análise",
+ "tst.title": "{app} para Android: seja testador",
+ "tst.note": "No Android, {app} está em teste fechado no Google Play. Participar é grátis e leva um minuto. Abra o app algumas vezes durante duas semanas: assim você nos ajuda a lançá-lo no Google Play para todos.",
+ "tst.soon": "As inscrições de testadores abrem nos próximos dias. Os botões vão funcionar aqui mesmo.",
+ "tst.s1h": "Entre no grupo de testadores",
+ "tst.s1p": "Uma página do Google vai abrir. Toque em «Participar do grupo». Use a mesma conta Google do Google Play no seu celular.",
+ "tst.s1b": "Entrar no grupo",
+ "tst.s2h": "Confirme sua participação",
+ "tst.s2p": "Na página do Google Play, toque em «Tornar-se testador».",
+ "tst.s2b": "Ser testador",
+ "tst.s3h": "Instale o app",
+ "tst.s3p": "Instale {app} pelo Google Play. A versão de teste se atualiza sozinha, como qualquer app.",
+ "tst.s3b": "Abrir no Google Play"
 }

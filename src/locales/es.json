@@ -111,5 +111,17 @@
  "chuyou.f6d": "Cada cuenta nueva recibe minutos de traducción gratis. Los paquetes Standard y Pro se venden solo en el App Store.",
  "dating.tag": "Verdad o reto para parejas, cada uno en su idioma",
  "dating.desc": "Un juego para dos: Verdad o reto y Yo nunca, con tres niveles, de coqueto a atrevido. Cada uno elige su idioma y ve la misma carta en él. Jugad en un solo teléfono o invita a tu pareja con un enlace o un código QR; las preguntas están dentro de la app, así que funciona sin conexión. +18.",
- "badge.review": "En revisión"
+ "badge.review": "En revisión",
+ "tst.title": "{app} para Android: hazte tester",
+ "tst.note": "En Android, {app} está en prueba cerrada en Google Play. Unirse es gratis y lleva un minuto. Abre la app varias veces durante dos semanas: así nos ayudas a publicarla en Google Play para todos.",
+ "tst.soon": "La inscripción de testers se abre en los próximos días. Los botones funcionarán aquí mismo.",
+ "tst.s1h": "Únete al grupo de testers",
+ "tst.s1p": "Se abrirá una página de Google. Pulsa «Unirse al grupo». Usa la misma cuenta de Google que tienes en Google Play en el móvil.",
+ "tst.s1b": "Unirse al grupo",
+ "tst.s2h": "Confirma tu participación",
+ "tst.s2p": "En la página de Google Play, pulsa «Convertirse en tester».",
+ "tst.s2b": "Hacerme tester",
+ "tst.s3h": "Instala la app",
+ "tst.s3p": "Instala {app} desde Google Play. La versión de prueba se actualiza sola, como cualquier app.",
+ "tst.s3b": "Abrir en Google Play"
 }

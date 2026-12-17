@@ -111,5 +111,17 @@
  "chuyou.f6d": "Her yeni hesap ücretsiz çeviri dakikaları alır. Standart ve Pro paketleri yalnızca App Store'da satılır.",
  "dating.tag": "Çiftler için Doğruluk mu Cesaret mi, herkes kendi dilinde",
  "dating.desc": "İki kişilik bir oyun: Doğruluk mu Cesaret mi ve Ben Daha Önce Hiç, flörtten cesura üç seviyeyle. Her partner kendi dilini seçer ve aynı kartı o dilde görür. Tek telefonda oynayın ya da partnerinizi bağlantı veya QR kodla davet edin; sorular uygulamanın içinde, bu yüzden çevrimdışı da çalışır. 18+.",
- "badge.review": "İncelemede"
+ "badge.review": "İncelemede",
+ "tst.title": "Android için {app}: test kullanıcısı olun",
+ "tst.note": "Android’de {app} şu an Google Play’de kapalı testte. Katılmak ücretsiz ve bir dakika sürer. İki hafta boyunca uygulamayı birkaç kez açın: böylece onu Google Play’de herkese sunmamıza yardım edersiniz.",
+ "tst.soon": "Test kullanıcısı kaydı önümüzdeki günlerde açılacak. Düğmeler burada çalışmaya başlayacak.",
+ "tst.s1h": "Test grubuna katılın",
+ "tst.s1p": "Bir Google sayfası açılır. «Gruba katıl» seçeneğine dokunun. Telefonunuzdaki Google Play ile aynı Google hesabını kullanın.",
+ "tst.s1b": "Gruba katıl",
+ "tst.s2h": "Teste katılımı onaylayın",
+ "tst.s2p": "Google Play sayfasında «Test kullanıcısı ol» seçeneğine dokunun.",
+ "tst.s2b": "Test kullanıcısı ol",
+ "tst.s3h": "Uygulamayı yükleyin",
+ "tst.s3p": "{app} uygulamasını Google Play’den yükleyin. Test sürümü her uygulama gibi kendiliğinden güncellenir.",
+ "tst.s3b": "Google Play’de aç"
 }

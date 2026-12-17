@@ -111,5 +111,17 @@
  "chuyou.f6d": "Every new account gets free translation minutes. Standard and Pro packages are sold only through the App Store.",
  "dating.tag": "Truth or Dare for couples, each in their own language",
  "dating.desc": "A game for two: Truth or Dare and Never Have I Ever, with three levels from flirty to bold. Each partner picks their own language and sees the same card in it. Play on one phone or invite your partner by link or QR code; the questions live inside the app, so it works offline. 18+.",
- "badge.review": "In review"
+ "badge.review": "In review",
+ "tst.title": "{app} for Android: become a tester",
+ "tst.note": "On Android, {app} is in a closed test on Google Play. Joining is free and takes a minute. Open the app a few times over two weeks: this helps us release it on Google Play for everyone.",
+ "tst.soon": "Tester sign-up opens in the next few days. The buttons will start working right here.",
+ "tst.s1h": "Join the testers group",
+ "tst.s1p": "A Google page opens. Tap “Join group”. Use the same Google account as in Google Play on your phone.",
+ "tst.s1b": "Join the group",
+ "tst.s2h": "Confirm you are in the test",
+ "tst.s2p": "On the Google Play page, tap “Become a tester”.",
+ "tst.s2b": "Become a tester",
+ "tst.s3h": "Install the app",
+ "tst.s3p": "Install {app} from Google Play. The test version updates by itself like any app.",
+ "tst.s3b": "Open in Google Play"
 }

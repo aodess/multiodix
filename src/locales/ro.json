@@ -111,5 +111,17 @@
  "chuyou.f6d": "Fiecare cont nou primește minute de traducere gratuite. Pachetele Standard și Pro se vând doar prin App Store.",
  "dating.tag": "Adevăr sau provocare pentru cupluri, fiecare în limba lui",
  "dating.desc": "Un joc în doi: Adevăr sau provocare și Eu niciodată, cu trei niveluri, de la flirt la îndrăzneț. Fiecare își alege limba și vede aceeași carte în ea. Jucați pe un singur telefon sau invită-ți partenerul cu un link sau un cod QR; întrebările sunt în aplicație, așa că merge și offline. 18+.",
- "badge.review": "În verificare"
+ "badge.review": "În verificare",
+ "tst.title": "{app} pentru Android: devino tester",
+ "tst.note": "Pe Android, {app} este în test închis în Google Play. Participarea e gratuită și durează un minut. Deschide aplicația de câteva ori în două săptămâni: așa ne ajuți s-o lansăm în Google Play pentru toți.",
+ "tst.soon": "Înscrierile testerilor se deschid în zilele următoare. Butoanele vor funcționa chiar aici.",
+ "tst.s1h": "Intră în grupul testerilor",
+ "tst.s1p": "Se deschide o pagină Google. Apasă „Alătură-te grupului”. Folosește același cont Google ca în Google Play pe telefon.",
+ "tst.s1b": "Intră în grup",
+ "tst.s2h": "Confirmă participarea",
+ "tst.s2p": "Pe pagina Google Play, apasă „Devino tester”.",
+ "tst.s2b": "Devino tester",
+ "tst.s3h": "Instalează aplicația",
+ "tst.s3p": "Instalează {app} din Google Play. Versiunea de test se actualizează singură, ca orice aplicație.",
+ "tst.s3b": "Deschide în Google Play"
 }

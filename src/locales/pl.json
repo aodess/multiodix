@@ -111,5 +111,17 @@
  "chuyou.f6d": "Każde nowe konto dostaje darmowe minuty tłumaczenia. Pakiety Standard i Pro są sprzedawane tylko w App Store.",
  "dating.tag": "Prawda czy wyzwanie dla par, każde w swoim języku",
  "dating.desc": "Gra dla dwojga: Prawda czy wyzwanie i Nigdy nie, z trzema poziomami — od flirtu po odważne. Każde wybiera swój język i widzi w nim tę samą kartę. Grajcie na jednym telefonie albo zaproś partnera linkiem lub kodem QR; pytania są w aplikacji, więc działa bez sieci. 18+.",
- "badge.review": "W weryfikacji"
+ "badge.review": "W weryfikacji",
+ "tst.title": "{app} na Androida: zostań testerem",
+ "tst.note": "Na Androidzie {app} jest w zamkniętym teście w Google Play. Udział jest bezpłatny i zajmuje minutę. Otwórz aplikację kilka razy w ciągu dwóch tygodni: tak pomożesz nam wydać ją w Google Play dla wszystkich.",
+ "tst.soon": "Zapisy testerów ruszą w najbliższych dniach. Przyciski zaczną działać właśnie tutaj.",
+ "tst.s1h": "Dołącz do grupy testerów",
+ "tst.s1p": "Otworzy się strona Google. Stuknij „Dołącz do grupy”. Użyj tego samego konta Google co w Google Play na telefonie.",
+ "tst.s1b": "Dołącz do grupy",
+ "tst.s2h": "Potwierdź udział w teście",
+ "tst.s2p": "Na stronie Google Play stuknij „Zostań testerem”.",
+ "tst.s2b": "Zostań testerem",
+ "tst.s3h": "Zainstaluj aplikację",
+ "tst.s3p": "Zainstaluj {app} z Google Play. Wersja testowa aktualizuje się sama, jak każda aplikacja.",
+ "tst.s3b": "Otwórz w Google Play"
 }

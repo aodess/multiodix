@@ -111,5 +111,17 @@
  "chuyou.f6d": "Každý nový účet dostane minuty překladu zdarma. Balíčky Standard a Pro se prodávají jen přes App Store.",
  "dating.tag": "Pravda, nebo úkol pro páry, každý ve svém jazyce",
  "dating.desc": "Hra pro dva: Pravda, nebo úkol a Nikdy jsem nikdy, se třemi úrovněmi od flirtu po odvážné. Každý si zvolí svůj jazyk a vidí v něm stejnou kartu. Hrajte na jednom telefonu, nebo partnera pozvěte odkazem či QR kódem; otázky jsou přímo v aplikaci, takže funguje i offline. 18+.",
- "badge.review": "Ve schvalování"
+ "badge.review": "Ve schvalování",
+ "tst.title": "{app} pro Android: staňte se testerem",
+ "tst.note": "Na Androidu je {app} v uzavřeném testu v Google Play. Účast je zdarma a zabere minutu. Během dvou týdnů aplikaci několikrát otevřete: pomůžete nám ji vydat v Google Play pro všechny.",
+ "tst.soon": "Přihlášky testerů se otevřou v příštích dnech. Tlačítka začnou fungovat přímo tady.",
+ "tst.s1h": "Přidejte se do skupiny testerů",
+ "tst.s1p": "Otevře se stránka Google. Klepněte na „Připojit se ke skupině“. Použijte stejný účet Google jako v Google Play v telefonu.",
+ "tst.s1b": "Připojit se ke skupině",
+ "tst.s2h": "Potvrďte účast v testu",
+ "tst.s2p": "Na stránce Google Play klepněte na „Stát se testerem“.",
+ "tst.s2b": "Stát se testerem",
+ "tst.s3h": "Nainstalujte aplikaci",
+ "tst.s3p": "Nainstalujte {app} z Google Play. Testovací verze se aktualizuje sama jako každá aplikace.",
+ "tst.s3b": "Otevřít v Google Play"
 }

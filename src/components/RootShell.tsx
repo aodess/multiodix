@@ -8,10 +8,18 @@ import { FONT_FACE_CSS, fontPreloads } from "@/lib/fonts";
 /** Tells search engines who runs the site (shown in Google's knowledge panel and results). */
 const ORG_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Multiodix",
-  url: `${SITE_URL}/`,
-  email: CONTACT_EMAIL,
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#org`,
+      name: "Multiodix",
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/favicon.svg`,
+      email: CONTACT_EMAIL,
+    },
+    // Lets Google show "Multiodix" as the site name in results.
+    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: "Multiodix", url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },
+  ],
 });
 
 /**

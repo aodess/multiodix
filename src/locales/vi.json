@@ -111,5 +111,17 @@
  "chuyou.f6d": "Mỗi tài khoản mới nhận phút dịch miễn phí. Gói Standard và Pro chỉ bán qua App Store.",
  "dating.tag": "Thật hay thách cho cặp đôi, mỗi người một ngôn ngữ",
  "dating.desc": "Trò chơi cho hai người: Thật hay thách và Tôi chưa từng, với ba cấp độ từ tán tỉnh đến táo bạo. Mỗi người chọn ngôn ngữ của mình và thấy cùng một thẻ bằng ngôn ngữ đó. Chơi trên một điện thoại hoặc mời người ấy bằng liên kết hay mã QR; câu hỏi có sẵn trong ứng dụng nên vẫn chơi được khi không có mạng. 18+.",
- "badge.review": "Đang duyệt"
+ "badge.review": "Đang duyệt",
+ "tst.title": "{app} cho Android: trở thành người thử nghiệm",
+ "tst.note": "Trên Android, {app} đang thử nghiệm kín trên Google Play. Tham gia miễn phí và chỉ mất một phút. Hãy mở ứng dụng vài lần trong hai tuần: như vậy bạn giúp chúng tôi phát hành trên Google Play cho mọi người.",
+ "tst.soon": "Đăng ký người thử nghiệm sẽ mở trong vài ngày tới. Các nút sẽ hoạt động ngay tại đây.",
+ "tst.s1h": "Tham gia nhóm thử nghiệm",
+ "tst.s1p": "Một trang Google sẽ mở ra. Nhấn “Tham gia nhóm”. Dùng cùng tài khoản Google với Google Play trên điện thoại.",
+ "tst.s1b": "Tham gia nhóm",
+ "tst.s2h": "Xác nhận tham gia thử nghiệm",
+ "tst.s2p": "Trên trang Google Play, nhấn “Trở thành người thử nghiệm”.",
+ "tst.s2b": "Tham gia thử nghiệm",
+ "tst.s3h": "Cài ứng dụng",
+ "tst.s3p": "Cài {app} từ Google Play. Bản thử nghiệm tự cập nhật như mọi ứng dụng.",
+ "tst.s3b": "Mở trong Google Play"
 }

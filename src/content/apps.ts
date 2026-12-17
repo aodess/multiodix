@@ -111,8 +111,9 @@ export function getApp(id: AppId): AppInfo {
  * Everything shown on the home page. To add a project, add one entry here
  * (and its tag and desc keys in the locale files).
  * appStoreId / playId: the build asks the stores whether the app is out yet (scripts/store-status.mjs).
- * Once a store has it, the card becomes "Production" with a working store badge and the tester button goes away.
- * Until then the badge says "Coming soon" (or "In review" with review: true) and visitors can ask to test it.
+ * Once a store has it, the card becomes "Production" with a working store badge.
+ * Until then the badge says "Coming soon" (or "In review" with review: true).
+ * Until the app is in Google Play, the card links to its tester page (TESTER_PAGES, EXTERNAL_TESTER_PAGES).
  */
 export interface ProjectCard {
   id: string;
@@ -202,6 +203,25 @@ export const PROJECTS: ProjectCard[] = [
   },
 ];
 
-export function testerMailto(email: string, name: string): string {
-  return `mailto:${email}?subject=${encodeURIComponent(`${name}: beta tester`)}`;
+
+/**
+ * Android testers: while an app is not in Google Play, its card shows "Become a tester".
+ * People join by link (Google group, then the Play test, then the download), not by email.
+ */
+export interface TesterSetup {
+  name: string;
+  icon: string;
+  playId: string;
+  /** Join link of the Google group that is the closed test's tester list. Until it is set, the steps show with the buttons off. */
+  group?: string;
 }
+
+/** Tester pages on this site, by card id; the page lives at /<slug>/testers/ in every language. */
+export const TESTER_PAGES: Record<string, TesterSetup & { slug: string }> = {
+  datinggames: { slug: "dating-games", name: "Dating Games", icon: "/img/dating.webp", playId: "com.aodess.datinggames" },
+};
+
+/** Tester pages kept by the app's own project; "?lang=" and the visitor's language are added. */
+export const EXTERNAL_TESTER_PAGES: Record<string, string> = {
+  worldtalk: "https://worldtalk.multiodix.com/testers.html",
+};

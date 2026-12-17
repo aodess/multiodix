@@ -111,5 +111,17 @@
  "chuyou.f6d": "Setiap akun baru mendapat menit terjemahan gratis. Paket Standard dan Pro hanya dijual melalui App Store.",
  "dating.tag": "Truth or Dare untuk pasangan, masing-masing dalam bahasanya",
  "dating.desc": "Permainan untuk berdua: Truth or Dare dan Never Have I Ever, dengan tiga level dari genit hingga berani. Masing-masing memilih bahasanya sendiri dan melihat kartu yang sama dalam bahasa itu. Main di satu ponsel atau undang pasangan lewat tautan atau kode QR; pertanyaannya ada di dalam aplikasi, jadi tetap jalan tanpa internet. 18+.",
- "badge.review": "Dalam peninjauan"
+ "badge.review": "Dalam peninjauan",
+ "tst.title": "{app} untuk Android: jadi penguji",
+ "tst.note": "Di Android, {app} sedang dalam uji tertutup di Google Play. Gratis dan hanya semenit. Buka aplikasinya beberapa kali selama dua minggu: dengan begitu Anda membantu kami merilisnya di Google Play untuk semua orang.",
+ "tst.soon": "Pendaftaran penguji dibuka dalam beberapa hari. Tombolnya akan berfungsi di sini.",
+ "tst.s1h": "Gabung ke grup penguji",
+ "tst.s1p": "Halaman Google akan terbuka. Ketuk “Gabung ke grup”. Gunakan akun Google yang sama dengan Google Play di ponsel Anda.",
+ "tst.s1b": "Gabung ke grup",
+ "tst.s2h": "Konfirmasi ikut pengujian",
+ "tst.s2p": "Di halaman Google Play, ketuk “Jadi penguji”.",
+ "tst.s2b": "Jadi penguji",
+ "tst.s3h": "Pasang aplikasinya",
+ "tst.s3p": "Pasang {app} dari Google Play. Versi uji diperbarui sendiri seperti aplikasi biasa.",
+ "tst.s3b": "Buka di Google Play"
 }

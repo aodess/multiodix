@@ -1,0 +1,50 @@
+import type React from "react";
+import { TESTER_PAGES } from "@/content/apps";
+import { getTranslator, type Locale, type MessageKey } from "@/lib/i18n";
+import { asset } from "@/lib/site";
+import { Effects } from "./Effects";
+import { SiteFooter } from "./SiteFooter";
+import { SiteHeader } from "./SiteHeader";
+
+/** "Become a tester" for Android: three steps, each a link (Google group, the Play test, the download). */
+export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
+  const t = getTranslator(locale);
+  const s = TESTER_PAGES[id];
+  const tx = (k: MessageKey) => t(k).split("{app}").join(s.name);
+  const ready = Boolean(s.group);
+  const steps: [MessageKey, MessageKey, MessageKey, string | undefined][] = [
+    ["tst.s1h", "tst.s1p", "tst.s1b", s.group],
+    ["tst.s2h", "tst.s2p", "tst.s2b", `https://play.google.com/apps/testing/${s.playId}`],
+    ["tst.s3h", "tst.s3p", "tst.s3b", `https://play.google.com/store/apps/details?id=${s.playId}`],
+  ];
+  return (
+    <>
+      <SiteHeader locale={locale} t={t} path={`/${s.slug}/testers/`} />
+      <main className={`wrap page page-testers page-${id}`}>
+        <div className="reveal">
+          <img className="app-icon" src={asset(s.icon)} alt={s.name} width={84} height={84} />
+          <p className="app-name">{s.name}</p>
+          <h1 className="grad">{tx("tst.title")}</h1>
+          <p className="lead">{tx("tst.note")}</p>
+          {!ready && <p className="tst-soon">{tx("tst.soon")}</p>}
+        </div>
+        <ol className="tst-steps">
+          {steps.map(([h, p, b, href], i) => (
+            <li key={h} className="feat reveal" style={{ ["--d" as string]: `${i * 0.12}s` } as React.CSSProperties}>
+              <span className="tst-n" aria-hidden="true">{i + 1}</span>
+              <h4>{tx(h)}</h4>
+              <p>{tx(p)}</p>
+              {ready && href ? (
+                <a className="btn" href={href} target="_blank" rel="noopener">{tx(b)}</a>
+              ) : (
+                <span className="btn ghost off" aria-disabled="true">{tx(b)}</span>
+              )}
+            </li>
+          ))}
+        </ol>
+      </main>
+      <SiteFooter t={t} />
+      <Effects />
+    </>
+  );
+}
