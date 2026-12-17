@@ -50,7 +50,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 >
                   <span className={`stage ${st.stage}`}>{st.stage === "production" ? "Production" : "Pre-production"}</span>
                   <div className="head">
-                    <img className="icon" src={asset(p.icon)} alt={p.name} width={68} height={68} />
+                    <img className="icon" src={asset(p.icon)} alt={p.name} width={68} height={68} loading="lazy" decoding="async" />
                     <div>
                       <h3>{p.name}</h3>
                       <div className="tag">{t(p.tag)}</div>
@@ -128,7 +128,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {BOTS.filter((b) => b.demo).map((b) => (
               <div key={b.id} id={`preview-${b.id}`} className="preview" popover="auto">
                 <div className="preview-head">
-                  <img src={asset(b.img)} alt="" width={56} height={56} />
+                  <img src={asset(b.img)} alt="" width={56} height={56} loading="lazy" decoding="async" />
                   <div>
                     <h3>{b.name}</h3>
                     {b.closed && <span className="badge static">{t("badge.private")}</span>}

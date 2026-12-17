@@ -23,48 +23,20 @@ import vi from "@/locales/vi.json";
 import th from "@/locales/th.json";
 import fa from "@/locales/fa.json";
 
+import type { Locale } from "./locales";
+
+export * from "./locales";
+
 export type Dictionary = typeof en;
 export type MessageKey = keyof Dictionary;
 
-const DICTIONARIES = {
+const DICTIONARIES: Record<Locale, Partial<Dictionary>> = {
   en, ru, uk, he, ar, es, fr, de, it, pt, tr, pl, nl, ro, cs, el, zh, ja, ko, hi, id, vi, th, fa,
-} satisfies Record<string, Partial<Dictionary>>;
-
-export type Locale = keyof typeof DICTIONARIES;
-
-export const DEFAULT_LOCALE: Locale = "en";
-
-/** Native names, shown in the language menu. */
-export const LOCALE_NAMES: Record<Locale, string> = {
-  en: "English", ru: "Русский", uk: "Українська", he: "עברית", ar: "العربية", es: "Español",
-  fr: "Français", de: "Deutsch", it: "Italiano", pt: "Português", tr: "Türkçe", pl: "Polski",
-  nl: "Nederlands", ro: "Română", cs: "Čeština", el: "Ελληνικά", zh: "中文", ja: "日本語",
-  ko: "한국어", hi: "हिन्दी", id: "Bahasa Indonesia", vi: "Tiếng Việt", th: "ไทย", fa: "فارسی",
 };
-
-export const LOCALES = Object.keys(LOCALE_NAMES) as Locale[];
-
-/** Locales served under their own path prefix (English lives at the root). */
-export const PREFIXED_LOCALES = LOCALES.filter((l) => l !== DEFAULT_LOCALE);
-
-const RTL = new Set<Locale>(["he", "ar", "fa"]);
-
-export function isLocale(value: string): value is Locale {
-  return value in DICTIONARIES;
-}
-
-export function direction(locale: Locale): "rtl" | "ltr" {
-  return RTL.has(locale) ? "rtl" : "ltr";
-}
 
 export type Translate = (key: MessageKey) => string;
 
 export function getTranslator(locale: Locale): Translate {
-  const dict: Partial<Dictionary> = DICTIONARIES[locale];
+  const dict = DICTIONARIES[locale];
   return (key) => dict[key] ?? en[key];
-}
-
-/** Path of a page in a given locale. `path` starts and ends with "/". */
-export function localePath(locale: Locale, path = "/"): string {
-  return locale === DEFAULT_LOCALE ? path : `/${locale}${path}`;
 }

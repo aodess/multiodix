@@ -15,7 +15,7 @@ function ChuyouScreen() {
     <div className="scr-chuyou">
       <div className="rings">
         <span /><span /><span />
-        <img src={asset("/img/chuyou.png")} alt="" width={96} height={96} />
+        <img src={asset("/img/chuyou.webp")} alt="" width={96} height={96} />
       </div>
       <div className="bars">
         {Array.from({ length: 14 }, (_, i) => (
@@ -37,7 +37,7 @@ function WorldTalkScreen() {
       <div className="bubble b2"><em />Отлично, спасибо!</div>
       <div className="bubble b2 tr"><em />Muy bien, gracias</div>
       <div className="mic">
-        <img src={asset("/img/worldtalk.png")} alt="" width={64} height={64} />
+        <img src={asset("/img/worldtalk.webp")} alt="" width={64} height={64} />
       </div>
     </div>
   );

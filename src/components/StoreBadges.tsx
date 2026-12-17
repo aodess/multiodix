@@ -19,27 +19,27 @@ export function StoreBadges({
   /** The App Store version is waiting for Apple's review. */
   review?: boolean;
 }) {
-  const play = asset(`/badges/google-play-${locale}.png`);
+  const play = asset(`/badges/google-play-${locale}.webp`);
   const apple = asset("/badges/app-store.svg");
   return (
     <div className="stores">
       {appStore ? (
         <a className="store" href={appStore} aria-label={t("btn.download")}>
-          <img src={apple} alt={t("btn.download")} height={44} />
+          <img src={apple} alt={t("btn.download")} width={132} height={44} loading="lazy" decoding="async" />
         </a>
       ) : (
         <span className="store soon" title={t(review ? "badge.review" : "badge.soon")}>
-          <img src={apple} alt={t("btn.download")} height={44} />
+          <img src={apple} alt={t("btn.download")} width={132} height={44} loading="lazy" decoding="async" />
           <em>{t(review ? "badge.review" : "badge.soon")}</em>
         </span>
       )}
       {googlePlay ? (
         <a className="store" href={googlePlay} aria-label={t("btn.gp")}>
-          <img src={play} alt={t("btn.gp")} height={44} />
+          <img src={play} alt={t("btn.gp")} width={148} height={44} loading="lazy" decoding="async" />
         </a>
       ) : (
         <span className="store soon" title={t("badge.soon")}>
-          <img src={play} alt={t("btn.gp")} height={44} />
+          <img src={play} alt={t("btn.gp")} width={148} height={44} loading="lazy" decoding="async" />
           <em>{t("badge.soon")}</em>
         </span>
       )}

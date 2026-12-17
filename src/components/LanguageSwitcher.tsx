@@ -1,6 +1,6 @@
 "use client";
 
-import { LOCALE_NAMES, LOCALES, localePath, type Locale } from "@/lib/i18n";
+import { LOCALE_NAMES, LOCALES, localePath, type Locale } from "@/lib/locales";
 import { BASE_PATH } from "@/lib/site";
 import { LANG_STORAGE_KEY } from "@/lib/lang-detect";
 

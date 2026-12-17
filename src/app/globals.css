@@ -3,11 +3,25 @@
   /* text colours: warm bone headings, parchment body, amber signal for actions */
   --text:#ede6d8;--body:#cbc5bb;--muted:#9a948b;--amber:#ffb648;--amber-hi:#ffd27a;--lilac:#bbaeff;--coral:#ff7a4d;
   --a1:#4f6bff;--a2:#9b5cff;--a3:#45e3c8;--radius:22px;
-  /* Science Gothic for headings, Geologica for text; Hebrew, Arabic/Persian, Hindi and Thai get matching faces */
-  --display:"Science Gothic Variable","IBM Plex Sans Hebrew","Vazirmatn Variable","Anek Devanagari Variable","Chakra Petch","Geologica Variable",system-ui,-apple-system,"PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans CJK SC",sans-serif;
-  --font:"Geologica Variable","IBM Plex Sans Hebrew","Vazirmatn Variable","Anek Devanagari Variable",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans",sans-serif;
+  /* Fonts: Science Gothic for headings, Geologica for text (families and files: src/lib/fonts.ts).
+     Each language group gets its own single-file family; scripts without these fonts get a matching face. */
+  --sys:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans",sans-serif;
+  --f-display:"MX Display Latin";--f-text:"MX Text Latin";--f-script:"MX Text Latin";--f-script-display:var(--f-script);
   /* corner cut of the buttons */
   --cut:10px;
+}
+:root:lang(ru),:root:lang(uk){--f-display:"MX Display Cyr";--f-text:"MX Text Cyr";--f-script:"MX Text Cyr"}
+:root:lang(tr),:root:lang(pl),:root:lang(ro),:root:lang(cs),:root:lang(vi){--f-display:"MX Display Ext";--f-text:"MX Text Ext";--f-script:"MX Text Ext"}
+:root:lang(el){--f-text:"MX Text Greek";--f-script:"MX Text Greek"}
+:root:lang(he){--f-script:"MX Hebrew"}
+:root:lang(ar),:root:lang(fa){--f-script:"MX Arabic"}
+:root:lang(hi){--f-script:"MX Devanagari"}
+:root:lang(th){--f-script-display:"MX Thai"}
+/* policy pages hold English and Russian (CHUYOU Ride also Hebrew) on one page */
+.legal{--f-display:"MX Display Mixed";--f-text:"MX Text Mixed";--f-script:"MX Hebrew";--f-script-display:var(--f-script);font-family:var(--font)}
+:root,.legal{
+  --display:var(--f-display),"MX Display Fallback",var(--f-script-display),var(--f-text),"MX Text Fallback",var(--sys);
+  --font:var(--f-text),var(--f-script),"MX Text Fallback",var(--sys);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -31,7 +45,8 @@ nav.links a:hover{color:var(--text)}
 @media (max-width:760px){nav.links{display:none}.lang{margin-inline-start:auto}}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
-#sky{position:absolute;inset:0;width:100%;height:100%}
+#sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+#sky.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .wrap{position:relative;z-index:2;padding:120px 0 36px}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--font);letter-spacing:.01em;color:var(--text);border:1px solid #ffffff1f;border-radius:4px;padding:8px 13px;background:#ffffff08}
@@ -53,7 +68,6 @@ h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;m
 .btn:active{transform:translateY(1px);filter:drop-shadow(0 4px 10px rgba(255,182,72,.2))}
 .btn:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
 .btn:disabled{opacity:.6;cursor:wait}
-.btn .arrow{display:none}
 .btn.ghost{margin-top:0;padding:11px 18px;padding-inline-start:34px;font-size:14.5px;font-weight:600;color:var(--text);filter:none;--edge:rgba(237,230,216,.26);--led:#575262;--halo:transparent;--led-x:16px;transition:transform .2s}
 .btn.ghost::before{z-index:-2;background:var(--edge);transition:none}
 .btn.ghost::after{position:absolute;inset:1.5px;z-index:-1;width:auto;height:auto;opacity:1;--cut:9.4px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));background:radial-gradient(circle at var(--led-x) 50%,var(--led) 0 3px,var(--halo) 3.6px,transparent 10px),#0d0f18;animation:none}
@@ -143,7 +157,6 @@ footer.bot a{color:var(--muted)}
 .page-worldtalk .app-icon{box-shadow:0 10px 40px #3fae8a66}
 .app-name{margin:14px 0 0;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--muted)}
 .more-links{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px}
-[dir=rtl] .arrow{display:inline-block;transform:scaleX(-1)}
 .feat .ic svg{color:#b9c4ff}
 
 /* --- animated phone screens --- */

@@ -36,7 +36,7 @@ export const APPS: AppInfo[] = [
   {
     id: "chuyou",
     name: "CHUYOU",
-    icon: "/img/chuyou.png",
+    icon: "/img/chuyou.webp",
     storeUrl: "https://apps.apple.com/app/id6840530989",
     promo: { src: "/video/chuyou-promo-2.mp4", poster: "/video/chuyou-promo-2.jpg" },
     chips: ["iPhone", "AirPods", "Swift", "Gemini"],
@@ -67,7 +67,7 @@ export const APPS: AppInfo[] = [
   {
     id: "worldtalk",
     name: "WorldTalk",
-    icon: "/img/worldtalk.png",
+    icon: "/img/worldtalk.webp",
     storeUrl: "https://apps.apple.com/app/id6838925225",
     promo: { src: "/video/worldtalk-promo.mp4", poster: "/video/worldtalk-promo.jpg" },
     demo: { src: "/video/worldtalk-google-oauth-demo.mp4", poster: "/video/worldtalk-google-oauth-demo.jpg" },
@@ -164,7 +164,7 @@ export const PROJECTS: ProjectCard[] = [
   {
     id: "dzvin",
     name: "DZVIN",
-    icon: "/img/dzvin.png",
+    icon: "/img/dzvin.webp",
     chips: ["iPhone", "Swift", "CallKit", "Gemini"],
     tag: "dzvin.tag",
     desc: "dzvin.desc",
@@ -175,7 +175,7 @@ export const PROJECTS: ProjectCard[] = [
   {
     id: "ride",
     name: "CHUYOU Ride",
-    icon: "/img/ride.png",
+    icon: "/img/ride.webp",
     chips: ["iPhone", "Swift", "AirPods", "Offline"],
     tag: "ride.tag",
     desc: "ride.desc",
@@ -185,7 +185,7 @@ export const PROJECTS: ProjectCard[] = [
   {
     id: "datinggames",
     name: "Dating Games",
-    icon: "/img/dating.png",
+    icon: "/img/dating.webp",
     chips: ["iPhone", "Android", "React Native", "Expo"],
     tag: "dating.tag",
     desc: "dating.desc",

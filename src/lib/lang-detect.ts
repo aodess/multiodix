@@ -1,4 +1,4 @@
-import { LOCALES } from "./i18n";
+import { LOCALES } from "./locales";
 import { BASE_PATH } from "./site";
 
 export const LANG_STORAGE_KEY = "mx-lang";

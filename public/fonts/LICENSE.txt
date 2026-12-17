@@ -1,0 +1,9 @@
+Fonts in this folder are subsets of open-source fonts, each licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). Built by scripts/build-fonts.py from https://github.com/google/fonts.
+
+Science Gothic (display-*): Copyright © 2025 The Science Gothic Project Authors (https://github.com/googlefonts/science-gothic/blob/main/AUTHORS.txt)
+Geologica (text-*): Copyright 2020 The Geologica Project Authors (https://github.com/googlefonts/geologica)
+IBM Plex Sans Hebrew (hebrew-*): Copyright 2019 IBM Corp. All rights reserved.
+Vazirmatn (arabic): Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)
+Anek Devanagari (devanagari): Copyright 2021 The Anek Project Authors (https://github.com/EkType/Anek)
+Chakra Petch (thai-*): Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)

@@ -29,9 +29,12 @@ before every build `scripts/store-status.mjs` asks both stores about each `appSt
 - Static export: the whole site builds to plain HTML, CSS and JavaScript in `out/`
 - 24 languages, with right-to-left layout for Hebrew, Arabic and Persian
 - No tracking, no cookies, no external fonts
-- Fonts are self-hosted from npm (`@fontsource`): Science Gothic for headings, Geologica for text,
-  IBM Plex Sans Hebrew, Vazirmatn (Arabic, Persian), Anek Devanagari (Hindi) and Chakra Petch (Thai headings).
-  Each file has a unicode-range, so a visitor downloads only the scripts of their language.
+- Fonts are our own files in `public/fonts/`, made by `scripts/build-fonts.py` from the original
+  Science Gothic (headings), Geologica (text), IBM Plex Sans Hebrew, Vazirmatn (Arabic, Persian),
+  Anek Devanagari (Hindi) and Chakra Petch (Thai headings). Every language group has ONE file per font,
+  the page preloads it and the text is drawn once, already in its final font (`font-display: block`),
+  so nothing jumps while the page loads. Families and the per-language list: `src/lib/fonts.ts`;
+  the stacks: top of `src/app/globals.css`.
 
 ## How languages work
 
@@ -55,7 +58,8 @@ src/
     globals.css
   components/      page sections, header, footer, animations
   content/         app data, landing pages and bots (showcase.ts), official Google-data text, policy texts
-  lib/             i18n, metadata and site settings
+  lib/             locales (language list, safe for browser code), i18n (texts, build time only),
+                   fonts, metadata and site settings
   locales/         one JSON file per language
 public/            icons, images, store badges
 ```
@@ -88,3 +92,12 @@ GitHub Pages. On the production domain no base path is needed.
 - The glowing line with an orbit (`.sep`) separates the sections, including right under the first screen.
 
 © Multiodix. All rights reserved. The source is published for reference only.
+
+## Speed rules
+
+- Browser code (`"use client"` files) imports the language list from `src/lib/locales.ts`, never from
+  `src/lib/i18n.ts`: that one carries all 24 dictionaries and would ship them to every visitor.
+- The hero animation (`HeroCanvas.tsx`) draws each word once onto a hidden canvas and then only copies it;
+  it runs at 30 frames a second, only while the hero is on screen. No web fonts on the canvas.
+- Images below the first screen are `loading="lazy"` and have `width`/`height`; icons and badges are WebP.
+- A new language: add it to `PRELOAD` in `src/lib/fonts.ts` if it needs anything but the Latin pair.
