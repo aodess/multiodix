@@ -4,7 +4,7 @@ import { PROJECTS, projectState } from "@/content/apps";
 import { TesterForm } from "./TesterForm";
 import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
-import { asset, CONTACT_EMAIL } from "@/lib/site";
+import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
 import { Effects } from "./Effects";
 import { FeatureIcon } from "./FeatureIcon";
 import { HeroCanvas } from "./HeroCanvas";
@@ -172,6 +172,8 @@ export function HomePage({ locale }: { locale: Locale }) {
             <h2 className="sec">{t("contact.title")}</h2>
             <p className="sub" style={{ margin: "0 auto 14px" }}>{t("contact.text")}</p>
             <a className="mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            <p className="sub tg-line">{t("contact.tg")}</p>
+            <a className="mail" dir="ltr" href={`https://t.me/${SUPPORT_TELEGRAM}`} target="_blank" rel="noopener">@{SUPPORT_TELEGRAM}</a>
           </div>
         </section>
       </main>
