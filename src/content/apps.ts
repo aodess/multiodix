@@ -2,13 +2,21 @@ import type { FeatureIconName } from "@/components/FeatureIcon";
 import type { MessageKey } from "@/lib/i18n";
 import storeStatus from "./store-status.json";
 
-export type AppId = "chuyou" | "worldtalk";
+export type AppId = "chuyou" | "worldtalk" | "dzvin" | "ride" | "datinggames";
 
 export interface AppInfo {
   id: AppId;
   name: string;
+  /** Address of the app page: /<slug>/ (the id when not set). */
+  slug?: string;
   icon: string;
-  storeUrl: string;
+  /** App Store page known in advance; otherwise found at build time from appStoreId. */
+  storeUrl?: string;
+  /** App Store Connect app id and Google Play package, checked at build time. */
+  appStoreId?: string;
+  playId?: string;
+  /** The app has Google sign-in: the page shows the official Google data section. */
+  google?: boolean;
   /** Google Play page; without it the Google Play badge shows "Coming soon". */
   playUrl?: string;
   /** Made for iPhone only: the site shows no Google Play badge. */
@@ -41,6 +49,7 @@ export const APPS: AppInfo[] = [
     icon: "/img/chuyou.webp",
     storeUrl: "https://apps.apple.com/app/id6840530989",
     iosOnly: true,
+    google: true,
     promo: { src: "/video/chuyou-promo-2.mp4", poster: "/video/chuyou-promo-2.jpg" },
     chips: ["iPhone", "AirPods", "Swift", "Gemini"],
     stack: [
@@ -72,6 +81,7 @@ export const APPS: AppInfo[] = [
     name: "WorldTalk",
     icon: "/img/worldtalk.webp",
     storeUrl: "https://apps.apple.com/app/id6838925225",
+    google: true,
     promo: { src: "/video/worldtalk-promo.mp4", poster: "/video/worldtalk-promo.jpg" },
     demo: { src: "/video/worldtalk-google-oauth-demo.mp4", poster: "/video/worldtalk-google-oauth-demo.jpg" },
     features: [
@@ -99,7 +109,73 @@ export const APPS: AppInfo[] = [
       { label: "Delete account", href: "https://web-production-2a4c66e1.up.railway.app/legal/delete-account.html" },
     ],
   },
+  {
+    id: "dzvin",
+    name: "DZVIN",
+    icon: "/img/dzvin.webp",
+    appStoreId: "6844648493",
+    iosOnly: true,
+    chips: ["iPhone", "Swift", "CallKit", "Gemini"],
+    stack: ["Swift", "SwiftUI", "CallKit", "PushKit", "AVFoundation", "Gemini Live API", "Twilio", "Node.js", "WebSocket", "Railway", "Codemagic CI"],
+    keys: { tag: "dzvin.tag", desc: "dzvin.desc", h1: "dzvin.h1", steps: ["dzvin.s1", "dzvin.s2", "dzvin.s3"] },
+    features: [
+      { icon: "lang", t: "dzvin.f1t", d: "dzvin.f1d" },
+      { icon: "dev", t: "dzvin.f2t", d: "dzvin.f2d" },
+      { icon: "users", t: "dzvin.f3t", d: "dzvin.f3d" },
+      { icon: "bolt", t: "dzvin.f4t", d: "dzvin.f4d" },
+    ],
+    links: [
+      { label: "Privacy", href: "/dzvin/privacy/" },
+      { label: "Support", href: "/dzvin/support/" },
+    ],
+  },
+  {
+    id: "ride",
+    name: "CHUYOU Ride",
+    icon: "/img/ride.webp",
+    appStoreId: "6840959029",
+    iosOnly: true,
+    chips: ["iPhone", "Swift", "AirPods", "Offline"],
+    stack: ["Swift", "SwiftUI", "AVFoundation", "MultipeerConnectivity", "SoundAnalysis", "XcodeGen", "GitHub Actions"],
+    keys: { tag: "ride.tag", desc: "ride.desc", h1: "ride.h1", steps: ["ride.s1", "ride.s2", "ride.s3"] },
+    features: [
+      { icon: "ear", t: "ride.f1t", d: "ride.f1d" },
+      { icon: "radar", t: "ride.f2t", d: "ride.f2d" },
+      { icon: "mic", t: "ride.f3t", d: "ride.f3d" },
+      { icon: "priv", t: "ride.f4t", d: "ride.f4d" },
+    ],
+    links: [
+      { label: "Privacy", href: "/ride/privacy/" },
+      { label: "Support", href: "/ride/support/" },
+    ],
+  },
+  {
+    id: "datinggames",
+    slug: "dating-games",
+    name: "Dating Games",
+    icon: "/img/dating.webp",
+    appStoreId: "6848487269",
+    playId: "com.aodess.datinggames",
+    chips: ["iPhone", "Android", "React Native", "Expo"],
+    stack: ["TypeScript", "React Native", "Expo", "Expo Router", "Reanimated", "Node.js", "Railway"],
+    keys: { tag: "dating.tag", desc: "dating.desc", h1: "dating.h1", steps: ["dating.s1", "dating.s2", "dating.s3"] },
+    features: [
+      { icon: "users", t: "dating.f1t", d: "dating.f1d" },
+      { icon: "lang", t: "dating.f2t", d: "dating.f2d" },
+      { icon: "key", t: "dating.f3t", d: "dating.f3d" },
+      { icon: "priv", t: "dating.f4t", d: "dating.f4d" },
+    ],
+    links: [
+      { label: "Web version", href: "https://datinggames.multiodix.com/" },
+      { label: "Privacy", href: "https://datinggames.multiodix.com/privacy" },
+      { label: "Support", href: "https://datinggames.multiodix.com/support" },
+    ],
+  },
 ];
+
+export function appSlug(app: AppInfo): string {
+  return app.slug ?? app.id;
+}
 
 export function getApp(id: AppId): AppInfo {
   const app = APPS.find((a) => a.id === id);
@@ -154,54 +230,34 @@ export function projectState(p: ProjectCard): ProjectState {
   return { storeUrl, playUrl, live, stage: live ? "production" : "pre-production" };
 }
 
-export const PROJECTS: ProjectCard[] = [
-  ...APPS.map((a): ProjectCard => ({
-    id: a.id,
-    name: a.name,
-    icon: a.icon,
-    chips: a.chips,
-    tag: a.keys.tag,
-    desc: a.keys.desc,
-    page: a.id,
-    storeUrl: a.storeUrl,
-    playUrl: a.playUrl,
-    iosOnly: a.iosOnly,
-    glow: a.id === "chuyou" ? "#1238ffaa" : "#3fae8a99",
-  })),
-  {
-    id: "dzvin",
-    name: "DZVIN",
-    icon: "/img/dzvin.webp",
-    chips: ["iPhone", "Swift", "CallKit", "Gemini"],
-    tag: "dzvin.tag",
-    desc: "dzvin.desc",
-    appStoreId: "6844648493",
-    iosOnly: true,
-    glow: "#ff8a3d88",
-  },
-  {
-    id: "ride",
-    name: "CHUYOU Ride",
-    icon: "/img/ride.webp",
-    chips: ["iPhone", "Swift", "AirPods", "Offline"],
-    tag: "ride.tag",
-    desc: "ride.desc",
-    appStoreId: "6840959029",
-    iosOnly: true,
-    glow: "#e2365b88",
-  },
-  {
-    id: "datinggames",
-    name: "Dating Games",
-    icon: "/img/dating.webp",
-    chips: ["iPhone", "Android", "React Native", "Expo"],
-    tag: "dating.tag",
-    desc: "dating.desc",
-    appStoreId: "6848487269",
-    playId: "com.aodess.datinggames",
-    glow: "#e0307a88",
-  },
-];
+const GLOW: Record<AppId, string> = {
+  chuyou: "#1238ffaa",
+  worldtalk: "#3fae8a99",
+  dzvin: "#ff8a3d88",
+  ride: "#e2365b88",
+  datinggames: "#e0307a88",
+};
+
+export const PROJECTS: ProjectCard[] = APPS.map((a): ProjectCard => ({
+  id: a.id,
+  name: a.name,
+  icon: a.icon,
+  chips: a.chips,
+  tag: a.keys.tag,
+  desc: a.keys.desc,
+  page: a.id,
+  storeUrl: a.storeUrl,
+  playUrl: a.playUrl,
+  iosOnly: a.iosOnly,
+  appStoreId: a.appStoreId,
+  playId: a.playId,
+  glow: GLOW[a.id],
+}));
+
+/** Store links and stage of an app, the same on its card and on its page. */
+export function appState(id: AppId): ProjectState {
+  return projectState(PROJECTS.find((p) => p.id === id)!);
+}
 
 
 /**

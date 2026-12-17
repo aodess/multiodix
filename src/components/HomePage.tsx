@@ -1,6 +1,6 @@
 import type React from "react";
 import Link from "next/link";
-import { EXTERNAL_TESTER_PAGES, PROJECTS, projectState, TESTER_PAGES } from "@/content/apps";
+import { appSlug, EXTERNAL_TESTER_PAGES, getApp, PROJECTS, projectState, TESTER_PAGES } from "@/content/apps";
 import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
@@ -80,7 +80,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                   <StoreBadges locale={locale} t={t} appStore={st.storeUrl} googlePlay={st.playUrl} review={p.review} noPlay={p.iosOnly} />
                   <div className="actions">
                     {p.page && (
-                      <Link className="btn ghost" href={localePath(locale, `/${p.page}/`)}>{t("btn.more")}</Link>
+                      <Link className="btn ghost" href={localePath(locale, `/${appSlug(getApp(p.page))}/`)}>{t("btn.more")}</Link>
                     )}
                     {!st.playUrl && !p.iosOnly && TESTER_PAGES[p.id] && (
                       <Link className="btn ghost tester" href={localePath(locale, `/${TESTER_PAGES[p.id].slug}/testers/`)}>{t("btn.tester")}</Link>

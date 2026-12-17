@@ -303,3 +303,11 @@ button.tile.bot{padding:22px 18px 20px}
 .tst-steps .btn{align-self:flex-start;margin-top:14px}
 .tst-n{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;margin-bottom:14px;font-weight:800;background:rgba(124,107,255,.18);border:1px solid rgba(124,107,255,.4);color:#cfc8ff}
 .btn.off{opacity:.45;pointer-events:none;cursor:default}
+
+.screen-dzvin{background:radial-gradient(circle at 50% 32%,#5a3418,#2a1709 50%,#0d0804)}
+.screen-ride{background:radial-gradient(circle at 50% 32%,#5c1a2b,#2a0c15 50%,#0c0407)}
+.screen-datinggames{background:radial-gradient(circle at 50% 32%,#6b1f4f,#2f0c24 50%,#0e040b)}
+.screen-dzvin .scr-icon .rings span{border-color:#b6e34a}
+.screen-ride .scr-icon .rings span{border-color:#ff8a3d}
+.screen-datinggames .scr-icon .rings span{border-color:#ff5fa2}
+.scr-icon .rings img{box-shadow:0 0 50px #ffffff33}

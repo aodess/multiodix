@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const PAGES = ["/", "/chuyou/", "/worldtalk/", "/dating-games/testers/"];
+const PAGES = ["/", "/chuyou/", "/worldtalk/", "/dzvin/", "/ride/", "/dating-games/", "/dating-games/testers/"];
 
 /** Build time: tells Google when the pages last changed. */
 const BUILT = new Date();

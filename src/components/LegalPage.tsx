@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import Link from "next/link";
-import { getApp, type AppId } from "@/content/apps";
+import { appSlug, getApp, type AppId } from "@/content/apps";
 import { getTranslator } from "@/lib/i18n";
 import { Logo } from "./Logo";
 import { SiteFooter } from "./SiteFooter";
@@ -20,7 +20,7 @@ export function LegalPage({ id }: { id: AppId }) {
             Multiodix
           </Link>
           <nav className="links">
-            <Link href={`/${id}/`}>{app.name}</Link>
+            <Link href={`/${appSlug(app)}/`}>{app.name}</Link>
           </nav>
         </div>
       </header>
