@@ -11,6 +11,8 @@ export interface AppInfo {
   storeUrl: string;
   /** Google Play page; without it the Google Play badge shows "Coming soon". */
   playUrl?: string;
+  /** Made for iPhone only: the site shows no Google Play badge. */
+  iosOnly?: boolean;
   /** Short platform and technology tags on the home page card. */
   chips: string[];
   /** Full technology stack on the app page. */
@@ -38,6 +40,7 @@ export const APPS: AppInfo[] = [
     name: "CHUYOU",
     icon: "/img/chuyou.webp",
     storeUrl: "https://apps.apple.com/app/id6840530989",
+    iosOnly: true,
     promo: { src: "/video/chuyou-promo-2.mp4", poster: "/video/chuyou-promo-2.jpg" },
     chips: ["iPhone", "AirPods", "Swift", "Gemini"],
     stack: [
@@ -123,6 +126,8 @@ export interface ProjectCard {
   /** Store links known in advance (apps that were published before the automatic check). */
   storeUrl?: string;
   playUrl?: string;
+  /** Made for iPhone only: no Google Play badge. */
+  iosOnly?: boolean;
   /** App Store Connect app id and Google Play package, checked at build time. */
   appStoreId?: string;
   playId?: string;
@@ -159,6 +164,7 @@ export const PROJECTS: ProjectCard[] = [
     page: a.id,
     storeUrl: a.storeUrl,
     playUrl: a.playUrl,
+    iosOnly: a.iosOnly,
     glow: a.id === "chuyou" ? "#1238ffaa" : "#3fae8a99",
   })),
   {
@@ -169,7 +175,7 @@ export const PROJECTS: ProjectCard[] = [
     tag: "dzvin.tag",
     desc: "dzvin.desc",
     appStoreId: "6844648493",
-    review: true,
+    iosOnly: true,
     glow: "#ff8a3d88",
   },
   {
@@ -180,6 +186,7 @@ export const PROJECTS: ProjectCard[] = [
     tag: "ride.tag",
     desc: "ride.desc",
     appStoreId: "6840959029",
+    iosOnly: true,
     glow: "#e2365b88",
   },
   {

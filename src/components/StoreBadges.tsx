@@ -11,6 +11,7 @@ export function StoreBadges({
   appStore,
   googlePlay,
   review,
+  noPlay,
 }: {
   locale: Locale;
   t: Translate;
@@ -18,6 +19,8 @@ export function StoreBadges({
   googlePlay?: string;
   /** The App Store version is waiting for Apple's review. */
   review?: boolean;
+  /** The app is made for iPhone only: no Google Play badge at all. */
+  noPlay?: boolean;
 }) {
   const play = asset(`/badges/google-play-${locale}.webp`);
   const apple = asset("/badges/app-store.svg");
@@ -33,7 +36,7 @@ export function StoreBadges({
           <em>{t(review ? "badge.review" : "badge.soon")}</em>
         </span>
       )}
-      {googlePlay ? (
+      {noPlay ? null : googlePlay ? (
         <a className="store" href={googlePlay} aria-label={t("btn.gp")}>
           <img src={play} alt={t("btn.gp")} width={148} height={44} loading="lazy" decoding="async" />
         </a>

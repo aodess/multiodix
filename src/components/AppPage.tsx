@@ -22,7 +22,7 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
             <p className="app-name">{app.name}</p>
             <h1 className="grad">{t(app.keys.h1)}</h1>
             <p className="lead">{t(app.keys.desc)}</p>
-            <StoreBadges locale={locale} t={t} appStore={app.storeUrl} googlePlay={app.playUrl} />
+            <StoreBadges locale={locale} t={t} appStore={app.storeUrl} googlePlay={app.playUrl} noPlay={app.iosOnly} />
           </div>
           <AppScreen app={id} />
         </div>

@@ -62,7 +62,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                       <span key={c} className="chip">{c}</span>
                     ))}
                   </div>
-                  <StoreBadges locale={locale} t={t} appStore={st.storeUrl} googlePlay={st.playUrl} review={p.review} />
+                  <StoreBadges locale={locale} t={t} appStore={st.storeUrl} googlePlay={st.playUrl} review={p.review} noPlay={p.iosOnly} />
                   <div className="actions">
                     {p.page && (
                       <Link className="btn ghost" href={localePath(locale, `/${p.page}/`)}>{t("btn.more")}</Link>
