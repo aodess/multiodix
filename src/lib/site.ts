@@ -3,7 +3,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multiodix.c
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const CONTACT_EMAIL = "legalboostbot@gmail.com";
 /** Support manager Avia in Telegram (the company's Telegram account). */
-export const SUPPORT_TELEGRAM = "SMMmaster_agent";
+export const SUPPORT_TELEGRAM = "avia_iii";
 
 /** URL of a file in /public, including the base path used for preview hosting. */
 export function asset(path: string): string {
