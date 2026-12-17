@@ -26,7 +26,9 @@ export function HeroCanvas() {
     if (!cv || !ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const font = getComputedStyle(document.body).fontFamily;
+    // System fonts only, at whole-pixel sizes: Safari on iPhone keeps a separate copy of a web font
+    // for every size it draws on a canvas, and with smoothly changing sizes it runs out of memory.
+    const font = '-apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif';
     let W = 0, H = 0, cx = 0, cy = 0, R = 0;
     let stars: Star[] = [];
     let words: Word[] = [];
@@ -131,7 +133,7 @@ export function HeroCanvas() {
       c.textBaseline = "middle";
       for (const p of placed) {
         const depth = (p.z + 1) / 2;
-        const fs = 11 + depth * 9 + (W > 860 ? 2 : 0);
+        const fs = Math.round(11 + depth * 9 + (W > 860 ? 2 : 0));
         c.font = `600 ${fs}px ${font}`;
         c.fillStyle = `rgba(225,232,255,${0.22 + depth * 0.7})`;
         c.fillText(p.wd.w, p.x, p.y);
