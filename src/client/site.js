@@ -117,7 +117,9 @@
     function measure() {
       setWidth = originals[0].offsetLeft - strip.children[originals.length * (COPIES - 1)].offsetLeft;
     }
+    var target = null; // where the arrows are taking the strip, so quick presses add up
     function settle() {
+      target = null;
       measure(); // sizes change with the "larger text" setting, so measure every time
       if (!setWidth) return;
       var p = strip.scrollLeft / setWidth;
@@ -158,7 +160,8 @@
       btn.addEventListener("click", function () {
         var t = originals[0];
         var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
-        strip.scrollBy({ left: Number(btn.getAttribute("data-step")) * (t.offsetWidth + gap), behavior: stillMotion() ? "auto" : "smooth" });
+        target = (target === null ? strip.scrollLeft : target) + Number(btn.getAttribute("data-step")) * (t.offsetWidth + gap);
+        strip.scrollTo({ left: target, behavior: stillMotion() ? "auto" : "smooth" });
       });
     });
     box.classList.add("looped");
