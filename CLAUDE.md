@@ -32,7 +32,7 @@
 у карточки даёт надпись «На проверке» вместо «Скоро», пока приложения нет в магазине.
 
 ## Контакты
-Почта legalboostbot@gmail.com и Telegram менеджера поддержки «Авия» — юзербот @avia_iii (id 6038078587,
+Почта support@multiodix.com (с 18.12.2026; пересылается в legalboostbot@gmail.com, см. журнал) и Telegram менеджера поддержки «Авия» — юзербот @avia_iii (id 6038078587,
 имя «Авия»; ник @avia_iii с 18.12.2026 по слову владельца). Константы — `src/lib/site.ts`.
 
 ## Тестировщики
@@ -40,6 +40,20 @@
 `POST /testers` (список приложений `TESTER_APPS` в `aodess/dzvin` `server/server.js`).
 
 ## Журнал
+- 18.12.2026 ~17:35 (слово владельца 17:30: «сделай саппорт multiodix.com… чтобы туда был полностью доступ Клода,
+  который управляет проектом, чтобы следил за письмами и говорил о важном»). Действия Claude в Cloudflare владельца
+  (его Chrome, аккаунт chenkoeniy@gmail.com, домен multiodix.com → Email Routing, бесплатно):
+  1) добавлен и подтверждён адрес получателя legalboostbot@gmail.com (ящик, который Claude читает через коннектор Gmail);
+  2) правило `support@multiodix.com` → legalboostbot@gmail.com (Active); catch-all не трогал (Drop, выключен);
+  3) кнопкой «Add missing records» добавлены записи DNS: MX route1/2/3.mx.cloudflare.net (92/61/71), TXT DKIM
+  `cf2024-1._domainkey`, TXT SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`. Остальные записи домена не менялись.
+  Проверка: тестовое письмо с legalboostbot на support@ — в Cloudflare «Total received 1, Delivered/Forwarded 1».
+  На сайте `CONTACT_EMAIL` (контакты, подвал, общая политика, заявление о доступности, разметка Organization) —
+  support@multiodix.com. В подробных политиках и страницах поддержки приложений (`src/content/legal/*.html`) почта
+  НЕ менялась: на эти тексты ссылаются магазины и проверка Google OAuth. Это только приём почты: ответить «от имени»
+  support@ пока нельзя (ответы уйдут с legalboostbot@gmail.com); отправка с домена — отдельная настройка по его слову.
+  Слежение за письмами: дописать в плановую задачу «Почта Legal Boost: письма Google и Apple» (каждые 3 часа)
+  блок про `to:support@multiodix.com` — авто-режим не дал Claude изменить задачу, ждёт «да» владельца.
 - 18.12.2026 ~17:30 (слово владельца 17:07: «одну общую политику для всех — приложениям, ботам, лендингам, по правилам
   Google; милую этикетку про куки; кнопочку „Негишут“ в уголочке, как на Barbara Shop, чтобы менять настройки сайта»).
   Сделано: общая политика `/privacy/` на 24 языках (`InfoPages.tsx`, ключи `pp.*`) — сайт, приложения, боты, лендинги,
