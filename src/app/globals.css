@@ -42,6 +42,7 @@ nav.links a:hover{color:var(--text)}
 .lang select{appearance:none;-webkit-appearance:none;background:#ffffff0d;color:var(--text);border:1px solid #ffffff1f;border-radius:999px;padding:7px 30px 7px 14px;font:inherit;font-size:14px;cursor:pointer}
 .lang::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .lang select option{color:#000}
+@media (max-width:1000px){nav.links{gap:14px}nav.links a{font-size:14px}}
 @media (max-width:760px){nav.links{display:none}.lang{margin-inline-start:auto}}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
@@ -165,6 +166,16 @@ footer.bot a{color:var(--muted)}
 .doc .updated{color:var(--muted);font-size:14px;margin-bottom:22px}
 .doc ul.plain{list-style:none;padding:0;margin:10px 0}
 .doc ul.row{display:flex;flex-wrap:wrap;gap:8px 20px}
+/* "Development, end to end" (/services/) */
+.svc .lead{font-size:18px;line-height:1.6;color:var(--text)}
+.svc .time{color:var(--amber);font-size:15px}
+.svc ol.steps{padding-inline-start:22px}
+.svc ol.steps li::marker{color:var(--amber);font-weight:700}
+.svc .ex b{color:var(--text)}
+.svc .qa h3{font-size:17px;margin:20px 0 4px;color:var(--text)}
+.svc .talk{margin-top:36px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.svc .talk h2{margin-top:0}
+#tech .more{margin:28px 0 0;text-align:center}
 
 /* --- link for keyboard users: appears on the first Tab press --- */
 .skip{position:fixed;top:8px;inset-inline-start:8px;z-index:200;padding:10px 16px;border-radius:6px;background:var(--amber);color:#1d1405;font-weight:600;text-decoration:none;transform:translateY(-160%)}

@@ -198,6 +198,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               </div>
               {FEATURES_AFTER.map((f, i) => <Feat key={f.icon} f={f} i={i + 1} t={t} />)}
             </div>
+            <p className="more reveal"><a className="btn ghost" href={localePath(locale, "/services/")}>{t("sv.more")}</a></p>
           </div>
         </section>
 

@@ -25,11 +25,15 @@ export function SiteHeader({ locale, t, path, variant = "page" }: Props) {
           {variant === "home" ? (
             <>
               <a href="#apps">{t("nav.apps")}</a>
+              <a href={localePath(locale, "/services/")}>{t("sv.nav")}</a>
               <a href="#tech">{t("nav.tech")}</a>
               <a href="#contact">{t("nav.contact")}</a>
             </>
           ) : (
-            <Link href={`${home}#apps`}>{t("app.back")}</Link>
+            <>
+              <Link href={`${home}#apps`}>{t("app.back")}</Link>
+              {path !== "/services/" && <a href={localePath(locale, "/services/")}>{t("sv.nav")}</a>}
+            </>
           )}
         </nav>
         <LanguageSwitcher locale={locale} path={path} label={t("lang.label")} />

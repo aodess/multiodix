@@ -1,18 +1,35 @@
 import { appSlug, appState, getApp, type AppId } from "@/content/apps";
 import { OfficialGoogleSection } from "@/content/official";
-import { getTranslator, type Locale } from "@/lib/i18n";
-import { asset } from "@/lib/site";
+import { getTranslator, localePath, type Locale } from "@/lib/i18n";
+import { asset, SITE_URL } from "@/lib/site";
 import { AppScreen } from "./AppScreen";
 import { FeatureIcon } from "./FeatureIcon";
 import { StoreBadges } from "./StoreBadges";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
+/** App Store category of the apps that are already published (as Apple lists them). */
+const CATEGORY: Partial<Record<AppId, string>> = { chuyou: "ProductivityApplication", worldtalk: "SocialNetworkingApplication", ride: "TravelApplication" };
+
 export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
   const t = getTranslator(locale);
   const app = getApp(id);
   const slug = appSlug(app);
   const st = appState(id);
+  // For search engines: what the app is, who makes it and where to get it.
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: app.name,
+    description: t(app.keys.desc),
+    url: `${SITE_URL}${localePath(locale, `/${slug}/`)}`,
+    image: `${SITE_URL}${asset(app.icon)}`,
+    operatingSystem: app.iosOnly ? "iOS" : "iOS, Android",
+    ...(CATEGORY[id] ? { applicationCategory: CATEGORY[id] } : {}),
+    ...(st.storeUrl ? { installUrl: st.storeUrl } : {}),
+    publisher: { "@id": `${SITE_URL}/#org` },
+    inLanguage: locale,
+  }).replace(/</g, "\\u003c");
   return (
     <>
       <SiteHeader locale={locale} t={t} path={`/${slug}/`} />
@@ -105,6 +122,7 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
         )}
       </main>
       <SiteFooter t={t} locale={locale} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
     </>
   );
 }

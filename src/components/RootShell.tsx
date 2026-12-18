@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import { direction, getTranslator, type Locale } from "@/lib/i18n";
 import { languageRedirectScript } from "@/lib/lang-detect";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_URL, SUPPORT_TELEGRAM } from "@/lib/site";
 import { FONT_FACE_CSS, fontPreloads } from "@/lib/fonts";
 import { SiteTools } from "./SiteTools";
 
@@ -37,6 +37,17 @@ const ORG_JSON_LD = JSON.stringify({
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/favicon.svg`,
       email: CONTACT_EMAIL,
+      description:
+        "Multiodix develops iPhone and Android apps, Telegram bots and Mini Apps, landing pages and web services end to end: design, code, payments, App Store and Google Play release.",
+      knowsAbout: [
+        "iOS app development", "Android app development", "React Native", "Swift", "Telegram bot development",
+        "Telegram Mini Apps", "Landing page development", "Web development", "Real-time speech translation", "AI integration",
+      ],
+      knowsLanguage: ["ru", "uk", "he", "en"],
+      areaServed: "Worldwide",
+      contactPoint: [
+        { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, url: `https://t.me/${SUPPORT_TELEGRAM}`, availableLanguage: ["Russian", "Ukrainian", "Hebrew", "English"] },
+      ],
     },
     // Lets Google show "Multiodix" as the site name in results.
     { "@type": "WebSite", "@id": `${SITE_URL}/#site`, name: "Multiodix", alternateName: BRAND_SPELLINGS, url: `${SITE_URL}/`, publisher: { "@id": `${SITE_URL}/#org` } },

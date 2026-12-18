@@ -8,8 +8,9 @@ export function pageMetadata(locale: Locale, path: string, title?: string, descr
   const languages: Record<string, string> = {};
   for (const l of LOCALES) languages[l] = localePath(l, path);
   languages["x-default"] = path;
-  const fullTitle = title ? `${title} | Multiodix` : `Multiodix — ${t("hero.title")}`;
-  const desc = description ?? t("hero.sub");
+  // The home page: what the company does, in the words people search with ("app development", "Telegram bot").
+  const fullTitle = title ? `${title} | Multiodix` : t("meta.home.t");
+  const desc = description ?? t("meta.home.d");
   return {
     metadataBase: new URL(SITE_URL),
     title: fullTitle,
