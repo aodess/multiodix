@@ -106,7 +106,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
           <a className="btn" href={`${localePath(locale, "/")}#apps`}>
             <span className="glow" aria-hidden="true" />
             <span className="shine" aria-hidden="true" />
-            {t("sv.ex.h")}
+            {t("hero.cta")}
           </a>
         </p>
       </main>
