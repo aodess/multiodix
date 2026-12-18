@@ -124,6 +124,7 @@
  "tst.s3h": "Install the app",
  "tst.s3p": "Install {app} from Google Play. The test version updates by itself like any app.",
  "tst.s3b": "Open in Google Play",
+ "tst.help": "Something didn’t work? Message Avia, our support manager on Telegram — she will help you through the steps.",
  "dzvin.h1": "Call anyone. Each of you hears your own language.",
  "dzvin.s1": "Choose your language and the language of the person you call.",
  "dzvin.s2": "Call from the app, or add DZVIN to a call you are already in.",
