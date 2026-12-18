@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import { direction, type Locale } from "@/lib/i18n";
@@ -41,15 +43,11 @@ const ORG_JSON_LD = JSON.stringify({
 });
 
 /**
- * Marks the page as scripted and starts the scroll-in reveal as soon as the HTML is read,
- * without waiting for the rest of the scripts: sections below the first screen are never left blank.
- * (Effects.tsx repeats this for pages opened later without a full reload.)
+ * The site's whole browser code (scroll-in reveal, language menu, hero animation). It is written
+ * into every page, so nothing else has to be downloaded before the page is alive.
+ * scripts/finish-build.mjs minifies it and removes the framework's own scripts from the built pages.
  */
-const REVEAL_SCRIPT = `document.documentElement.classList.add("js");
-document.addEventListener("DOMContentLoaded",function(){var n=document.querySelectorAll(".reveal");
-if(!("IntersectionObserver" in window)){n.forEach(function(e){e.classList.add("in")});return}
-var o=new IntersectionObserver(function(l){l.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}})},{threshold:.12});
-n.forEach(function(e){o.observe(e)})});`;
+const SITE_SCRIPT = readFileSync(join(process.cwd(), "src/client/site.js"), "utf8");
 
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   // Ask for the page's two fonts at once, together with the styles, so the text is drawn already in them.
@@ -60,10 +58,14 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
         <meta name="theme-color" content="#06070c" />
         <style dangerouslySetInnerHTML={{ __html: FONT_FACE_CSS }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORG_JSON_LD }} />
-        <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
-        {locale === "en" && <script dangerouslySetInnerHTML={{ __html: languageRedirectScript() }} />}
+        {/* "js" switches on the scroll-in reveal styles before the first paint */}
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        {locale === "en" && <script data-mx="redirect" dangerouslySetInnerHTML={{ __html: languageRedirectScript() }} />}
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script data-mx="site" dangerouslySetInnerHTML={{ __html: SITE_SCRIPT }} />
+      </body>
     </html>
   );
 }

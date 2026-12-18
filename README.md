@@ -56,7 +56,8 @@ src/
     [lang]/        the same pages for every other language
     sitemap.ts     sitemap with every page in every language, collected from the page folders
     globals.css
-  components/      page sections, header, footer, animations
+  client/          site.js: all code that runs in the browser
+  components/      page sections, header, footer (rendered to HTML at build time)
   content/         app data, landing pages and bots (showcase.ts), official Google-data text, policy texts
   lib/             locales (language list, safe for browser code), i18n (texts, build time only),
                    fonts, metadata and site settings
@@ -97,9 +98,16 @@ GitHub Pages. On the production domain no base path is needed.
 
 ## Speed rules
 
-- Browser code (`"use client"` files) imports the language list from `src/lib/locales.ts`, never from
-  `src/lib/i18n.ts`: that one carries all 24 dictionaries and would ship them to every visitor.
-- The hero animation (`HeroCanvas.tsx`) draws each word once onto a hidden canvas and then only copies it;
+- No framework in the browser. Next.js only builds the pages; `scripts/finish-build.mjs` (npm `postbuild`)
+  then removes its scripts, writes the styles into each page and minifies the site's own script.
+  A page is one HTML file (about 16 KB compressed) plus its two fonts.
+- All browser code lives in `src/client/site.js` (plain JavaScript, inlined at the end of every page):
+  scroll-in reveal, the language menu, the hero animation. Add browser behaviour there.
+  Do NOT add `"use client"` components: with one in the project `finish-build` leaves the framework
+  scripts in (it says so in the build log) and every page gets about 150 KB heavier.
+- The hero animation draws each word once onto a hidden canvas and then only copies it;
   it runs at 30 frames a second, only while the hero is on screen. No web fonts on the canvas.
+- English pages send a visitor on to their language (script from `src/lib/lang-detect.ts`, placed first in
+  `<head>`). `finish-build` removes it from pages that exist only in English (support, terms, policies).
 - Images below the first screen are `loading="lazy"` and have `width`/`height`; icons and badges are WebP.
 - A new language: add it to `PRELOAD` in `src/lib/fonts.ts` if it needs anything but the Latin pair.

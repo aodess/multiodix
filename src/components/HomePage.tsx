@@ -4,9 +4,7 @@ import { appSlug, EXTERNAL_TESTER_PAGES, getApp, PROJECTS, projectState, TESTER_
 import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
-import { Effects } from "./Effects";
 import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
-import { HeroCanvas } from "./HeroCanvas";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { StoreBadges } from "./StoreBadges";
@@ -41,7 +39,8 @@ export function HomePage({ locale }: { locale: Locale }) {
       <SiteHeader locale={locale} t={t} path="/" variant="home" />
       <main>
         <section className="hero">
-          <HeroCanvas />
+          {/* the animation is drawn by src/client/site.js */}
+          <canvas id="sky" aria-hidden="true" />
           <div className="wrap">
             <span className="kicker">{t("hero.kicker")}</span>
             <h1 className="title grad">{t("hero.title")}</h1>
@@ -207,7 +206,6 @@ export function HomePage({ locale }: { locale: Locale }) {
         </section>
       </main>
       <SiteFooter t={t} />
-      <Effects />
     </>
   );
 }

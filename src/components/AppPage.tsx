@@ -5,7 +5,6 @@ import { asset } from "@/lib/site";
 import { AppScreen } from "./AppScreen";
 import { FeatureIcon } from "./FeatureIcon";
 import { StoreBadges } from "./StoreBadges";
-import { Effects } from "./Effects";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -106,7 +105,6 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
         )}
       </main>
       <SiteFooter t={t} />
-      <Effects />
     </>
   );
 }

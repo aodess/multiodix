@@ -2,7 +2,6 @@ import type React from "react";
 import { TESTER_PAGES } from "@/content/apps";
 import { getTranslator, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, SUPPORT_TELEGRAM } from "@/lib/site";
-import { Effects } from "./Effects";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -48,7 +47,6 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
         </p>
       </main>
       <SiteFooter t={t} />
-      <Effects />
     </>
   );
 }

@@ -1,0 +1,254 @@
+// All the browser code of the site. It is placed inline at the end of every page (see RootShell.tsx),
+// so a page works from a single HTML file: no framework is downloaded or started in the browser.
+// Plain JavaScript on purpose: this file is not compiled, only minified by scripts/finish-build.mjs.
+(function () {
+  "use strict";
+  var doc = document;
+
+  // ---- Sections fade in when scrolled into view -------------------------------------------------
+  var revealItems = doc.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var revealWatch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          revealWatch.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(function (el) { revealWatch.observe(el); });
+  } else {
+    revealItems.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // ---- Glow that follows the mouse on app cards (devices with a mouse only) -----------------------
+  if (window.matchMedia("(hover: hover)").matches) {
+    doc.querySelectorAll(".app").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+      });
+    });
+  }
+
+  // ---- Language menu: remember the choice and open the same page in that language ----------------
+  doc.querySelectorAll("select[data-lang-path]").forEach(function (select) {
+    select.addEventListener("change", function () {
+      var lang = select.value;
+      try { localStorage.setItem("mx-lang", lang); } catch (e) { /* storage can be blocked */ }
+      var path = select.getAttribute("data-lang-path");
+      location.assign((select.getAttribute("data-base") || "") + (lang === "en" ? path : "/" + lang + path) + location.hash);
+    });
+  });
+
+  // ---- Hero animation ----------------------------------------------------------------------------
+  // "Hello" in many languages orbiting a glowing core, with translation pulses travelling from one
+  // word through the core to another. Runs only while the hero is on screen and the tab is visible;
+  // draws a single still frame when the visitor prefers reduced motion.
+  var cv = doc.getElementById("sky");
+  var ctx = cv && cv.getContext && cv.getContext("2d");
+  if (!ctx) return;
+
+  var WORDS = [
+    "Hello", "Привет", "Привіт", "שלום", "مرحبا", "Hola", "Bonjour", "Hallo", "Ciao", "Olá",
+    "Merhaba", "Cześć", "Salut", "Ahoj", "Γειά", "你好", "こんにちは", "안녕하세요", "नमस्ते", "Halo",
+    "Xin chào", "สวัสดี", "سلام", "Hej", "Szia", "Jambo"
+  ];
+  // The three orbits: size relative to the scene radius, flattening, turn speed (rad/s), number of words.
+  var RINGS = [
+    { radius: 0.45, tilt: 0.42, speed: 0.085, count: 6 },
+    { radius: 0.72, tilt: 0.47, speed: -0.06, count: 9 },
+    { radius: 0.99, tilt: 0.52, speed: 0.045, count: 11 }
+  ];
+  var TAU = Math.PI * 2;
+  var FRAME_MS = 1000 / 30; // the motion is slow: 30 frames a second look the same and cost half
+  var PULSE_SECONDS = 1.6;
+  // System fonts only: Safari on iPhone keeps a copy of a web font for every size drawn on a canvas.
+  var WORD_FONT = '-apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif';
+
+  function makeCanvas(width, height) {
+    var c = doc.createElement("canvas");
+    c.width = Math.ceil(width);
+    c.height = Math.ceil(height);
+    return c;
+  }
+
+  // A soft round glow, drawn once and then stamped every frame (cheaper than a new gradient per frame).
+  function glowSprite(size, stops) {
+    var c = makeCanvas(size, size);
+    var g = c.getContext("2d");
+    var grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    stops.forEach(function (s) { grad.addColorStop(s[0], s[1]); });
+    g.fillStyle = grad;
+    g.fillRect(0, 0, size, size);
+    return c;
+  }
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rtl = doc.documentElement.dir === "rtl";
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var core = glowSprite(256, [[0, "rgba(255,255,255,0.95)"], [0.18, "rgba(126,150,255,0.85)"], [0.45, "rgba(155,92,255,0.35)"], [1, "rgba(69,227,200,0)"]]);
+  var spark = glowSprite(40, [[0, "rgba(180,255,240,0.95)"], [1, "rgba(69,227,200,0)"]]);
+
+  var scene = null;   // sizes and stars for the current canvas size
+  var atlas = null;   // all words drawn once, at their largest size, onto one hidden canvas
+  var atlasPx = 0;
+  var words = [];
+  var pulses = [];
+  var raf = 0;
+  var lastDraw = 0;
+  var onScreen = true;
+  var t0 = performance.now();
+
+  // Each frame copies the words from the atlas scaled and faded, so the browser shapes the text
+  // only once instead of 26 times per frame.
+  function buildAtlas(px) {
+    var font = "600 " + px + "px " + WORD_FONT;
+    var probe = makeCanvas(1, 1).getContext("2d");
+    probe.font = font;
+    var rowH = Math.ceil(px * 1.7);
+    var widths = WORDS.map(function (w) { return Math.ceil(probe.measureText(w).width) + 8; });
+    atlas = makeCanvas(Math.max.apply(null, widths) * dpr, rowH * WORDS.length * dpr);
+    var g = atlas.getContext("2d");
+    g.scale(dpr, dpr);
+    g.font = font;
+    g.fillStyle = "rgb(225,232,255)";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    words = [];
+    var i = 0;
+    RINGS.forEach(function (ring, r) {
+      for (var k = 0; k < ring.count && i < WORDS.length; k++, i++) {
+        g.fillText(WORDS[i], widths[i] / 2, rowH * i + rowH / 2);
+        words.push({
+          ring: r,
+          angle: (k / ring.count) * TAU + r * 0.9, // evenly spaced: words of one orbit never run into each other
+          sy: rowH * i * dpr, sw: widths[i] * dpr, sh: rowH * dpr
+        });
+      }
+    });
+    atlasPx = px;
+    pulses = [];
+  }
+
+  function resize() {
+    var W = cv.clientWidth;
+    var H = cv.clientHeight;
+    if (!W || !H || (scene && scene.W === W && scene.H === H)) return; // phone toolbars fire resize while scrolling
+    cv.width = W * dpr;
+    cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var wide = W > 860;
+    var stars = [];
+    for (var n = Math.round((W * H) / 5200); n > 0; n--) {
+      stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.2, phase: Math.random() * TAU });
+    }
+    scene = {
+      W: W, H: H, stars: stars,
+      cx: wide ? (rtl ? W * 0.27 : W * 0.73) : W * 0.5,
+      cy: wide ? H * 0.5 : H * 0.27,
+      R: wide ? Math.min(W * 0.27, H * 0.42) : Math.min(W * 0.44, H * 0.24)
+    };
+    var px = wide ? 22 : 20;
+    if (px !== atlasPx) buildAtlas(px);
+    if (reduce || !raf) draw(performance.now());
+  }
+
+  function place(w, t) {
+    var ring = RINGS[w.ring];
+    var a = w.angle + ring.speed * t;
+    var rr = scene.R * ring.radius;
+    var z = Math.sin(a);
+    return { w: w, x: scene.cx + Math.cos(a) * rr, y: scene.cy + z * rr * ring.tilt, z: z };
+  }
+
+  function draw(now) {
+    if (!scene || !atlas) return;
+    var W = scene.W, H = scene.H, cx = scene.cx, cy = scene.cy, R = scene.R;
+    var t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = "#cfd8ff";
+    scene.stars.forEach(function (s) {
+      ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.8 + s.phase));
+      ctx.fillRect(s.x, s.y, s.r, s.r);
+    });
+    ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = "rgba(140,160,255,0.10)";
+    ctx.lineWidth = 1;
+    RINGS.forEach(function (ring) {
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, R * ring.radius, R * ring.radius * ring.tilt, 0, 0, TAU);
+      ctx.stroke();
+    });
+
+    var glow = R * 0.16 * (1 + 0.06 * Math.sin(t * 2)) * 6.4;
+    ctx.drawImage(core, cx - glow / 2, cy - glow / 2, glow, glow);
+
+    if (!reduce && Math.random() < 0.07) {
+      var from = Math.floor(Math.random() * words.length);
+      var to = (from + 5 + Math.floor(Math.random() * 10)) % words.length;
+      pulses.push({ from: words[from], to: words[to], born: t });
+    }
+    pulses = pulses.filter(function (p) { return t - p.born < PULSE_SECONDS; });
+    pulses.forEach(function (p) {
+      var k = (t - p.born) / PULSE_SECONDS;
+      var A = place(p.from, t);
+      var B = place(p.to, t);
+      var x = k < 0.5 ? A.x + (cx - A.x) * k * 2 : cx + (B.x - cx) * (k - 0.5) * 2;
+      var y = k < 0.5 ? A.y + (cy - A.y) * k * 2 : cy + (B.y - cy) * (k - 0.5) * 2;
+      ctx.strokeStyle = "rgba(69,227,200," + 0.28 * (1 - k) + ")";
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(B.x, B.y);
+      ctx.stroke();
+      ctx.drawImage(spark, x - 10, y - 10, 20, 20);
+    });
+
+    // far words first, so the near ones are drawn over them
+    words.map(function (w) { return place(w, t); })
+      .sort(function (a, b) { return a.z - b.z; })
+      .forEach(function (p) {
+        var depth = (p.z + 1) / 2;
+        var scale = (0.55 + depth * 0.45) / dpr;
+        var w = p.w.sw * scale;
+        var h = p.w.sh * scale;
+        ctx.globalAlpha = 0.22 + depth * 0.7;
+        ctx.drawImage(atlas, 0, p.w.sy, p.w.sw, p.w.sh, p.x - w / 2, p.y - h / 2, w, h);
+      });
+    ctx.globalAlpha = 1;
+  }
+
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (now - lastDraw < FRAME_MS - 1) return;
+    lastDraw = now;
+    draw(now);
+  }
+
+  function setRunning() {
+    var shouldRun = !reduce && onScreen && !doc.hidden;
+    if (shouldRun && !raf) raf = requestAnimationFrame(tick);
+    if (!shouldRun && raf) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    }
+  }
+
+  resize();
+  cv.classList.add("on");
+  setRunning();
+
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv);
+  else window.addEventListener("resize", resize);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      setRunning();
+    }).observe(cv);
+  }
+  doc.addEventListener("visibilitychange", setRunning);
+})();

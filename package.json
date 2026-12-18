@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/finish-build.mjs",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
     "prebuild": "node scripts/fetch-legal.mjs && node scripts/store-status.mjs"

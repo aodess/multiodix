@@ -45,7 +45,7 @@ nav.links a:hover{color:var(--text)}
 @media (max-width:760px){nav.links{display:none}.lang{margin-inline-start:auto}}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
-#sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+#sky{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s ease}
 #sky.on{opacity:1}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .wrap{position:relative;z-index:2;padding:120px 0 36px}

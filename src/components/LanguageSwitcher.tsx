@@ -1,8 +1,5 @@
-"use client";
-
-import { LOCALE_NAMES, LOCALES, localePath, type Locale } from "@/lib/locales";
+import { LOCALE_NAMES, LOCALES, type Locale } from "@/lib/locales";
 import { BASE_PATH } from "@/lib/site";
-import { LANG_STORAGE_KEY } from "@/lib/lang-detect";
 
 interface Props {
   locale: Locale;
@@ -10,19 +7,11 @@ interface Props {
   label: string;
 }
 
+/** The language menu. Choosing a language is handled by src/client/site.js (it reads the data attributes). */
 export function LanguageSwitcher({ locale, path, label }: Props) {
-  function change(next: Locale) {
-    try {
-      localStorage.setItem(LANG_STORAGE_KEY, next);
-    } catch {
-      /* storage can be blocked; the choice still applies to this visit */
-    }
-    window.location.assign(BASE_PATH + localePath(next, path) + window.location.hash);
-  }
-
   return (
     <label className="lang">
-      <select aria-label={label} value={locale} onChange={(e) => change(e.target.value as Locale)}>
+      <select aria-label={label} defaultValue={locale} data-lang-path={path} data-base={BASE_PATH} autoComplete="off">
         {LOCALES.map((l) => (
           <option key={l} value={l}>
             {LOCALE_NAMES[l]}
