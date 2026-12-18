@@ -274,7 +274,7 @@ export interface TesterSetup {
 
 /** Tester pages on this site, by card id; the page lives at /<slug>/testers/ in every language. */
 export const TESTER_PAGES: Record<string, TesterSetup & { slug: string }> = {
-  datinggames: { slug: "dating-games", name: "Dating Games", icon: "/img/dating.webp", playId: "com.aodess.datinggames" },
+  datinggames: { slug: "dating-games", name: "Dating Games", icon: "/img/dating.webp", playId: "com.aodess.datinggames", group: "https://groups.google.com/g/dating-games-testers" },
 };
 
 /** Tester pages kept by the app's own project; "?lang=" and the visitor's language are added. */

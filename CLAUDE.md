@@ -39,6 +39,7 @@
 `POST /testers` (список приложений `TESTER_APPS` в `aodess/dzvin` `server/server.js`).
 
 ## Журнал
+- 18.12.2026 ~09:15: набор тестировщиков Dating Games открыт (слово владельца 08:59 в чате Dating Games: «Dating Games уже надо тестировать на андроиде. Всё должно быть настроено уже на сайте»). В `TESTER_PAGES.datinggames` вписана группа Google https://groups.google.com/g/dating-games-testers (dating-games-testers@googlegroups.com, создана им 18.12 ~09:03: находить и вступать может любой); она же — список тестировщиков закрытого теста Alpha в Play Console (изменение отправлено Google на проверку). Кнопки на /dating-games/testers/ включены.
 - 17.12.2026: новые шрифты (Science Gothic, Geologica + Hebrew/Arabic/Hindi/Thai), цвета текста, кнопки-панели;
   текст первого экрана и карточка «ИИ в реальном времени» вместо вайб-кодинга; разделитель под первым экраном;
   CHUYOU Ride — в App Store; DZVIN — «На проверке»; добавлена Dating Games (App Store + Google Play, тестировщики);
