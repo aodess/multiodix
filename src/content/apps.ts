@@ -15,6 +15,8 @@ export interface AppInfo {
   /** App Store Connect app id and Google Play package, checked at build time. */
   appStoreId?: string;
   playId?: string;
+  /** The App Store version is waiting for Apple's review (badge «In review»). */
+  review?: boolean;
   /** The app has Google sign-in: the page shows the official Google data section. */
   google?: boolean;
   /** Google Play page; without it the Google Play badge shows "Coming soon". */
@@ -253,6 +255,7 @@ export const PROJECTS: ProjectCard[] = APPS.map((a): ProjectCard => ({
   iosOnly: a.iosOnly,
   appStoreId: a.appStoreId,
   playId: a.playId,
+  review: a.review,
   glow: GLOW[a.id],
 }));
 
