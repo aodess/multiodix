@@ -16,7 +16,7 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
   return (
     <>
       <SiteHeader locale={locale} t={t} path={`/${slug}/`} />
-      <main className={`wrap page page-${id}`}>
+      <main id="main" className={`wrap page page-${id}`}>
         <div className="split">
           <div className="reveal">
             <img className="app-icon" src={asset(app.icon)} alt={app.name} width={84} height={84} />
@@ -104,7 +104,7 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
           </p>
         )}
       </main>
-      <SiteFooter t={t} />
+      <SiteFooter t={t} locale={locale} />
     </>
   );
 }

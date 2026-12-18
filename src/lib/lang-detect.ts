@@ -9,7 +9,8 @@ export const LANG_STORAGE_KEY = "mx-lang";
  * their device, or to the language they chose earlier. scripts/finish-build.mjs puts it at the very
  * top of the page, so it runs before anything of the English page is fetched or painted; the page
  * stays hidden while the browser moves on (and shows itself again if the move does not happen).
- * Policy pages are excluded because they exist only in English and Russian.
+ * Pages that exist only in English (app policies, support) do not get this script at all:
+ * scripts/finish-build.mjs removes it from them.
  */
 export function languageRedirectScript(): string {
   const locales = JSON.stringify(LOCALES);
@@ -17,7 +18,6 @@ export function languageRedirectScript(): string {
   const key = JSON.stringify(LANG_STORAGE_KEY);
   return `(function(){try{
 var L=${locales},b=${base},p=location.pathname.slice(b.length)||"/";
-if(p.indexOf("/privacy")>-1)return;
 var pick=null,s=null;try{s=localStorage.getItem(${key})}catch(e){}
 if(s&&L.indexOf(s)>-1){pick=s}else{
 var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"];

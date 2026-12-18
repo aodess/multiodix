@@ -24,7 +24,7 @@ export function LegalPage({ id }: { id: AppId }) {
           </nav>
         </div>
       </header>
-      <main className="wrap legal" dangerouslySetInnerHTML={{ __html: html }} />
+      <main id="main" className="wrap legal" dangerouslySetInnerHTML={{ __html: html }} />
       <SiteFooter t={t} />
     </>
   );

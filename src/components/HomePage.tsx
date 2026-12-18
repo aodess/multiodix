@@ -37,7 +37,7 @@ export function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
       <SiteHeader locale={locale} t={t} path="/" variant="home" />
-      <main>
+      <main id="main">
         <section className="hero">
           {/* the animation is drawn by src/client/site.js */}
           <canvas id="sky" aria-hidden="true" />
@@ -205,7 +205,7 @@ export function HomePage({ locale }: { locale: Locale }) {
           </div>
         </section>
       </main>
-      <SiteFooter t={t} />
+      <SiteFooter t={t} locale={locale} />
     </>
   );
 }

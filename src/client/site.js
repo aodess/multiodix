@@ -42,6 +42,50 @@
     });
   });
 
+  // ---- Accessibility settings (the tab at the edge of the screen) --------------------------------
+  // Each setting is an attribute on <html>; globals.css gives it its look. The settings are kept in
+  // this browser only and are put back before the first paint by the small script in <head>.
+  var root = doc.documentElement;
+  var onMotionSetting = null; // set by the hero animation below
+  function a11yState() {
+    try { return JSON.parse(localStorage.getItem("mx-a11y") || "{}"); } catch (e) { return {}; }
+  }
+  function a11yApply(state) {
+    doc.querySelectorAll("[data-a11y]").forEach(function (b) {
+      var name = b.getAttribute("data-a11y");
+      var value = state[name] || 0;
+      if (value) root.setAttribute("data-a11y-" + name, value); else root.removeAttribute("data-a11y-" + name);
+      b.setAttribute("aria-pressed", value ? "true" : "false");
+      b.setAttribute("data-level", value);
+    });
+    try { localStorage.setItem("mx-a11y", JSON.stringify(state)); } catch (e) { /* storage can be blocked */ }
+    if (onMotionSetting) onMotionSetting();
+  }
+  doc.querySelectorAll("[data-a11y]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var state = a11yState();
+      var name = b.getAttribute("data-a11y");
+      var steps = +b.getAttribute("data-steps") || 1; // "larger text" has two sizes, the rest are on/off
+      state[name] = ((state[name] || 0) + 1) % (steps + 1);
+      a11yApply(state);
+    });
+  });
+  var a11yReset = doc.querySelector("[data-a11y-reset]");
+  if (a11yReset) a11yReset.addEventListener("click", function () { a11yApply({}); });
+  if (doc.querySelector("[data-a11y]")) a11yApply(a11yState());
+
+  // ---- "No cookies" note: shown once, until the visitor answers it ---------------------------------
+  var note = doc.getElementById("note");
+  if (note) {
+    var seen = true;
+    try { seen = !!localStorage.getItem("mx-note"); } catch (e) { /* no storage: do not nag on every page */ }
+    if (!seen) setTimeout(function () { note.hidden = false; }, 1500);
+    note.querySelector("[data-note-ok]").addEventListener("click", function () {
+      note.hidden = true;
+      try { localStorage.setItem("mx-note", "1"); } catch (e) { /* storage can be blocked */ }
+    });
+  }
+
   // ---- Hero animation ----------------------------------------------------------------------------
   // "Hello" in many languages orbiting a glowing core, with translation pulses travelling from one
   // word through the core to another. Runs only while the hero is on screen and the tab is visible;
@@ -85,8 +129,9 @@
     return c;
   }
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var rtl = doc.documentElement.dir === "rtl";
+  var prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduce = prefersStill || root.hasAttribute("data-a11y-still");
+  var rtl = root.dir === "rtl";
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var core = glowSprite(256, [[0, "rgba(255,255,255,0.95)"], [0.18, "rgba(126,150,255,0.85)"], [0.45, "rgba(155,92,255,0.35)"], [1, "rgba(69,227,200,0)"]]);
   var spark = glowSprite(40, [[0, "rgba(180,255,240,0.95)"], [1, "rgba(69,227,200,0)"]]);
@@ -241,6 +286,11 @@
   resize();
   cv.classList.add("on");
   setRunning();
+  // "Stop animations" in the accessibility settings freezes the animation on its current frame.
+  onMotionSetting = function () {
+    reduce = prefersStill || root.hasAttribute("data-a11y-still");
+    setRunning();
+  };
 
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv);
   else window.addEventListener("resize", resize);

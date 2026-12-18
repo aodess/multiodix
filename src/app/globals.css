@@ -154,12 +154,61 @@ footer.bot a{color:var(--muted)}
 .back{color:var(--muted);text-decoration:none;font-size:15px}
 .back:hover{color:var(--text)}
 /* legal */
-.legal{max-width:820px;padding:110px 0 60px}
-.legal h1{font-size:34px;margin:16px 0}
-.legal h2{font-size:21px;margin:30px 0 10px}
-.legal p,.legal li{color:var(--body);margin:8px 0}
+.legal,.doc{max-width:820px;padding:110px 0 60px}
+.legal h1,.doc h1{font-size:34px;margin:16px 0}
+.legal h2,.doc h2{font-size:21px;margin:30px 0 10px}
+.legal p,.legal li,.doc p,.doc li{color:var(--body);margin:8px 0}
 .legal ul,.legal ol{padding-inline-start:22px}
-.legal a{color:var(--lilac)}
+.legal a,.doc a{color:var(--lilac)}
+/* privacy policy and accessibility statement (InfoPages.tsx) */
+.doc h1{font-size:clamp(23px,6.2vw,40px);line-height:1.15;overflow-wrap:anywhere}
+.doc .updated{color:var(--muted);font-size:14px;margin-bottom:22px}
+.doc ul.plain{list-style:none;padding:0;margin:10px 0}
+.doc ul.row{display:flex;flex-wrap:wrap;gap:8px 20px}
+
+/* --- link for keyboard users: appears on the first Tab press --- */
+.skip{position:fixed;top:8px;inset-inline-start:8px;z-index:200;padding:10px 16px;border-radius:6px;background:var(--amber);color:#1d1405;font-weight:600;text-decoration:none;transform:translateY(-160%)}
+.skip:focus{transform:none}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* --- accessibility: the tab at the edge and its panel (SiteTools.tsx, site.js) --- */
+.a11y-tab{position:fixed;z-index:60;inset-inline-start:0;bottom:calc(22% + env(safe-area-inset-bottom,0px));width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid #ffffff2e;border-inline-start:0;border-radius:0 12px 12px 0;background:#141a2bf2;color:var(--text);cursor:pointer;opacity:.75;transform:translateX(-26px);transition:transform .25s ease,opacity .25s}
+[dir=rtl] .a11y-tab{border-radius:12px 0 0 12px;transform:translateX(26px)}
+.a11y-tab svg{margin-inline-start:14px;transition:margin .25s ease}
+.a11y-tab:hover,.a11y-tab:focus-visible,.a11y-tab:active{transform:none;opacity:1}
+.a11y-tab:hover svg,.a11y-tab:focus-visible svg,.a11y-tab:active svg{margin-inline-start:0}
+.a11y{position:fixed;inset:auto;inset-inline-start:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;width:min(290px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:#0e1220;color:var(--text);box-shadow:0 20px 60px #000a}
+.a11y:popover-open{display:grid;gap:8px}
+.a11y-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.a11y-head h2{font-size:17px;font-weight:700}
+.a11y button{font:500 15px/1.3 var(--font);color:var(--text);text-align:start;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#151b2c;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.a11y button[aria-pressed=true]{border-color:var(--amber);background:#2a2110}
+.a11y button[aria-pressed=true]::after{content:"✓";color:var(--amber);font-weight:700}
+.a11y button[data-level="2"]::after{content:"✓✓"}
+.a11y .a11y-x{padding:4px 10px;border-radius:8px}
+.a11y .a11y-reset{justify-content:center;background:none;color:var(--muted)}
+.a11y a{color:var(--lilac);font-size:14px;text-align:center;padding-top:4px}
+/* what each setting does */
+html[data-a11y-text="1"]{zoom:1.12}
+html[data-a11y-text="2"]{zoom:1.25}
+html[data-a11y-contrast]{--bg:#000;--bg2:#000;--card:#000;--line:#a8a8a8;--text:#fff;--body:#fff;--muted:#f2f2f2;--lilac:#ffe66b}
+html[data-a11y-contrast] a{text-decoration:underline}
+html[data-a11y-contrast] #sky{opacity:.3}
+html[data-a11y-contrast] .app,html[data-a11y-contrast] .feat,html[data-a11y-contrast] .a11y,html[data-a11y-contrast] .note{background:#000;border-color:#a8a8a8}
+html[data-a11y-contrast] .app::before{display:none}
+html[data-a11y-font]{--display:Arial,Helvetica,var(--sys);--font:Arial,Helvetica,var(--sys)}
+html[data-a11y-links] a{outline:2px solid var(--amber);outline-offset:2px;text-decoration:underline}
+html[data-a11y-still] *,html[data-a11y-still] *::before,html[data-a11y-still] *::after{animation:none!important;transition:none!important}
+
+/* --- the one-time "no cookies" note --- */
+.note{position:fixed;z-index:55;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#0e1220f5;box-shadow:0 20px 60px #000a;animation:note-in .45s ease both}
+.note[hidden]{display:none}
+.note p{font-size:14.5px;line-height:1.5;color:var(--body)}
+.note-row{display:flex;align-items:center;gap:18px;margin-top:12px}
+.note .btn{margin-top:0;padding-block:10px;padding-inline:18px 16px;font-size:14px}
+.note .btn::after{display:none}
+.note a{color:var(--muted);font-size:14px}
+@keyframes note-in{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal,.js .flip .feat.reveal{opacity:1;transform:none}}
 
 /* --- app pages --- */

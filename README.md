@@ -22,6 +22,13 @@ before every build `scripts/store-status.mjs` asks both stores about each `appSt
 - **Landing pages**: a carousel of multilingual sites we built. Each opens in the visitor's language, or in English when that language is missing.
 - **Telegram bots**: a carousel of our bots, with links that open them in Telegram.
 - Official App Store and Google Play badges on every app.
+- **Privacy Policy** (`/privacy/`, 24 languages): one policy for the website, the apps, the Telegram bots and
+  the landing pages. Each app's detailed policy stays at its own address (`/chuyou/privacy/` and so on, English),
+  because the stores and Google's OAuth review point there; the general policy links to them.
+- **Accessibility** (`/accessibility/`, 24 languages): the statement, plus a small tab at the screen edge on
+  every page that opens the settings: larger text, high contrast, plain font, highlighted links, no animation.
+- A one-time "no cookies" note. The site sets no cookies; it keeps only three `localStorage` keys in the
+  visitor's browser: `mx-lang` (language), `mx-a11y` (accessibility settings), `mx-note` (note was closed).
 
 ## Stack
 

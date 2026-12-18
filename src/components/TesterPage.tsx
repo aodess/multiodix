@@ -19,7 +19,7 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
   return (
     <>
       <SiteHeader locale={locale} t={t} path={`/${s.slug}/testers/`} />
-      <main className={`wrap page page-testers page-${id}`}>
+      <main id="main" className={`wrap page page-testers page-${id}`}>
         <div className="reveal">
           <img className="app-icon" src={asset(s.icon)} alt={s.name} width={84} height={84} />
           <p className="app-name">{s.name}</p>
@@ -46,7 +46,7 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
           <a className="mail" dir="ltr" href={`https://t.me/${SUPPORT_TELEGRAM}`} target="_blank" rel="noopener">@{SUPPORT_TELEGRAM}</a>
         </p>
       </main>
-      <SiteFooter t={t} />
+      <SiteFooter t={t} locale={locale} />
     </>
   );
 }
