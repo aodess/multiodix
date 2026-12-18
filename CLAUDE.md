@@ -32,7 +32,7 @@
 у карточки даёт надпись «На проверке» вместо «Скоро», пока приложения нет в магазине.
 
 ## Контакты
-Почта support@multiodix.com (с 18.12.2026; пересылается в legalboostbot@gmail.com, см. журнал) и Telegram менеджера поддержки «Авия» — юзербот @avia_iii (id 6038078587,
+Почта support@multiodix.com (с 18.12.2026; каждое письмо уходит в два ящика — владельца chenkoeniy@gmail.com и Claude legalboostbot@gmail.com, см. журнал) и Telegram менеджера поддержки «Авия» — юзербот @avia_iii (id 6038078587,
 имя «Авия»; ник @avia_iii с 18.12.2026 по слову владельца). Константы — `src/lib/site.ts`.
 
 ## Тестировщики
@@ -40,6 +40,14 @@
 `POST /testers` (список приложений `TESTER_APPS` в `aodess/dzvin` `server/server.js`).
 
 ## Журнал
+- 18.12.2026 ~17:55 (слово владельца 17:44: «…дай доступ мне»). Действия Claude в Cloudflare владельца:
+  адрес получателя chenkoeniy@gmail.com (подтвердился сам — это адрес владельца аккаунта); создан бесплатный Worker
+  `multiodix-support-mail` (Workers & Pages): на каждое письмо делает forward в legalboostbot@gmail.com, затем в
+  chenkoeniy@gmail.com (ошибка второго не ломает первое, пишется в журнал Worker). Правило `support@multiodix.com`
+  переключено с «Send to an email» на «Send to a Worker → multiodix-support-mail». Проверка 17:55: письмо дошло
+  в Gmail владельца, но попало в «Спам» — Claude нажал «Не спам» (Gmail обещает класть такие во «Входящие»).
+  Фильтр Gmail «никогда не в спам» для to:support@multiodix.com не создавал — это настройка его почты, ждёт его «да».
+  В его Gmail Claude больше ничего не открывал и не менял.
 - 18.12.2026 ~17:50 (слово владельца 17:44: «переводи сайт на новую почту и везде её используй… и дай доступ мне»).
   Во всех текстах `src/content/legal/*.html` (политики, условия и страницы поддержки CHUYOU, WorldTalk, DZVIN,
   CHUYOU Ride) почта заменена на support@multiodix.com; адреса страниц и остальной текст не менялись.
