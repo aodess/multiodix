@@ -23,7 +23,8 @@ function pagesIn(dir: string, base = "/"): string[] {
 const APP_DIR = join(process.cwd(), "src", "app");
 const byDepth = (a: string, b: string) => a.split("/").length - b.split("/").length || a.localeCompare(b);
 const LOCALIZED = pagesIn(join(APP_DIR, "[lang]")).sort(byDepth);
-const ENGLISH_ONLY = pagesIn(join(APP_DIR, "(en)")).filter((p) => !LOCALIZED.includes(p)).sort(byDepth);
+// ZigZug (18+): служебные страницы для магазинов, в поиск не отдаём.
+const ENGLISH_ONLY = pagesIn(join(APP_DIR, "(en)")).filter((p) => !LOCALIZED.includes(p) && !p.startsWith("/zigzug/")).sort(byDepth);
 
 /** Build time: tells Google when the pages last changed. */
 const BUILT = new Date();
