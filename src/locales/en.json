@@ -176,7 +176,7 @@
  "pp.land.h": "Landing pages and client websites",
  "pp.land.p": "Websites we build for clients belong to those businesses. When you fill in a booking or contact form there, your name, phone number and message go to that business; it is responsible for them and answers your requests about them.",
  "pp.use.h": "How we use data and who receives it",
- "pp.use.p": "We use data only to run the product, keep your account and purchases, fix errors and prevent abuse. We do not sell personal data and do not build advertising profiles. Data goes only to services a function cannot work without: hosting (Railway, GitHub), Apple, Google, Telegram, and the speech, AI and telephony services named in each app's policy. Some of them are in the USA or the EU, so data may be processed outside your country.",
+ "pp.use.p": "We use data only to run the product, keep your account and purchases, fix errors and prevent abuse. We do not sell personal data and do not build advertising profiles. Data goes only to services a function cannot work without: hosting (Railway, GitHub, Cloudflare), Apple, Google, Telegram, and the speech, AI and telephony services named in each app's policy. Some of them are in the USA or the EU, so data may be processed outside your country.",
  "pp.keep.h": "Storage and deletion",
  "pp.keep.p": "We keep data while you use the product. Where an app has accounts, you can delete yours in its settings; deleting an app removes its data from the phone. To delete everything our servers hold about you, to get a copy of it or to correct it, write to us: we answer within 30 days. Purchase records are kept for as long as the law requires.",
  "pp.rights.h": "Your rights",

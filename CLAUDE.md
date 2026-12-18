@@ -52,7 +52,9 @@
   Bot Fight Mode, Rocket Loader, Web Analytics (RUM) — куки и счётчиков нет; DNS: 4 записи A `multiodix.com`
   (185.199.108–111.153) и CNAME `www` → Proxied (оранжевое облако). datinggames/worldtalk (Railway), почтовые MX/TXT
   не трогал. Cache Rule «Cache everything [Template]multiodix pages 10 min»: все ответы можно кэшировать,
-  срок — из заголовка GitHub (10 минут). Ничего не удалялось. Откатить: облака у этих 5 записей снова «DNS only».
+  срок — из заголовка GitHub (10 минут). Ничего не удалялось. Caching → Browser Cache TTL: было «4 hours» (браузеры держали бы старую страницу
+  до 4 часов после выкладки) → «Respect Existing Headers» (10 минут, как у GitHub). После выкладки кэш сброшен
+  кнопкой «Purge Everything». В общей политике (`pp.use.p`, 24 языка) в список сервисов хостинга добавлен Cloudflare. Откатить: облака у этих 5 записей снова «DNS only».
 - 18.12.2026 ~18:10 (владелец ответил «Да» 18:05 на оба вопроса). 1) В его Gmail (chenkoeniy@gmail.com) создан фильтр:
   «Кому: support@multiodix.com → Никогда не отправлять в спам» (Настройки → Фильтры). Больше в его почте ничего не менялось.
   2) Слежение за почтой: старую плановую задачу «Почта Legal Boost» менять отсюда нельзя (её меняют только из её
