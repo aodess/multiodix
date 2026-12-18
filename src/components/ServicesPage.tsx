@@ -1,14 +1,15 @@
-import { APPS, appSlug } from "@/content/apps";
-import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
+import type React from "react";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
-import { CONTACT_EMAIL, SITE_URL, SUPPORT_TELEGRAM } from "@/lib/site";
+import { SITE_URL } from "@/lib/site";
+import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 /** What the team builds: one section each, with the usual timeline. The keys are sv.<id>.h / .p / .time. */
 const SERVICES = ["apps", "bots", "land", "ai"] as const;
 const STEPS = [1, 2, 3, 4, 5] as const;
-const FAQ = [1, 2, 3, 4, 5] as const;
+/** The small icon on each service card, drawn the same way as on the home page. */
+const ICONS: Record<(typeof SERVICES)[number], FeatureIconName> = { apps: "dev", bots: "chat", land: "feed", ai: "mic" };
 
 const k = (key: string) => key as MessageKey;
 
@@ -19,14 +20,16 @@ function ltrNums(text: string) {
 
 /**
  * "Development, end to end": the page people land on when they search for a developer.
- * Plain readable text (the .doc layout), real examples and the same contacts as the home page.
+ * Owner's word 18.12.2026 20:46: the page ends with one big animated "Our work" button that leads
+ * to the projects on the home page; nothing below it but the site footer. Light motion as on the home page:
+ * the same separators, scroll-in reveal and small icons.
  */
 export function ServicesPage({ locale }: { locale: Locale }) {
   const t = getTranslator(locale);
   const url = `${SITE_URL}${localePath(locale, "/services/")}`;
-  const openBots = BOTS.filter((b) => !b.closed);
+  const sep = <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>;
 
-  // For search engines: the services, the questions and answers, and where the page sits on the site.
+  // For search engines: the services and where the page sits on the site.
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -47,15 +50,6 @@ export function ServicesPage({ locale }: { locale: Locale }) {
         })),
       },
       {
-        "@type": "FAQPage",
-        "@id": `${url}#faq`,
-        mainEntity: FAQ.map((n) => ({
-          "@type": "Question",
-          name: t(k(`sv.q${n}`)),
-          acceptedAnswer: { "@type": "Answer", text: t(k(`sv.a${n}`)) },
-        })),
-      },
-      {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Multiodix", item: `${SITE_URL}${localePath(locale, "/")}` },
@@ -69,69 +63,52 @@ export function ServicesPage({ locale }: { locale: Locale }) {
     <>
       <SiteHeader locale={locale} t={t} path="/services/" />
       <main id="main" className="wrap doc svc">
-        <h1>{t("sv.title")}</h1>
-        <p className="lead">{t("sv.intro")}</p>
+        <h1 className="svc-in">{t("sv.title")}</h1>
+        <p className="lead svc-in">{t("sv.intro")}</p>
 
-        {SERVICES.map((s) => (
-          <section key={s}>
-            <h2>{t(k(`sv.${s}.h`))}</h2>
-            <p>{t(k(`sv.${s}.p`))}</p>
-            {s !== "ai" && <p className="time">{ltrNums(t(k(`sv.${s}.time`)))}</p>}
-          </section>
-        ))}
+        {sep}
+
+        <div className="svc-grid">
+          {SERVICES.map((s, i) => (
+            <section key={s} className="feat reveal" style={{ "--d": `${(i % 2) * 0.12}s` } as React.CSSProperties}>
+              <FeatureIcon name={ICONS[s]} />
+              <h2>{t(k(`sv.${s}.h`))}</h2>
+              <p>{t(k(`sv.${s}.p`))}</p>
+              {s !== "ai" && (
+                <p className="time">
+                  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-16v6l4 2" /></svg>
+                  <span>{ltrNums(t(k(`sv.${s}.time`)))}</span>
+                </p>
+              )}
+            </section>
+          ))}
+        </div>
+
+        {sep}
 
         <section>
-          <h2>{t("sv.how.h")}</h2>
-          <ol className="steps">
-            {STEPS.map((n) => <li key={n}>{t(k(`sv.how.${n}`))}</li>)}
+          <h2 className="ih reveal"><FeatureIcon name="code" />{t("sv.how.h")}</h2>
+          <ol className="steps reveal">
+            {STEPS.map((n) => (
+              <li key={n} className="reveal" style={{ "--d": `${n * 0.08}s` } as React.CSSProperties}>{t(k(`sv.how.${n}`))}</li>
+            ))}
           </ol>
         </section>
 
-        <section>
-          <h2>{t("sv.why.h")}</h2>
+        {sep}
+
+        <section className="reveal">
+          <h2 className="ih"><FeatureIcon name="key" />{t("sv.why.h")}</h2>
           <p>{t("sv.why.p")}</p>
         </section>
 
-        <section>
-          <h2>{t("sv.ex.h")}</h2>
-          <p className="ex">
-            <b>{t("sv.ex.apps")}</b>{" "}
-            {APPS.map((a, i) => (
-              <span key={a.id}>{i > 0 && ", "}<a href={localePath(locale, `/${appSlug(a)}/`)}>{a.name}</a></span>
-            ))}
-          </p>
-          <p className="ex">
-            <b>{t("sv.ex.land")}</b>{" "}
-            {LANDINGS.map((l, i) => (
-              <span key={l.id}>{i > 0 && ", "}<a href={landingUrl(l, locale)} target="_blank" rel="noopener">{l.name}</a></span>
-            ))}
-          </p>
-          <p className="ex">
-            <b>{t("sv.ex.bots")}</b>{" "}
-            {openBots.map((b, i) => (
-              <span key={b.id}>{i > 0 && ", "}<a href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{b.name}</a></span>
-            ))}
-          </p>
-        </section>
-
-        <section>
-          <h2>{t("sv.faq.h")}</h2>
-          {FAQ.map((n) => (
-            <div key={n} className="qa">
-              <h3>{t(k(`sv.q${n}`))}</h3>
-              <p>{ltrNums(t(k(`sv.a${n}`)))}</p>
-            </div>
-          ))}
-        </section>
-
-        <section className="talk">
-          <h2>{t("sv.cta.h")}</h2>
-          <p>{t("sv.cta.p")}</p>
-          <ul className="plain">
-            <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
-            <li><a dir="ltr" href={`https://t.me/${SUPPORT_TELEGRAM}`} target="_blank" rel="noopener">Telegram: @{SUPPORT_TELEGRAM}</a></li>
-          </ul>
-        </section>
+        <p className="works reveal">
+          <a className="btn" href={`${localePath(locale, "/")}#apps`}>
+            <span className="glow" aria-hidden="true" />
+            <span className="shine" aria-hidden="true" />
+            {t("sv.ex.h")}
+          </a>
+        </p>
       </main>
       <SiteFooter t={t} locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
