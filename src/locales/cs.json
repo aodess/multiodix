@@ -200,5 +200,7 @@
  "a11y.reset": "Obnovit",
  "ck.text": "Čestné slovo: žádné cookies, žádné sledování. Web si pamatuje jen váš jazyk a nastavení přístupnosti, přímo ve vašem zařízení.",
  "ck.ok": "Dobře",
- "pp.title": "Zásady ochrany soukromí"
+ "pp.title": "Zásady ochrany soukromí",
+ "car.prev": "Posunout doleva",
+ "car.next": "Posunout doprava"
 }

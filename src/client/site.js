@@ -86,6 +86,84 @@
     });
   }
 
+  // ---- Carousels (landings, bots): endless in both directions, arrows at the sides -----------------
+  // The tiles are copied twice on each side. When a swipe settles inside the copies, the strip jumps by
+  // exactly one full set, which looks the same, so the visitor never reaches an end. Copies are hidden
+  // from screen readers and the keyboard; the original tiles stay in the middle.
+  var COPIES = 2;
+  function stillMotion() {
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches || root.hasAttribute("data-a11y-still");
+  }
+  doc.querySelectorAll("[data-loop]").forEach(function (strip) {
+    var originals = Array.prototype.slice.call(strip.children);
+    if (originals.length < 2) return;
+    function copySet() {
+      var frag = doc.createDocumentFragment();
+      originals.forEach(function (tile) {
+        var c = tile.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        c.setAttribute("tabindex", "-1");
+        c.removeAttribute("id");
+        frag.appendChild(c);
+      });
+      return frag;
+    }
+    for (var i = 0; i < COPIES; i++) {
+      strip.insertBefore(copySet(), strip.firstChild);
+      strip.appendChild(copySet());
+    }
+    // Width of one set, with sign: negative in right-to-left languages, where scrollLeft goes below 0.
+    var setWidth = 0;
+    function measure() {
+      setWidth = originals[0].offsetLeft - strip.children[originals.length * (COPIES - 1)].offsetLeft;
+    }
+    function settle() {
+      measure(); // sizes change with the "larger text" setting, so measure every time
+      if (!setWidth) return;
+      var p = strip.scrollLeft / setWidth;
+      if (p > COPIES - 0.5 && p < COPIES + 0.5) return;
+      var prev = strip.style.scrollBehavior;
+      strip.style.scrollBehavior = "auto";
+      while (p < COPIES - 0.5) { strip.scrollLeft += setWidth; p += 1; }
+      while (p > COPIES + 0.5) { strip.scrollLeft -= setWidth; p -= 1; }
+      strip.style.scrollBehavior = prev;
+    }
+    function home() {
+      measure();
+      strip.style.scrollBehavior = "auto";
+      strip.scrollLeft = setWidth * COPIES;
+      strip.style.scrollBehavior = "";
+    }
+    home();
+    var timer = 0;
+    var onEnd = "onscrollend" in window;
+    if (onEnd) strip.addEventListener("scrollend", settle);
+    strip.addEventListener("scroll", function () {
+      clearTimeout(timer);
+      timer = setTimeout(settle, onEnd ? 400 : 140);
+    }, { passive: true });
+    var w = strip.clientWidth;
+    window.addEventListener("resize", function () {
+      if (strip.clientWidth === w) return;
+      w = strip.clientWidth;
+      var p = setWidth ? strip.scrollLeft / setWidth : COPIES;
+      measure();
+      strip.style.scrollBehavior = "auto";
+      strip.scrollLeft = setWidth * (COPIES + (p - Math.round(p)));
+      strip.style.scrollBehavior = "";
+    });
+    // Arrows: one tile per press; left always moves the view to the left, in every language.
+    var box = strip.parentElement;
+    box.querySelectorAll("[data-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var t = originals[0];
+        var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+        strip.scrollBy({ left: Number(btn.getAttribute("data-step")) * (t.offsetWidth + gap), behavior: stillMotion() ? "auto" : "smooth" });
+      });
+    });
+    box.classList.add("looped");
+  });
+
   // ---- Hero animation ----------------------------------------------------------------------------
   // "Hello" in many languages orbiting a glowing core, with translation pulses travelling from one
   // word through the core to another. Runs only while the hero is on screen and the tab is visible;

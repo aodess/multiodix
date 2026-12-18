@@ -200,5 +200,7 @@
  "a11y.reset": "Sıfırla",
  "ck.text": "Söz veriyoruz: çerez yok, izleme yok. Site yalnızca dilinizi ve erişilebilirlik ayarlarınızı hatırlar, doğrudan cihazınızda.",
  "ck.ok": "Tamam",
- "pp.title": "Gizlilik Politikası"
+ "pp.title": "Gizlilik Politikası",
+ "car.prev": "Sola kaydır",
+ "car.next": "Sağa kaydır"
 }

@@ -200,5 +200,7 @@
  "a11y.reset": "Zurücksetzen",
  "ck.text": "Großes Ehrenwort: keine Cookies, kein Tracking. Die Website merkt sich nur Ihre Sprache und Ihre Einstellungen zur Barrierefreiheit, direkt auf Ihrem Gerät.",
  "ck.ok": "Alles klar",
- "pp.title": "Datenschutzerklärung"
+ "pp.title": "Datenschutzerklärung",
+ "car.prev": "Nach links blättern",
+ "car.next": "Nach rechts blättern"
 }

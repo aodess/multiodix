@@ -116,5 +116,12 @@ GitHub Pages. On the production domain no base path is needed.
   it runs at 30 frames a second, only while the hero is on screen. No web fonts on the canvas.
 - English pages send a visitor on to their language (script from `src/lib/lang-detect.ts`, placed first in
   `<head>`). `finish-build` removes it from pages that exist only in English (support, terms, policies).
+- Hosting: GitHub Pages behind Cloudflare (proxied DNS, SSL mode "Full" set by hand — not "Full (strict)":
+  GitHub renews its certificate itself). One Cache Rule makes every response eligible for the edge cache with
+  the origin's `max-age=600`, so a deploy shows up within 10 minutes (or purge the cache in Cloudflare).
+  Cloudflare features that change pages or set cookies are off (email obfuscation, Rocket Loader, Web
+  Analytics/RUM, Bot Fight Mode): the privacy policy promises no cookies and no tracking.
+- Carousels (`[data-loop]` in HomePage): site.js copies the tiles twice on each side and jumps by one full
+  set when a swipe settles in the copies, so they never end; arrows (`.rail-btn`) move one tile.
 - Images below the first screen are `loading="lazy"` and have `width`/`height`; icons and badges are WebP.
 - A new language: add it to `PRELOAD` in `src/lib/fonts.ts` if it needs anything but the Latin pair.

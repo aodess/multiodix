@@ -200,5 +200,7 @@
  "a11y.reset": "Atur ulang",
  "ck.text": "Janji: tanpa cookie, tanpa pelacakan. Situs ini hanya mengingat bahasa dan pengaturan aksesibilitas Anda, langsung di perangkat Anda.",
  "ck.ok": "Oke",
- "pp.title": "Kebijakan Privasi"
+ "pp.title": "Kebijakan Privasi",
+ "car.prev": "Geser ke kiri",
+ "car.next": "Geser ke kanan"
 }

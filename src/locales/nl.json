@@ -200,5 +200,7 @@
  "a11y.reset": "Herstellen",
  "ck.text": "Erewoord: geen cookies, geen tracking. De site onthoudt alleen je taal en toegankelijkheidsinstellingen, gewoon op je eigen apparaat.",
  "ck.ok": "Prima",
- "pp.title": "Privacybeleid"
+ "pp.title": "Privacybeleid",
+ "car.prev": "Naar links scrollen",
+ "car.next": "Naar rechts scrollen"
 }

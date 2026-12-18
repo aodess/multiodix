@@ -200,5 +200,7 @@
  "a11y.reset": "Resetează",
  "ck.text": "Pe cuvânt de onoare: fără cookie-uri, fără urmărire. Site-ul reține doar limba și setările tale de accesibilitate, direct pe dispozitivul tău.",
  "ck.ok": "De acord",
- "pp.title": "Politica de confidențialitate"
+ "pp.title": "Politica de confidențialitate",
+ "car.prev": "Derulează la stânga",
+ "car.next": "Derulează la dreapta"
 }

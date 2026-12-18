@@ -200,5 +200,7 @@
  "a11y.reset": "Réinitialiser",
  "ck.text": "Parole d'honneur : aucun cookie, aucun suivi. Le site retient seulement votre langue et vos réglages d'accessibilité, directement sur votre appareil.",
  "ck.ok": "Ça me va",
- "pp.title": "Politique de confidentialité"
+ "pp.title": "Politique de confidentialité",
+ "car.prev": "Faire défiler vers la gauche",
+ "car.next": "Faire défiler vers la droite"
 }

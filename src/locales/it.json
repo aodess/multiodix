@@ -200,5 +200,7 @@
  "a11y.reset": "Ripristina",
  "ck.text": "Parola d'onore: niente cookie, niente tracciamento. Il sito ricorda solo la tua lingua e le impostazioni di accessibilità, direttamente sul tuo dispositivo.",
  "ck.ok": "Va bene",
- "pp.title": "Informativa sulla privacy"
+ "pp.title": "Informativa sulla privacy",
+ "car.prev": "Scorri a sinistra",
+ "car.next": "Scorri a destra"
 }

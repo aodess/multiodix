@@ -100,7 +100,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="block" id="landings">
           <div className="wrap">
             <h2 className="sec reveal">{t("landings.title")}</h2>
-            <div className="carousel reveal">
+            <div className="rail">
+            <div className="carousel reveal" data-loop>
               {LANDINGS.map((l) => (
                 <a key={l.id} className="tile" href={landingUrl(l, locale)} target="_blank" rel="noopener">
                   <img src={asset(l.img)} alt={l.name} width={320} height={320} loading="lazy" />
@@ -111,6 +112,9 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </a>
               ))}
             </div>
+              <button type="button" className="rail-btn prev" data-step="-1" aria-label={t("car.prev")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+              <button type="button" className="rail-btn next" data-step="1" aria-label={t("car.next")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+            </div>
           </div>
         </section>
 
@@ -119,7 +123,8 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="block" id="bots">
           <div className="wrap">
             <h2 className="sec reveal">{t("bots.title")}</h2>
-            <div className="carousel bots reveal">
+            <div className="rail">
+            <div className="carousel bots reveal" data-loop>
               {BOTS.map((b) => {
                 const inner = (
                   <>
@@ -141,6 +146,9 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </a>
                 );
               })}
+            </div>
+              <button type="button" className="rail-btn prev" data-step="-1" aria-label={t("car.prev")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+              <button type="button" className="rail-btn next" data-step="1" aria-label={t("car.next")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
             </div>
             {BOTS.filter((b) => b.demo).map((b) => (
               <div key={b.id} id={`preview-${b.id}`} className="preview" popover="auto">

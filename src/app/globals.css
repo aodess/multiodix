@@ -292,6 +292,17 @@ a.store:hover{transform:translateY(-2px);box-shadow:0 8px 26px #4f6bff40}
 .tile:hover{transform:translateY(-4px);border-color:#ffffff33;box-shadow:0 16px 44px #0009}
 .tile:hover img{transform:scale(1.05)}
 .carousel.bots .tile{flex-basis:clamp(170px,18vw,210px)}
+/* Endless carousels: arrows appear once site.js has set up the loop (class .looped) */
+.rail{position:relative}
+.rail.looped .carousel{scrollbar-width:none}
+.rail.looped .carousel::-webkit-scrollbar{display:none}
+.rail-btn{display:none;position:absolute;top:calc(50% - 6px);transform:translateY(-50%);z-index:3;width:38px;height:38px;padding:0;place-items:center;border-radius:50%;border:1px solid #ffffff24;background:#0a0d17a6;color:var(--text);opacity:.72;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .2s,background-color .2s}
+.rail.looped .rail-btn{display:grid}
+.rail-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rail-btn:hover,.rail-btn:focus-visible{opacity:1;background:#0a0d17e6}
+.rail-btn.prev{left:-8px}
+.rail-btn.next{right:-8px}
+@media (max-width:640px){.rail-btn{width:34px;height:34px}.rail-btn.prev{left:4px}.rail-btn.next{right:4px}}
 .tile.bot{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 18px 20px;background:linear-gradient(160deg,#141a2b,#0d1019)}
 .tile.bot img{position:static;width:112px;height:112px;border-radius:50%;box-shadow:0 10px 30px #0009,0 0 0 3px #ffffff14}
 .tile.bot::after{display:none}
