@@ -74,12 +74,16 @@
   if (a11yReset) a11yReset.addEventListener("click", function () { a11yApply({}); });
   if (doc.querySelector("[data-a11y]")) a11yApply(a11yState());
 
-  // ---- "No cookies" note: shown once, until the visitor answers it ---------------------------------
+  // ---- "No cookies" note: shown only once. It counts as seen as soon as it appears, so a visitor who
+  // scrolls past it without pressing the button does not get it again on the next visit (owner, 18.12).
   var note = doc.getElementById("note");
   if (note) {
     var seen = true;
     try { seen = !!localStorage.getItem("mx-note"); } catch (e) { /* no storage: do not nag on every page */ }
-    if (!seen) setTimeout(function () { note.hidden = false; }, 1500);
+    if (!seen) setTimeout(function () {
+      note.hidden = false;
+      try { localStorage.setItem("mx-note", "1"); } catch (e) { /* storage can be blocked */ }
+    }, 1500);
     note.querySelector("[data-note-ok]").addEventListener("click", function () {
       note.hidden = true;
       try { localStorage.setItem("mx-note", "1"); } catch (e) { /* storage can be blocked */ }
