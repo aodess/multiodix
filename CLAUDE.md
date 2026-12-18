@@ -25,7 +25,7 @@
 | WorldTalk | id6838925225 (живое) | — | aodess/worldtalk-app |
 | DZVIN | 6844648493 (1.0 на проверке Apple с 15–16.12.2026) | — | aodess/dzvin |
 | CHUYOU Ride | 6840959029 (живое с 16.12.2026) | — | aodess/chuyou-ride |
-| Dating Games | 6848487269 (TestFlight) | com.aodess.datinggames (создаётся) | aodess/truth-dare-app |
+| Dating Games | 6848487269 (1.0 на проверке Apple с 18.12.2026, `review: true`) | com.aodess.datinggames (закрытый тест) | aodess/truth-dare-app |
 
 Статус «Production» и ссылки в магазины включаются сами: `scripts/store-status.mjs` перед каждой сборкой
 спрашивает App Store (itunes lookup) и Google Play. Руками ничего переключать не нужно. Флаг `review: true`
@@ -158,3 +158,4 @@
   `/ru/dating-games/`, `/worldtalk/`, `/dzvin/`, `/ride/` (дневной лимит запросов — около 10). Ничего не удалялось,
   настройки не менялись. Дальше: через несколько дней проверить `site:multiodix.com` и отчёт индексирования;
   остальные языки Google берёт сам из карты сайта.
+- 18.12.2026 (слово владельца 19:40): страница Dating Games — пять игр по этапам отношений и позиционирование «игры для двоих в самолёте / без интернета» в tag, desc, h1, f4 на 24 языках (поисковые фразы каждого языка).
