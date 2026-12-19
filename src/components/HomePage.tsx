@@ -55,7 +55,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                 const brand = typeof item.name === "string";
                 const label = typeof item.name === "string" ? item.name : t(item.name.k);
                 return (
-                  <li key={label} style={{ "--c": item.color, "--i": i } as React.CSSProperties}>
+                  <li key={label} style={{ "--cd": item.color, "--cl": item.light, "--i": i } as React.CSSProperties}>
                     <TechLogo item={item} />
                     <span dir={brand ? "ltr" : undefined}>{label}</span>
                   </li>

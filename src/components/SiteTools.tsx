@@ -1,11 +1,13 @@
 import { localePath, type Locale, type Translate } from "@/lib/i18n";
+import { THEMES } from "@/lib/themes";
 
 /**
  * Two small helpers present on every page; their behaviour is in src/client/site.js.
  *
  * 1. Accessibility (in Israel: נגישות). A small tab that peeks from the edge of the screen and slides
  *    out when touched; it opens a panel with settings. Each setting is an attribute on <html>
- *    (data-a11y-text, -contrast, -font, -links, -still), the look of each is in globals.css.
+ *    (data-a11y-text, -contrast, -font, -links, -still, -theme), the look of each is in globals.css.
+ *    The site colour (six themes, src/lib/themes.ts) is chosen with round swatches at the top of the panel.
  * 2. A one-time note that the site uses no cookies and no tracking.
  */
 export function SiteTools({ locale, t }: { locale: Locale; t: Translate }) {
@@ -26,6 +28,26 @@ export function SiteTools({ locale, t }: { locale: Locale; t: Translate }) {
           <button type="button" className="a11y-x" popoverTarget="a11y" popoverTargetAction="hide" aria-label={t("btn.close")}>
             ✕
           </button>
+        </div>
+        <div className="a11y-themes" role="group" aria-labelledby="a11y-theme-h">
+          <div className="a11y-theme-head">
+            <span id="a11y-theme-h">{t("a11y.theme")}</span>
+            <b data-theme-name aria-hidden="true" />
+          </div>
+          <div className="a11y-swatches">
+            {THEMES.map((th) => (
+              <button
+                key={th.key}
+                type="button"
+                className="sw"
+                data-theme={th.key}
+                aria-pressed={th.key === "night" ? "true" : "false"}
+                aria-label={t(`a11y.th.${th.key}`)}
+                title={t(`a11y.th.${th.key}`)}
+                style={{ "--sw-bg": th.bg, "--sw-ink": th.ink } as React.CSSProperties}
+              />
+            ))}
+          </div>
         </div>
         <button type="button" data-a11y="text" data-steps="2" aria-pressed="false">{t("a11y.text")}</button>
         <button type="button" data-a11y="contrast" aria-pressed="false">{t("a11y.contrast")}</button>

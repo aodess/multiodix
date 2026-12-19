@@ -58,6 +58,16 @@
       b.setAttribute("aria-pressed", value ? "true" : "false");
       b.setAttribute("data-level", value);
     });
+    // Site colour: one of the themes in globals.css; "night" is the default and is not stored.
+    var theme = state.theme || "";
+    if (theme) root.setAttribute("data-a11y-theme", theme); else root.removeAttribute("data-a11y-theme");
+    doc.querySelectorAll("[data-theme]").forEach(function (b) {
+      var on = b.getAttribute("data-theme") === (theme || "night");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) doc.querySelectorAll("[data-theme-name]").forEach(function (n) { n.textContent = b.getAttribute("aria-label"); });
+    });
+    var bar = doc.querySelector('meta[name="theme-color"]');
+    if (bar) bar.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim() || "#06070c");
     try { localStorage.setItem("mx-a11y", JSON.stringify(state)); } catch (e) { /* storage can be blocked */ }
     if (onMotionSetting) onMotionSetting();
   }
@@ -67,6 +77,14 @@
       var name = b.getAttribute("data-a11y");
       var steps = +b.getAttribute("data-steps") || 1; // "larger text" has two sizes, the rest are on/off
       state[name] = ((state[name] || 0) + 1) % (steps + 1);
+      a11yApply(state);
+    });
+  });
+  doc.querySelectorAll("[data-theme]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var state = a11yState();
+      var theme = b.getAttribute("data-theme");
+      if (theme === "night") delete state.theme; else state.theme = theme;
       a11yApply(state);
     });
   });
@@ -230,8 +248,32 @@
   var reduce = prefersStill || root.hasAttribute("data-a11y-still");
   var rtl = root.dir === "rtl";
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var core = glowSprite(256, [[0, "rgba(255,255,255,0.95)"], [0.18, "rgba(126,150,255,0.85)"], [0.45, "rgba(155,92,255,0.35)"], [1, "rgba(69,227,200,0)"]]);
-  var spark = glowSprite(40, [[0, "rgba(180,255,240,0.95)"], [1, "rgba(69,227,200,0)"]]);
+  // Colours follow the site colour chosen in the accessibility panel (tokens --sky, --sky-word, --sky-star).
+  function skyColors() {
+    var cs = getComputedStyle(root);
+    var light = cs.getPropertyValue("--sky").trim() === "light";
+    var word = cs.getPropertyValue("--sky-word").trim() || "225,232,255";
+    var star = cs.getPropertyValue("--sky-star").trim() || "#cfd8ff";
+    return {
+      key: light + "|" + word + "|" + star,
+      light: light,
+      word: "rgb(" + word + ")",
+      star: star,
+      ring: light ? "rgba(60,70,150,0.16)" : "rgba(140,160,255,0.10)",
+      pulse: light ? "15,157,132" : "69,227,200"
+    };
+  }
+  var colors = skyColors();
+  var core, spark;
+  function makeGlows() {
+    core = colors.light
+      ? glowSprite(256, [[0, "rgba(255,255,255,0.9)"], [0.16, "rgba(140,120,255,0.5)"], [0.45, "rgba(155,92,255,0.16)"], [1, "rgba(69,227,200,0)"]])
+      : glowSprite(256, [[0, "rgba(255,255,255,0.95)"], [0.18, "rgba(126,150,255,0.85)"], [0.45, "rgba(155,92,255,0.35)"], [1, "rgba(69,227,200,0)"]]);
+    spark = colors.light
+      ? glowSprite(40, [[0, "rgba(15,157,132,0.9)"], [1, "rgba(15,157,132,0)"]])
+      : glowSprite(40, [[0, "rgba(180,255,240,0.95)"], [1, "rgba(69,227,200,0)"]]);
+  }
+  makeGlows();
 
   var scene = null;   // sizes and stars for the current canvas size
   var atlas = null;   // all words drawn once, at their largest size, onto one hidden canvas
@@ -255,7 +297,7 @@
     var g = atlas.getContext("2d");
     g.scale(dpr, dpr);
     g.font = font;
-    g.fillStyle = "rgb(225,232,255)";
+    g.fillStyle = colors.word;
     g.textAlign = "center";
     g.textBaseline = "middle";
     words = [];
@@ -311,14 +353,14 @@
     var t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
 
-    ctx.fillStyle = "#cfd8ff";
+    ctx.fillStyle = colors.star;
     scene.stars.forEach(function (s) {
       ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.8 + s.phase));
       ctx.fillRect(s.x, s.y, s.r, s.r);
     });
     ctx.globalAlpha = 1;
 
-    ctx.strokeStyle = "rgba(140,160,255,0.10)";
+    ctx.strokeStyle = colors.ring;
     ctx.lineWidth = 1;
     RINGS.forEach(function (ring) {
       ctx.beginPath();
@@ -341,7 +383,7 @@
       var B = place(p.to, t);
       var x = k < 0.5 ? A.x + (cx - A.x) * k * 2 : cx + (B.x - cx) * (k - 0.5) * 2;
       var y = k < 0.5 ? A.y + (cy - A.y) * k * 2 : cy + (B.y - cy) * (k - 0.5) * 2;
-      ctx.strokeStyle = "rgba(69,227,200," + 0.28 * (1 - k) + ")";
+      ctx.strokeStyle = "rgba(" + colors.pulse + "," + 0.28 * (1 - k) + ")";
       ctx.beginPath();
       ctx.moveTo(A.x, A.y);
       ctx.lineTo(cx, cy);
@@ -383,9 +425,19 @@
   resize();
   cv.classList.add("on");
   setRunning();
-  // "Stop animations" in the accessibility settings freezes the animation on its current frame.
+  // "Stop animations" in the accessibility settings freezes the animation on its current frame;
+  // a new site colour redraws the words, stars and glow in that colour.
   onMotionSetting = function () {
     reduce = prefersStill || root.hasAttribute("data-a11y-still");
+    var next = skyColors();
+    if (next.key !== colors.key) {
+      colors = next;
+      makeGlows();
+      var px = atlasPx;
+      atlasPx = 0;
+      buildAtlas(px);
+      draw(performance.now());
+    }
     setRunning();
   };
 
