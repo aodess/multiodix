@@ -56,14 +56,22 @@ nav.links a:hover{color:var(--text)}
 h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;margin:22px 0 22px;max-width:900px;font-weight:720}
 .grad{color:var(--text)}
 .sub{font-size:clamp(16.5px,1.9vw,19px);line-height:1.6;color:var(--body);max-width:640px}
-/* hero: technologies by purpose, one even row each */
-.hstack{display:grid;gap:14px;margin:26px 0 0;max-width:600px}
-.hstack div{display:grid;gap:8px}
-.hstack dt{font-size:13.5px;line-height:1.3;color:var(--muted)}
-.hstack dd{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-.hstack span{padding:6px 11px;border-radius:8px;border:1px solid #ffffff17;background:#ffffff0a;font-size:14px;line-height:1.25;color:var(--text);white-space:nowrap}
-.hstack span[dir=ltr]{font-family:"MX Mono",var(--font);font-size:13.5px}
-html[data-a11y-font] .hstack span[dir=ltr]{font-family:var(--font)}
+/* hero: logo plates of technologies and payment systems (owner, 19.12.2026). They come in as a wave when the hero
+   is in view, then a soft glint runs across them every few seconds. Only transform and opacity move. */
+.techs{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;max-width:600px}
+.techs.reveal{opacity:1;transform:none}
+.techs li{--c:#fff;position:relative;overflow:hidden;flex:1 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:34px;padding-inline:9px 12px;border-radius:10px;border:1px solid #ffffff1c;border-color:color-mix(in srgb,var(--c) 32%,transparent);background:#0d1019;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 15%,#0d1019),#0d1019 75%);color:var(--text);font:400 13px/1 "MX Mono",var(--font);white-space:nowrap;transition:border-color .25s,background-color .25s}
+.techs li span:not([dir]){font-family:var(--font);font-size:13.5px}
+.techs li svg{width:17px;height:17px;flex:none;color:var(--c);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 40%,transparent))}
+.techs li::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,#ffffff21 50%,transparent 70%);transform:translateX(-130%);animation:tech-glint 7s ease-in-out calc(1.8s + var(--i) * 70ms) infinite}
+.techs li:hover{border-color:color-mix(in srgb,var(--c) 65%,transparent)}
+.js .techs:not(.in) li{opacity:0;transform:translateY(10px) scale(.96)}
+.js .techs.in li{animation:tech-in .55s cubic-bezier(.2,.7,.2,1) calc(var(--i) * 45ms) both}
+@keyframes tech-in{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tech-glint{0%{transform:translateX(-130%)}16%,100%{transform:translateX(130%)}}
+html[data-a11y-font] .techs li{font-family:var(--font)}
+html[data-a11y-still] .techs li{opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.js .techs li,.js .techs.in li{opacity:1;transform:none;animation:none}.techs li::after{display:none}}
 /* Buttons: chamfered panels of an audio device.
    Primary: an amber key with a small level meter that plays on hover.
    Ghost: an outlined panel with an indicator light that turns on under the finger. */

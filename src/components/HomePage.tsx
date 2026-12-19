@@ -6,10 +6,12 @@ import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { MONO_FONT } from "@/lib/fonts";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
+import { TECH } from "@/content/tech-icons";
 import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { StoreBadges } from "./StoreBadges";
+import { TechLogo } from "./TechLogo";
 
 /** "How we build" cards, in selling order: what you get, where, how, how fast, then languages and privacy. */
 const FEATURES: { icon: FeatureIconName; title: MessageKey; text: MessageKey }[] = [
@@ -34,14 +36,6 @@ function Feat({ f, i, t }: { f: { icon: FeatureIconName; title: MessageKey; text
   );
 }
 
-/** Hero: what we build with, one row per purpose (owner, 19.12.2026: text evenly laid out instead of one long paragraph). */
-const HERO_STACK: [MessageKey, (string | { k: MessageKey })[]][] = [
-  ["hero.g.apps", ["Swift", "Kotlin", "React Native", "Expo"]],
-  ["hero.g.web", ["TypeScript", "JavaScript", "React", "Next.js"]],
-  ["hero.g.srv", ["Node.js", "Python", "SQL"]],
-  ["sv.pay.h", [{ k: "hero.c.cards" }, "Apple Pay", "Google Pay", "Telegram Stars", { k: "hero.c.books" }]],
-];
-
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getTranslator(locale);
   preload(MONO_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
@@ -56,22 +50,18 @@ export function HomePage({ locale }: { locale: Locale }) {
             <span className="kicker">{t("hero.kicker")}</span>
             <h1 className="title grad">{t("hero.title")}</h1>
             <p className="sub">{t("hero.lead")}</p>
-            <dl className="hstack">
-              {HERO_STACK.map(([label, items]) => (
-                <div key={label}>
-                  <dt>{t(label)}</dt>
-                  <dd>
-                    {items.map((item) =>
-                      typeof item === "string" ? (
-                        <span key={item} dir="ltr">{item}</span>
-                      ) : (
-                        <span key={item.k}>{t(item.k)}</span>
-                      ),
-                    )}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <ul className="techs reveal" aria-label={t("nav.tech")}>
+              {TECH.map((item, i) => {
+                const brand = typeof item.name === "string";
+                const label = typeof item.name === "string" ? item.name : t(item.name.k);
+                return (
+                  <li key={label} style={{ "--c": item.color, "--i": i } as React.CSSProperties}>
+                    <TechLogo item={item} />
+                    <span dir={brand ? "ltr" : undefined}>{label}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </section>
 
