@@ -208,13 +208,14 @@ footer.bot a{color:var(--muted)}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
 
 /* --- accessibility: the tab at the edge and its panel (SiteTools.tsx, site.js) --- */
-/* Accessibility button: a whole round button in the bottom corner, as on Barbara Shop (owner, 19.12.2026). */
-.a11y-tab{position:fixed;z-index:60;inset-inline-start:16px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;display:grid;place-items:center;padding:0;border:1px solid #ffffff2e;border-radius:999px;background:#141a2bf2;color:var(--text);cursor:pointer;opacity:.92;box-shadow:0 6px 20px #0009;transition:transform .2s ease,opacity .2s,box-shadow .2s}
-.a11y-tab svg{width:24px;height:24px}
-.a11y-tab:hover,.a11y-tab:focus-visible{opacity:1;transform:translateY(-2px);box-shadow:0 8px 26px #000a,0 0 0 6px #9b5cff33}
-.a11y-tab:active{transform:scale(.95)}
-@media (max-width:640px){.a11y-tab{inset-inline-start:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:12px}.a11y-tab svg{width:22px;height:22px}}
-.a11y{position:fixed;inset:auto;inset-inline-start:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0;width:min(290px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:#0e1220;color:var(--text);box-shadow:0 20px 60px #000a}
+/* Accessibility tab (owner, 19.12.2026): peeks from the screen edge right under the header, at the top of the page only;
+   it scrolls away with the page and slides under the fixed header (z-index below .top). Pulls out on hover, focus or tap. */
+.a11y-tab{position:absolute;z-index:19;inset-inline-start:0;top:77px;width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid #ffffff2e;border-inline-start:0;border-radius:0 12px 12px 0;background:#141a2bf2;color:var(--text);cursor:pointer;opacity:.75;transform:translateX(-26px);transition:transform .25s ease,opacity .25s}
+[dir=rtl] .a11y-tab{border-radius:12px 0 0 12px;transform:translateX(26px)}
+.a11y-tab svg{margin-inline-start:14px;transition:margin .25s ease}
+.a11y-tab:hover,.a11y-tab:focus-visible,.a11y-tab:active{transform:none;opacity:1}
+.a11y-tab:hover svg,.a11y-tab:focus-visible svg,.a11y-tab:active svg{margin-inline-start:0}
+.a11y{position:fixed;inset:auto;inset-inline-start:12px;top:73px;margin:0;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - 85px);max-height:calc(100dvh - 85px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:#0e1220;color:var(--text);box-shadow:0 20px 60px #000a}
 .a11y:popover-open{display:grid;gap:8px}
 .a11y-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
 .a11y-head h2{font-size:17px;font-weight:700}
@@ -239,8 +240,6 @@ html[data-a11y-still] *,html[data-a11y-still] *::before,html[data-a11y-still] *:
 
 /* --- the one-time "no cookies" note --- */
 .note{position:fixed;z-index:55;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(360px,calc(100vw - 24px));padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#0e1220f5;box-shadow:0 20px 60px #000a;animation:note-in .45s ease both}
-/* on phones the note sits above the accessibility button in the corner */
-@media (max-width:640px){#note{bottom:calc(68px + env(safe-area-inset-bottom,0px))}}
 .note[hidden]{display:none}
 .note.leaving{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s ease}
 .note p{font-size:14.5px;line-height:1.5;color:var(--body)}
