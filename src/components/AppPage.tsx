@@ -93,7 +93,6 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
           <>
             <h2>{t("app.google")}</h2>
             <div className="official reveal" lang="en" dir="ltr">
-              {locale !== "en" && <p className="note" lang={locale} dir="auto">{t("app.official")}</p>}
               <OfficialGoogleSection app={id} />
               {app.demo && (
                 <video
