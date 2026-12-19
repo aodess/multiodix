@@ -1,0 +1,45 @@
+{
+  "appStoreId": "6849512865",
+  "languages": {
+    "en": {
+      "name": "English",
+      "title": "Move your ZigZug profile",
+      "intro": "Open ZigZug on your iPhone, sign in with Apple, then confirm the transfer in the bot to keep your existing profile and chats.",
+      "open": "Open ZigZug",
+      "install": "Install from the App Store",
+      "afterInstall": "After installing, return to this page and tap “Open ZigZug” again.",
+      "testing": "ZigZug is in iPhone testing. Public installation will be available once it is released in the App Store.",
+      "support": "Get help"
+    },
+    "he": {
+      "name": "עברית",
+      "title": "העברת הפרופיל שלך ל־ZigZug",
+      "intro": "פותחים את ZigZug באייפון, מתחברים עם Apple ומאשרים את ההעברה בבוט. הפרופיל הקיים והשיחות יישארו איתך.",
+      "open": "פתיחת ZigZug",
+      "install": "התקנה מה־App Store",
+      "afterInstall": "אחרי ההתקנה חוזרים לעמוד הזה ולוחצים שוב על ״פתיחת ZigZug״.",
+      "testing": "גרסת האייפון של ZigZug נמצאת בבדיקות. לאחר הפרסום ב־App Store יהיה אפשר להתקין אותה.",
+      "support": "עזרה"
+    },
+    "ru": {
+      "name": "Русский",
+      "title": "Перенос анкеты ZigZug",
+      "intro": "Открой ZigZug на iPhone, войди через Apple и подтверди перенос в боте. Так ты сохранишь свою анкету и переписки.",
+      "open": "Открыть ZigZug",
+      "install": "Установить из App Store",
+      "afterInstall": "После установки вернись на эту страницу и ещё раз нажми «Открыть ZigZug».",
+      "testing": "Версия для iPhone проходит тестирование. Она появится в App Store после публичного релиза.",
+      "support": "Помощь"
+    },
+    "ar": {
+      "name": "العربية",
+      "title": "نقل ملفك الشخصي إلى ZigZug",
+      "intro": "افتح ZigZug على جهاز iPhone وسجّل الدخول باستخدام Apple، ثم أكّد النقل في البوت للاحتفاظ بملفك الشخصي ومحادثاتك.",
+      "open": "فتح ZigZug",
+      "install": "التثبيت من App Store",
+      "afterInstall": "بعد التثبيت، ارجع إلى هذه الصفحة واضغط على «فتح ZigZug» مرة أخرى.",
+      "testing": "نسخة ZigZug لأجهزة iPhone قيد الاختبار. سيصبح التثبيت متاحًا للجميع بعد إصدارها في App Store.",
+      "support": "المساعدة"
+    }
+  }
+}
