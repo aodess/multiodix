@@ -9,6 +9,8 @@ const OUT = "src/content/store-status.json";
 
 const src = fs.readFileSync(APPS, "utf8");
 const appleIds = [...src.matchAll(/appStoreId:\s*"(\d+)"/g)].map((m) => m[1]);
+// ZigZug is excluded from the public app catalogue. Its transfer page needs the listing status.
+const zigzug = JSON.parse(fs.readFileSync("src/content/zigzug-transfer.json", "utf8"));
 const playIds = [...src.matchAll(/playId:\s*"([\w.]+)"/g)].map((m) => m[1]);
 
 let prev = { apple: {}, play: {} };
@@ -27,12 +29,14 @@ if (appleIds.length) {
   let reached = false;
   for (const country of ["us", "il"]) {
     const left = appleIds.filter((id) => !found.has(id));
-    if (!left.length) break;
+    if (country === "il") left.push(zigzug.appStoreId);
+    if (!left.length) continue;
     try {
       const r = await get(`https://itunes.apple.com/lookup?id=${left.join(",")}&country=${country}`);
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
       for (const it of j.results ?? []) if (it.trackId) found.add(String(it.trackId));
+      if (country === "il") next.apple[zigzug.appStoreId] = found.has(zigzug.appStoreId);
       reached = true;
     } catch (e) {
       console.log(`store-status: App Store (${country}) not reached (${e.message})`);
