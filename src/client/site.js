@@ -83,6 +83,18 @@
     if (!seen) setTimeout(function () {
       note.hidden = false;
       try { localStorage.setItem("mx-note", "1"); } catch (e) { /* storage can be blocked */ }
+      // Owner, 19.12: nobody should have to press anything. Safari's private tabs forget everything, so there the
+      // note would come back in every new tab; it therefore leaves by itself after 8 s or once the visitor scrolls.
+      var y0 = window.scrollY, done = false;
+      function away() {
+        if (done) return; done = true;
+        window.removeEventListener("scroll", onScroll);
+        note.classList.add("leaving");
+        setTimeout(function () { note.hidden = true; }, 400);
+      }
+      function onScroll() { if (Math.abs(window.scrollY - y0) > 120) away(); }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      setTimeout(away, 8000);
     }, 1500);
     note.querySelector("[data-note-ok]").addEventListener("click", function () {
       note.hidden = true;
