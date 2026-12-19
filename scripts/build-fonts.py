@@ -9,7 +9,8 @@ preloads it and the text appears once, already in its final shape.
 
 Sources: the original fonts from https://github.com/google/fonts (all under the SIL Open Font License):
   ofl/sciencegothic/ScienceGothic[CTRS,slnt,wdth,wght].ttf -> ScienceGothic.ttf
-  ofl/geologica/Geologica[CRSV,SHRP,slnt,wght].ttf         -> Geologica.ttf
+  ofl/manrope/Manrope[wght].ttf                            -> Manrope.ttf      (text, since 19.12.2026)
+  ofl/jetbrainsmono/JetBrainsMono[wght].ttf                -> JetBrainsMono.ttf (technology names in the hero)
   ofl/ibmplexsanshebrew/IBMPlexSansHebrew-{Regular,SemiBold,Bold}.ttf -> PlexHebrew-{400,600,700}.ttf
   ofl/vazirmatn/Vazirmatn[wght].ttf                        -> Vazirmatn.ttf
   ofl/anekdevanagari/AnekDevanagari[wdth,wght].ttf         -> AnekDevanagari.ttf
@@ -24,7 +25,7 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 from fontTools.subset import Subsetter, Options
 
-VERSION = "v1"
+VERSION = "v2"
 SRC = sys.argv[1] if len(sys.argv) > 1 else "fontsrc"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", "fonts")
 
@@ -52,15 +53,17 @@ THAI = R((0xE01, 0xE5B), 0x200C, 0x200D, 0x25CC)
 
 # name -> (source file, axes to pin or limit, characters)
 DISPLAY = {"wght": (600, 800), "wdth": 100, "slnt": 0, "CTRS": 0}      # Science Gothic: headings and buttons
-TEXT = {"wght": (400, 800), "CRSV": 0, "SHRP": 0, "slnt": 0}           # Geologica: body text
+TEXT = {"wght": (400, 800)}                                             # Manrope: body text
+MONO = {"wght": 400}                                                    # JetBrains Mono: technology names
 JOBS = {
     "display-latin": ("ScienceGothic.ttf", DISPLAY, LATIN),
     "display-latin-ext": ("ScienceGothic.ttf", DISPLAY, LATIN | LATIN_EXT),
     "display-cyrillic": ("ScienceGothic.ttf", DISPLAY, CYRILLIC),
-    "text-latin": ("Geologica.ttf", TEXT, LATIN),
-    "text-latin-ext": ("Geologica.ttf", TEXT, LATIN | LATIN_EXT),
-    "text-cyrillic": ("Geologica.ttf", TEXT, CYRILLIC),
-    "text-greek": ("Geologica.ttf", TEXT, GREEK),
+    "text-latin": ("Manrope.ttf", TEXT, LATIN),
+    "text-latin-ext": ("Manrope.ttf", TEXT, LATIN | LATIN_EXT),
+    "text-cyrillic": ("Manrope.ttf", TEXT, CYRILLIC),
+    "text-greek": ("Manrope.ttf", TEXT, GREEK),
+    "mono-latin": ("JetBrainsMono.ttf", MONO, ASCII),
     "hebrew-400": ("PlexHebrew-400.ttf", None, HEBREW),
     "hebrew-600": ("PlexHebrew-600.ttf", None, HEBREW),
     "hebrew-700": ("PlexHebrew-700.ttf", None, HEBREW),
@@ -142,5 +145,5 @@ if __name__ == "__main__":
         pin = lambda base, w: {**{k: v for k, v in base.items() if k != "wght"}, "wght": w}
         for label, sample in (("latin", en), ("cyrillic", ru)):
             d = advance_ratio(os.path.join(SRC, "ScienceGothic.ttf"), pin(DISPLAY, 700), ref.format("Bold"), sample)
-            t = advance_ratio(os.path.join(SRC, "Geologica.ttf"), pin(TEXT, 400), ref.format("Regular"), sample)
+            t = advance_ratio(os.path.join(SRC, "Manrope.ttf"), pin(TEXT, 400), ref.format("Regular"), sample)
             print(f"size-adjust {label}: display {d * 100:.1f}%  text {t * 100:.1f}%")

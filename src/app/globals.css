@@ -3,7 +3,7 @@
   /* text colours: warm bone headings, parchment body, amber signal for actions */
   --text:#ede6d8;--body:#cbc5bb;--muted:#9a948b;--amber:#ffb648;--amber-hi:#ffd27a;--lilac:#bbaeff;--coral:#ff7a4d;
   --a1:#4f6bff;--a2:#9b5cff;--a3:#45e3c8;--radius:22px;
-  /* Fonts: Science Gothic for headings, Geologica for text (families and files: src/lib/fonts.ts).
+  /* Fonts: Science Gothic for headings, Manrope for text (JetBrains Mono for technology names) (families and files: src/lib/fonts.ts).
      Each language group gets its own single-file family; scripts without these fonts get a matching face. */
   --sys:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans",sans-serif;
   --f-display:"MX Display Latin";--f-text:"MX Text Latin";--f-script:"MX Text Latin";--f-script-display:var(--f-script);
@@ -62,6 +62,8 @@ h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;m
 .hstack dt{font-size:13.5px;line-height:1.3;color:var(--muted)}
 .hstack dd{display:flex;flex-wrap:wrap;gap:6px;margin:0}
 .hstack span{padding:6px 11px;border-radius:8px;border:1px solid #ffffff17;background:#ffffff0a;font-size:14px;line-height:1.25;color:var(--text);white-space:nowrap}
+.hstack span[dir=ltr]{font-family:"MX Mono",var(--font);font-size:13.5px}
+html[data-a11y-font] .hstack span[dir=ltr]{font-family:var(--font)}
 /* Buttons: chamfered panels of an audio device.
    Primary: an amber key with a small level meter that plays on hover.
    Ghost: an outlined panel with an indicator light that turns on under the finger. */

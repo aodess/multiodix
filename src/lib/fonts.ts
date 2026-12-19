@@ -8,17 +8,18 @@ import ranges from "./font-ranges.json";
  * preloaded. Text is drawn once, already in its final font: no jump from a system font.
  *
  * Font families (the stacks that use them are in globals.css):
- *   MX Display Latin / MX Text Latin   Science Gothic / Geologica for Latin-script languages
+ *   MX Display Latin / MX Text Latin   Science Gothic / Manrope for Latin-script languages
  *   MX Display Cyr / MX Text Cyr       the same fonts as one file with Cyrillic + basic Latin (ru, uk)
  *   MX Display Ext / MX Text Ext       one file with extended Latin (tr, pl, ro, cs, vi)
- *   MX Text Greek                      Geologica with Greek + basic Latin (el)
+ *   MX Text Greek                      Manrope with Greek + basic Latin (el)
+ *   MX Mono                            JetBrains Mono, basic Latin only: technology names in the home hero
  *   MX Display Mixed / MX Text Mixed   Latin and Cyrillic files chosen per character: policy pages,
  *                                      which hold English and Russian text on one page
  *   MX Hebrew, MX Arabic, MX Devanagari, MX Thai   script fonts, limited to their script
  * A family never falls through to another language's file, so the menu with 24 language names
  * does not make the browser download fonts for all of them.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 
 const file = (name: string) => asset(`/fonts/${name}-${VERSION}.woff2`);
 
@@ -58,6 +59,7 @@ const FACES: Face[] = [
   { family: "MX Devanagari", file: "devanagari", weight: TEXT_WEIGHT, range: DEVANAGARI },
   { family: "MX Thai", file: "thai-600", weight: "600", range: THAI },
   { family: "MX Thai", file: "thai-700", weight: "700", range: THAI },
+  { family: "MX Mono", file: "mono-latin", weight: "400", range: "U+0020-007E" },
 ];
 
 /**
@@ -66,7 +68,7 @@ const FACES: Face[] = [
  */
 const FALLBACKS = `
 @font-face{font-family:"MX Display Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica Neue Bold"),local("HelveticaNeue-Bold");font-weight:600 800;size-adjust:125%;unicode-range:${LATIN_AND_CYRILLIC}}
-@font-face{font-family:"MX Text Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica Neue"),local("HelveticaNeue");font-weight:400 800;size-adjust:108%;unicode-range:${LATIN_AND_CYRILLIC}}`;
+@font-face{font-family:"MX Text Fallback";src:local("Arial"),local("ArialMT"),local("Helvetica Neue"),local("HelveticaNeue");font-weight:400 800;size-adjust:102%;unicode-range:${LATIN_AND_CYRILLIC}}`;
 
 /** The @font-face rules, placed inline in <head> so the browser knows the fonts before any other file arrives. */
 export const FONT_FACE_CSS =
@@ -95,6 +97,9 @@ const PRELOAD: Partial<Record<Locale, string[]>> = {
   hi: [...LATIN_PAIR, "devanagari"],
   th: [...LATIN_PAIR, "thai-700"],
 };
+
+/** The mono font is used only on the home page (technology names in the hero), so only that page preloads it. */
+export const MONO_FONT = file("mono-latin");
 
 export function fontPreloads(locale: Locale): string[] {
   return (PRELOAD[locale] ?? LATIN_PAIR).map(file);

@@ -1,8 +1,10 @@
 import type React from "react";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { appSlug, EXTERNAL_TESTER_PAGES, getApp, PROJECTS, projectState, TESTER_PAGES } from "@/content/apps";
 import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
+import { MONO_FONT } from "@/lib/fonts";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
 import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
 import { SiteFooter } from "./SiteFooter";
@@ -42,6 +44,7 @@ const HERO_STACK: [MessageKey, (string | { k: MessageKey })[]][] = [
 
 export function HomePage({ locale }: { locale: Locale }) {
   const t = getTranslator(locale);
+  preload(MONO_FONT, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <>
       <SiteHeader locale={locale} t={t} path="/" variant="home" />

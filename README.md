@@ -37,7 +37,8 @@ before every build `scripts/store-status.mjs` asks both stores about each `appSt
 - 24 languages, with right-to-left layout for Hebrew, Arabic and Persian
 - No tracking, no cookies, no external fonts
 - Fonts are our own files in `public/fonts/`, made by `scripts/build-fonts.py` from the original
-  Science Gothic (headings), Geologica (text), IBM Plex Sans Hebrew, Vazirmatn (Arabic, Persian),
+  Science Gothic (headings), Manrope (text; since 19.12.2026, was Geologica), JetBrains Mono (technology
+  names in the home hero), IBM Plex Sans Hebrew, Vazirmatn (Arabic, Persian),
   Anek Devanagari (Hindi) and Chakra Petch (Thai headings). Every language group has ONE file per font,
   the page preloads it and the text is drawn once, already in its final font (`font-display: block`),
   so nothing jumps while the page loads. Families and the per-language list: `src/lib/fonts.ts`;
