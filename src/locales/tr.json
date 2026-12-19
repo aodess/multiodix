@@ -194,7 +194,7 @@
  "pp.contact.h": "İletişim",
  "pp.contact.p": "Multiodix. Gizlilikle ilgili sorular ve talepler:",
  "acc.title": "Erişilebilirlik beyanı",
- "acc.p1": "Multiodix, engelli kişiler dahil herkesin bu web sitesini kullanabilmesini ister. uluslararası WCAG 2.1 standardının AA düzeyine uymayı hedefliyoruz.",
+ "acc.p1": "Multiodix, engelli kişiler dahil herkesin bu web sitesini kullanabilmesini ister. Uluslararası WCAG 2.1 standardının AA düzeyine uymayı hedefliyoruz.",
  "acc.p2": "Site klavyeyle ve ekran okuyucularla kullanılabilir, metin arka planla kontrast oluşturur ve görsellerin açıklamaları vardır. Ekranın kenarındaki Erişilebilirlik düğmesi metni büyütmenizi, kontrastı artırmanızı, sade bir yazı tipine geçmenizi, bağlantıları vurgulamanızı ve animasyonları durdurmanızı sağlar. Site ayrıca cihazınızın hareketi azaltma ayarına uyar.",
  "acc.p3": "Bir şey kullanışsız mı veya çalışmıyor mu? Bize yazın, düzeltelim:",
  "a11y.title": "Erişilebilirlik",
