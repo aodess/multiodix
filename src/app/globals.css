@@ -176,7 +176,7 @@ footer.bot a{color:var(--muted)}
 .js .svc .reveal{transition-delay:var(--d,0s)}
 .svc .sep{margin:8px 0}
 .svc-grid{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:700px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:700px){.svc-grid{grid-template-columns:1fr 1fr}.svc-grid .wide{grid-column:1/-1}}
 .svc .feat{padding:24px;transition:opacity .8s ease var(--d,0s),transform .8s ease var(--d,0s),border-color .3s}
 .svc .feat:hover{border-color:#9b5cff55}
 .svc .feat h2{font-size:19px;margin:0 0 8px;color:var(--text)}

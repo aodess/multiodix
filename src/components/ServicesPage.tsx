@@ -6,10 +6,12 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 /** What the team builds: one section each, with the usual timeline. The keys are sv.<id>.h / .p / .time. */
-const SERVICES = ["apps", "bots", "land", "ai"] as const;
+const SERVICES = ["apps", "bots", "land", "ai", "pay"] as const;
+/** Services without a delivery time line (owner's word 19.12.2026: payments are offered with every project). */
+const NO_TIME = new Set<string>(["ai", "pay"]);
 const STEPS = [1, 2, 3, 4, 5] as const;
 /** The small icon on each service card, drawn the same way as on the home page. */
-const ICONS: Record<(typeof SERVICES)[number], FeatureIconName> = { apps: "dev", bots: "chat", land: "feed", ai: "mic" };
+const ICONS: Record<(typeof SERVICES)[number], FeatureIconName> = { apps: "dev", bots: "chat", land: "feed", ai: "mic", pay: "pay" };
 
 const k = (key: string) => key as MessageKey;
 
@@ -70,11 +72,11 @@ export function ServicesPage({ locale }: { locale: Locale }) {
 
         <div className="svc-grid">
           {SERVICES.map((s, i) => (
-            <section key={s} className="feat reveal" style={{ "--d": `${(i % 2) * 0.12}s` } as React.CSSProperties}>
+            <section key={s} className={s === "pay" ? "feat reveal wide" : "feat reveal"} style={{ "--d": `${(i % 2) * 0.12}s` } as React.CSSProperties}>
               <FeatureIcon name={ICONS[s]} />
               <h2>{t(k(`sv.${s}.h`))}</h2>
               <p>{t(k(`sv.${s}.p`))}</p>
-              {s !== "ai" && (
+              {!NO_TIME.has(s) && (
                 <p className="time">
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-16v6l4 2" /></svg>
                   <span>{ltrNums(t(k(`sv.${s}.time`)))}</span>
