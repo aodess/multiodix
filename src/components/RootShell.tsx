@@ -6,7 +6,7 @@ import { direction, getTranslator, type Locale } from "@/lib/i18n";
 import { languageRedirectScript } from "@/lib/lang-detect";
 import { CONTACT_EMAIL, SITE_URL, SUPPORT_TELEGRAM } from "@/lib/site";
 import { FONT_FACE_CSS, fontPreloads } from "@/lib/fonts";
-import { THEME_BG } from "@/lib/themes";
+import { DEFAULT_THEME, THEME_BG } from "@/lib/themes";
 import { SiteTools } from "./SiteTools";
 
 // One spelling for every language of the site that does not use Latin letters:
@@ -73,7 +73,7 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
   return (
     <html lang={locale} dir={direction(locale)} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#06070c" />
+        <meta name="theme-color" content={THEME_BG[DEFAULT_THEME]} />
         <style dangerouslySetInnerHTML={{ __html: FONT_FACE_CSS }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ORG_JSON_LD }} />
         {/* Before the first paint: "js" switches on the scroll-in reveal styles, and the visitor's

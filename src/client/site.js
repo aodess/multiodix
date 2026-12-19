@@ -58,16 +58,16 @@
       b.setAttribute("aria-pressed", value ? "true" : "false");
       b.setAttribute("data-level", value);
     });
-    // Site colour: one of the themes in globals.css; "night" is the default and is not stored.
+    // Site colour: one of the themes in globals.css; "graphite" is the default and is not stored.
     var theme = state.theme || "";
     if (theme) root.setAttribute("data-a11y-theme", theme); else root.removeAttribute("data-a11y-theme");
     doc.querySelectorAll("[data-theme]").forEach(function (b) {
-      var on = b.getAttribute("data-theme") === (theme || "night");
+      var on = b.getAttribute("data-theme") === (theme || "graphite");
       b.setAttribute("aria-pressed", on ? "true" : "false");
       if (on) doc.querySelectorAll("[data-theme-name]").forEach(function (n) { n.textContent = b.getAttribute("aria-label"); });
     });
     var bar = doc.querySelector('meta[name="theme-color"]');
-    if (bar) bar.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim() || "#06070c");
+    if (bar) bar.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim() || "#222429");
     try { localStorage.setItem("mx-a11y", JSON.stringify(state)); } catch (e) { /* storage can be blocked */ }
     if (onMotionSetting) onMotionSetting();
   }
@@ -84,7 +84,7 @@
     b.addEventListener("click", function () {
       var state = a11yState();
       var theme = b.getAttribute("data-theme");
-      if (theme === "night") delete state.theme; else state.theme = theme;
+      if (theme === "graphite") delete state.theme; else state.theme = theme;
       a11yApply(state);
     });
   });

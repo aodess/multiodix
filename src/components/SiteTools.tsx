@@ -1,5 +1,5 @@
 import { localePath, type Locale, type Translate } from "@/lib/i18n";
-import { THEMES } from "@/lib/themes";
+import { DEFAULT_THEME, THEMES } from "@/lib/themes";
 
 /**
  * Two small helpers present on every page; their behaviour is in src/client/site.js.
@@ -41,7 +41,7 @@ export function SiteTools({ locale, t }: { locale: Locale; t: Translate }) {
                 type="button"
                 className="sw"
                 data-theme={th.key}
-                aria-pressed={th.key === "night" ? "true" : "false"}
+                aria-pressed={th.key === DEFAULT_THEME ? "true" : "false"}
                 aria-label={t(`a11y.th.${th.key}`)}
                 title={t(`a11y.th.${th.key}`)}
                 style={{ "--sw-bg": th.bg, "--sw-ink": th.ink } as React.CSSProperties}
