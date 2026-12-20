@@ -51,7 +51,7 @@ export function ZigzugTransfer({ language }: { language: TransferLanguage }) {
         ) : <p>{content.testing}</p>}
         <p>{content.withoutApp}</p>
         <p><a href="https://t.me/Zigzug_bot?start=myprofile">{content.telegram}</a></p>
-        <p><Link href="/zigzug/support/">{content.support}</Link></p>
+        <p><Link href={`/zigzug/support/#${language}`}>{content.support}</Link></p>
       </main>
     </>
   );
