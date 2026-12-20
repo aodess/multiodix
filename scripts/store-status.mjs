@@ -24,25 +24,31 @@ async function get(url) {
 }
 
 // App Store: one lookup for all ids; the US store first, then Israel for anything missing.
-if (appleIds.length) {
+if (appleIds.length || zigzug.appStoreId) {
   const found = new Set();
   let reached = false;
   for (const country of ["us", "il"]) {
     const left = appleIds.filter((id) => !found.has(id));
-    if (country === "il") left.push(zigzug.appStoreId);
+    if (country === "il" && !left.includes(zigzug.appStoreId)) left.push(zigzug.appStoreId);
     if (!left.length) continue;
     try {
       const r = await get(`https://itunes.apple.com/lookup?id=${left.join(",")}&country=${country}`);
       if (!r.ok) throw new Error("HTTP " + r.status);
       const j = await r.json();
       for (const it of j.results ?? []) if (it.trackId) found.add(String(it.trackId));
-      if (country === "il") next.apple[zigzug.appStoreId] = found.has(zigzug.appStoreId);
+      if (country === "il") {
+        next.apple[zigzug.appStoreId] = (j.results ?? []).some(
+          (it) => String(it.trackId) === zigzug.appStoreId && it.bundleId === zigzug.bundleId,
+        );
+      }
       reached = true;
     } catch (e) {
       console.log(`store-status: App Store (${country}) not reached (${e.message})`);
     }
   }
-  if (reached) for (const id of appleIds) next.apple[id] = found.has(id);
+  if (reached) for (const id of appleIds) {
+    if (id !== zigzug.appStoreId) next.apple[id] = found.has(id);
+  }
 }
 
 // Google Play: a published app has a public page (200); an unpublished one answers 404.
