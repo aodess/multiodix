@@ -169,6 +169,126 @@
       "telegram": "เปิดโปรไฟล์ของฉันใน Telegram",
       "support": "ขอความช่วยเหลือ",
       "withoutApp": "ใช้ Android หรือยังไม่ได้ติดตั้งแอปบน iPhone ใช่ไหม คุณยังเปิดโปรไฟล์เดิมใน Telegram ได้"
+    },
+    "nl": {
+      "name": "Nederlands",
+      "title": "Verhuis je ZigZug-profiel",
+      "intro": "Open ZigZug op je iPhone, log in met Apple en bevestig de overdracht in de bot. Zo behoud je je profiel en gesprekken.",
+      "open": "Open ZigZug",
+      "install": "Installeer via de App Store",
+      "afterInstall": "Ga na de installatie terug naar deze pagina en tik opnieuw op ‘Open ZigZug’.",
+      "testing": "ZigZug wordt getest op de iPhone. Zodra de app in de App Store verschijnt, kan iedereen hem installeren.",
+      "support": "Hulp",
+      "telegram": "Open mijn profiel in Telegram",
+      "withoutApp": "Gebruik je Android of heb je de iPhone-app nog niet? Je bestaande profiel is ook beschikbaar in Telegram."
+    },
+    "ro": {
+      "name": "Română",
+      "title": "Transferă-ți profilul ZigZug",
+      "intro": "Deschide ZigZug pe iPhone, autentifică-te cu Apple și confirmă transferul în bot pentru a-ți păstra profilul și conversațiile.",
+      "open": "Deschide ZigZug",
+      "install": "Instalează din App Store",
+      "afterInstall": "După instalare, revino la această pagină și apasă din nou pe „Deschide ZigZug”.",
+      "testing": "ZigZug este în faza de testare pe iPhone. Îl vei putea instala după lansarea în App Store.",
+      "support": "Ajutor",
+      "telegram": "Deschide profilul meu în Telegram",
+      "withoutApp": "Folosești Android sau nu ai aplicația pentru iPhone? Profilul tău existent este disponibil și în Telegram."
+    },
+    "cs": {
+      "name": "Čeština",
+      "title": "Převeďte svůj profil ZigZug",
+      "intro": "Otevřete ZigZug na iPhonu, přihlaste se přes Apple a potvrďte převod v botu. Váš profil i konverzace zůstanou zachované.",
+      "open": "Otevřít ZigZug",
+      "install": "Nainstalovat z App Storu",
+      "afterInstall": "Po instalaci se vraťte na tuto stránku a znovu klepněte na „Otevřít ZigZug“.",
+      "testing": "ZigZug se na iPhonu právě testuje. Po zveřejnění v App Storu bude instalace dostupná všem.",
+      "support": "Pomoc",
+      "telegram": "Otevřít můj profil v Telegramu",
+      "withoutApp": "Používáte Android nebo nemáte aplikaci pro iPhone? Svůj stávající profil najdete také v Telegramu."
+    },
+    "el": {
+      "name": "Ελληνικά",
+      "title": "Μεταφορά του προφίλ ZigZug",
+      "intro": "Άνοιξε το ZigZug στο iPhone, συνδέσου με την Apple και επιβεβαίωσε τη μεταφορά στο bot για να διατηρήσεις το προφίλ και τις συνομιλίες σου.",
+      "open": "Άνοιγμα ZigZug",
+      "install": "Εγκατάσταση από το App Store",
+      "afterInstall": "Μετά την εγκατάσταση, επέστρεψε σε αυτή τη σελίδα και πάτησε ξανά «Άνοιγμα ZigZug».",
+      "testing": "Το ZigZug δοκιμάζεται σε iPhone. Η εγκατάσταση θα είναι διαθέσιμη σε όλους μετά την κυκλοφορία στο App Store.",
+      "support": "Βοήθεια",
+      "telegram": "Άνοιγμα του προφίλ μου στο Telegram",
+      "withoutApp": "Χρησιμοποιείς Android ή δεν έχεις την εφαρμογή για iPhone; Το υπάρχον προφίλ σου είναι επίσης διαθέσιμο στο Telegram."
+    },
+    "zh": {
+      "name": "简体中文",
+      "title": "迁移你的 ZigZug 个人资料",
+      "intro": "在 iPhone 上打开 ZigZug，使用 Apple 登录，然后在机器人中确认迁移，即可保留原有的个人资料和聊天记录。",
+      "open": "打开 ZigZug",
+      "install": "从 App Store 安装",
+      "afterInstall": "安装后请返回此页面，再次轻点“打开 ZigZug”。",
+      "testing": "iPhone 版 ZigZug 正在测试中。在 App Store 正式上架后即可安装。",
+      "support": "获取帮助",
+      "telegram": "在 Telegram 中打开我的资料",
+      "withoutApp": "使用 Android 或尚未安装 iPhone 版应用？你也可以在 Telegram 中访问现有个人资料。"
+    },
+    "ja": {
+      "name": "日本語",
+      "title": "ZigZug のプロフィールを移行",
+      "intro": "iPhone で ZigZug を開き、Apple でサインインしてから、ボットで移行を承認してください。これまでのプロフィールとチャットを引き継げます。",
+      "open": "ZigZug を開く",
+      "install": "App Store からインストール",
+      "afterInstall": "インストール後、このページに戻って、もう一度「ZigZug を開く」をタップしてください。",
+      "testing": "iPhone 版 ZigZug はテスト中です。App Store で公開後、一般の方もインストールできます。",
+      "support": "ヘルプ",
+      "telegram": "Telegram でプロフィールを開く",
+      "withoutApp": "Android をお使いの方や iPhone アプリがない方は、これまでのプロフィールを Telegram でも利用できます。"
+    },
+    "ko": {
+      "name": "한국어",
+      "title": "ZigZug 프로필 이전",
+      "intro": "iPhone에서 ZigZug를 열고 Apple로 로그인한 뒤 봇에서 이전을 확인하세요. 기존 프로필과 대화가 그대로 유지됩니다.",
+      "open": "ZigZug 열기",
+      "install": "App Store에서 설치",
+      "afterInstall": "설치 후 이 페이지로 돌아와 ‘ZigZug 열기’를 다시 탭하세요.",
+      "testing": "iPhone용 ZigZug는 현재 테스트 중입니다. App Store에 정식 출시되면 누구나 설치할 수 있습니다.",
+      "support": "도움말",
+      "telegram": "Telegram에서 내 프로필 열기",
+      "withoutApp": "Android를 사용하거나 iPhone 앱이 없나요? Telegram에서도 기존 프로필을 이용할 수 있습니다."
+    },
+    "hi": {
+      "name": "हिन्दी",
+      "title": "अपनी ZigZug प्रोफ़ाइल स्थानांतरित करें",
+      "intro": "अपने iPhone पर ZigZug खोलें, Apple से साइन इन करें और अपनी मौजूदा प्रोफ़ाइल व चैट बनाए रखने के लिए बॉट में स्थानांतरण की पुष्टि करें।",
+      "open": "ZigZug खोलें",
+      "install": "App Store से इंस्टॉल करें",
+      "afterInstall": "इंस्टॉल करने के बाद इस पेज पर लौटें और फिर से “ZigZug खोलें” पर टैप करें।",
+      "testing": "iPhone पर ZigZug का परीक्षण चल रहा है। App Store पर सार्वजनिक रूप से जारी होने के बाद आप इसे इंस्टॉल कर सकेंगे।",
+      "support": "सहायता",
+      "telegram": "Telegram में मेरी प्रोफ़ाइल खोलें",
+      "withoutApp": "Android इस्तेमाल करते हैं या iPhone ऐप नहीं है? आपकी मौजूदा प्रोफ़ाइल Telegram में भी उपलब्ध है।"
+    },
+    "vi": {
+      "name": "Tiếng Việt",
+      "title": "Chuyển hồ sơ ZigZug của bạn",
+      "intro": "Mở ZigZug trên iPhone, đăng nhập bằng Apple rồi xác nhận việc chuyển trong bot để giữ lại hồ sơ và các cuộc trò chuyện hiện có.",
+      "open": "Mở ZigZug",
+      "install": "Cài đặt từ App Store",
+      "afterInstall": "Sau khi cài đặt, quay lại trang này và nhấn “Mở ZigZug” một lần nữa.",
+      "testing": "ZigZug đang được thử nghiệm trên iPhone. Bạn có thể cài đặt sau khi ứng dụng được phát hành chính thức trên App Store.",
+      "support": "Trợ giúp",
+      "telegram": "Mở hồ sơ của tôi trong Telegram",
+      "withoutApp": "Bạn dùng Android hoặc chưa có ứng dụng cho iPhone? Hồ sơ hiện tại của bạn vẫn dùng được trong Telegram."
+    },
+    "fa": {
+      "name": "فارسی",
+      "title": "انتقال پروفایل ZigZug",
+      "intro": "ZigZug را در آیفون باز کنید، با Apple وارد شوید و انتقال را در ربات تأیید کنید تا پروفایل و گفتگوهای قبلی‌تان حفظ شوند.",
+      "open": "باز کردن ZigZug",
+      "install": "نصب از App Store",
+      "afterInstall": "پس از نصب، به این صفحه برگردید و دوباره روی «باز کردن ZigZug» بزنید.",
+      "testing": "نسخهٔ آیفون ZigZug در حال آزمایش است. پس از انتشار عمومی در App Store می‌توانید آن را نصب کنید.",
+      "support": "دریافت راهنمایی",
+      "telegram": "باز کردن پروفایل من در تلگرام",
+      "withoutApp": "از اندروید استفاده می‌کنید یا برنامهٔ آیفون را ندارید؟ پروفایل قبلی شما در تلگرام هم در دسترس است."
     }
   }
 }
