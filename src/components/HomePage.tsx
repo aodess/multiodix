@@ -6,12 +6,11 @@ import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { MONO_FONT } from "@/lib/fonts";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
-import { TECH } from "@/content/tech-icons";
 import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { StoreBadges } from "./StoreBadges";
-import { TechLogo } from "./TechLogo";
+import { TechCarousel } from "./TechCarousel";
 
 /** "How we build" cards, in selling order: what you get, where, how, how fast, then languages and privacy. */
 const FEATURES: { icon: FeatureIconName; title: MessageKey; text: MessageKey }[] = [
@@ -50,18 +49,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             <span className="kicker">{t("hero.kicker")}</span>
             <h1 className="title grad">{t("hero.title")}</h1>
             <p className="sub">{t("hero.lead")}</p>
-            <ul className="techs reveal" aria-label={t("nav.tech")}>
-              {TECH.map((item, i) => {
-                const brand = typeof item.name === "string";
-                const label = typeof item.name === "string" ? item.name : t(item.name.k);
-                return (
-                  <li key={label} style={{ "--cd": item.color, "--cl": item.light, "--i": i } as React.CSSProperties}>
-                    <TechLogo item={item} />
-                    <span dir={brand ? "ltr" : undefined}>{label}</span>
-                  </li>
-                );
-              })}
-            </ul>
+            <TechCarousel />
           </div>
         </section>
 
@@ -235,3 +223,4 @@ export function HomePage({ locale }: { locale: Locale }) {
     </>
   );
 }
+

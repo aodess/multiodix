@@ -124,5 +124,10 @@ GitHub Pages. On the production domain no base path is needed.
   Analytics/RUM, Bot Fight Mode): the privacy policy promises no cookies and no tracking.
 - Carousels (`[data-loop]` in HomePage): site.js copies the tiles twice on each side and jumps by one full
   set when a swipe settles in the copies, so they never end; arrows (`.rail-btn`) move one tile.
+- The hero technology deck (`TechCarousel`, `[data-tech-carousel]`, owner 22.12.2026) is separate: 29 English
+  logo cards, with 10/8/6/4/3 visible by viewport width. It swaps bounded pages without clones, supports
+  arrows, swipe and keyboard, and shows a short explanation on selection. Rotation pauses for interaction,
+  off-screen/hidden pages and reduced motion (including the site's Stop animations setting).
 - Images below the first screen are `loading="lazy"` and have `width`/`height`; icons and badges are WebP.
 - A new language: add it to `PRELOAD` in `src/lib/fonts.ts` if it needs anything but the Latin pair.
+

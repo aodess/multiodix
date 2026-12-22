@@ -128,6 +128,196 @@
   function stillMotion() {
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches || root.hasAttribute("data-a11y-still");
   }
+
+  // ---- Technology deck: bounded pages, never more than ten logos, no clones ----------------------
+  doc.querySelectorAll("[data-tech-carousel]").forEach(function (deck) {
+    var list = deck.querySelector("[data-tech-list]");
+    var items = Array.prototype.slice.call(list.children);
+    var toggle = deck.querySelector("[data-tech-toggle]");
+    var counter = deck.querySelector("[data-tech-page]");
+    var detail = deck.querySelector("[data-tech-detail]");
+    var detailName = deck.querySelector("[data-tech-detail-name]");
+    var detailText = deck.querySelector("[data-tech-detail-text]");
+    var capacity = 10, page = 0, targetPage = 0, timer = 0, serial = 0, motion = null;
+    var manualPaused = false, hovering = false, focused = false, allowFocusedPlay = false;
+    var visible = false, pointer = null, ignoreClickUntil = 0;
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function pages() { return Math.ceil(items.length / capacity); }
+    function resetDetail() {
+      items.forEach(function (item) { item.querySelector("button").setAttribute("aria-pressed", "false"); });
+      detailName.hidden = true;
+      detailName.textContent = "";
+      detailText.textContent = detail.getAttribute("data-hint");
+    }
+    function cancelMotion() {
+      serial++;
+      if (motion) { motion.onfinish = null; motion.cancel(); motion = null; }
+    }
+    function render(next, focusIndex) {
+      page = targetPage = (next + pages()) % pages();
+      var first = page * capacity;
+      // Hide the old page first, then reveal exactly one bounded set.
+      items.forEach(function (item) { item.hidden = true; });
+      items.slice(first, first + capacity).forEach(function (item) { item.hidden = false; });
+      resetDetail();
+      counter.textContent = (page + 1) + " / " + pages();
+      if (typeof focusIndex === "number") items[focusIndex].querySelector("button").focus({ preventScroll: true });
+    }
+    function update() {
+      clearTimeout(timer);
+      var stopped = manualPaused || stillMotion();
+      var label = stopped ? deck.getAttribute("data-play-label") : deck.getAttribute("data-pause-label");
+      toggle.classList.toggle("is-paused", stopped);
+      toggle.setAttribute("aria-label", label);
+      toggle.title = label;
+      toggle.disabled = stillMotion();
+      if (!stopped && !hovering && (!focused || allowFocusedPlay) && visible && !doc.hidden && pages() > 1) {
+        timer = setTimeout(function () { go(targetPage + 1, false); }, 5200);
+      }
+    }
+    function go(next, user, focusIndex) {
+      clearTimeout(timer);
+      if (user) { manualPaused = true; allowFocusedPlay = false; }
+      cancelMotion();
+      var token = serial;
+      var direction = next < targetPage ? -1 : 1;
+      targetPage = (next + pages()) % pages();
+      function swap() {
+        if (token !== serial) return;
+        if (motion) { motion.onfinish = null; motion.cancel(); motion = null; }
+        render(targetPage, focusIndex);
+        if (!stillMotion() && visible && !doc.hidden && list.animate) {
+          motion = list.animate([
+            { opacity: 0, transform: "translateX(" + (direction * 14) + "px)" },
+            { opacity: 1, transform: "translateX(0)" }
+          ], { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)" });
+          motion.onfinish = function () { motion = null; };
+        }
+        update();
+      }
+      if (stillMotion() || !visible || doc.hidden || !list.animate) swap();
+      else {
+        motion = list.animate([
+          { opacity: 1, transform: "translateX(0)" },
+          { opacity: 0, transform: "translateX(" + (-direction * 14) + "px)" }
+        ], { duration: 170, easing: "ease-in" });
+        motion.onfinish = swap;
+        update();
+      }
+    }
+    function measure() {
+      var next = Math.max(1, Math.min(10, parseInt(getComputedStyle(deck).getPropertyValue("--tech-visible"), 10) || 10));
+      if (next !== capacity || !deck.hasAttribute("data-ready")) {
+        var activeIndex = items.findIndex(function (item) { return item.contains(doc.activeElement); });
+        var first = activeIndex >= 0 ? activeIndex : page * capacity;
+        cancelMotion();
+        capacity = next;
+        render(Math.floor(first / capacity));
+        deck.setAttribute("data-ready", "");
+        update();
+      }
+    }
+    deck.querySelectorAll("[data-tech-step]").forEach(function (button) {
+      button.addEventListener("click", function () { go(targetPage + Number(button.getAttribute("data-tech-step")), true); });
+    });
+    toggle.addEventListener("click", function () {
+      manualPaused = !manualPaused;
+      allowFocusedPlay = !manualPaused;
+      if (manualPaused) { cancelMotion(); render(targetPage); }
+      update();
+    });
+    list.addEventListener("click", function (event) {
+      if (Date.now() < ignoreClickUntil) { event.preventDefault(); return; }
+      var button = event.target.closest("[data-tech-name]");
+      if (!button || !list.contains(button)) return;
+      var selected = button.getAttribute("aria-pressed") === "true";
+      manualPaused = true;
+      cancelMotion();
+      targetPage = page;
+      resetDetail();
+      if (!selected) {
+        button.setAttribute("aria-pressed", "true");
+        detailName.textContent = button.getAttribute("data-tech-name");
+        detailName.hidden = false;
+        detailText.textContent = button.getAttribute("data-tech-description");
+      }
+      update();
+    });
+    list.addEventListener("keydown", function (event) {
+      var button = event.target.closest("[data-tech-name]");
+      if (!button) return;
+      var index = items.findIndex(function (item) { return item.contains(button); });
+      var next = index;
+      if (event.key === "ArrowRight") next = (index + 1) % items.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + items.length) % items.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = items.length - 1;
+      else return;
+      event.preventDefault();
+      manualPaused = true;
+      if (Math.floor(next / capacity) === page) { items[next].querySelector("button").focus(); update(); }
+      else go(Math.floor(next / capacity), true, next);
+    });
+    list.addEventListener("pointerdown", function (event) {
+      if (event.button !== 0) return;
+      pointer = { x: event.clientX, y: event.clientY };
+      clearTimeout(timer);
+    }, { passive: true });
+    list.addEventListener("pointerup", function (event) {
+      if (!pointer) return;
+      var dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+      pointer = null;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        ignoreClickUntil = Date.now() + 450;
+        go(targetPage + (dx < 0 ? 1 : -1), true);
+      } else update();
+    }, { passive: true });
+    list.addEventListener("pointercancel", function () { pointer = null; update(); }, { passive: true });
+    deck.addEventListener("mouseenter", function () {
+      if (window.matchMedia("(hover: hover)").matches) {
+        hovering = true;
+        cancelMotion();
+        targetPage = page;
+        update();
+      }
+    });
+    deck.addEventListener("mouseleave", function () { hovering = false; pointer = null; update(); });
+    deck.addEventListener("focusin", function () {
+      focused = true;
+      allowFocusedPlay = false;
+      cancelMotion();
+      targetPage = page;
+      update();
+    });
+    deck.addEventListener("focusout", function () {
+      setTimeout(function () { focused = deck.contains(doc.activeElement); update(); }, 0);
+    });
+    doc.addEventListener("visibilitychange", function () {
+      if (doc.hidden) { cancelMotion(); render(targetPage); }
+      update();
+    });
+    function motionSetting() {
+      if (stillMotion()) { cancelMotion(); render(targetPage); }
+      update();
+    }
+    if (reduced.addEventListener) reduced.addEventListener("change", motionSetting);
+    else if (reduced.addListener) reduced.addListener(motionSetting);
+    if ("MutationObserver" in window) new MutationObserver(motionSetting).observe(root, { attributes: true, attributeFilter: ["data-a11y-still"] });
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(deck);
+    else window.addEventListener("resize", measure, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (!visible) { cancelMotion(); render(targetPage); }
+        update();
+      }, { threshold: 0.15 }).observe(deck);
+    } else visible = true;
+    measure();
+    update();
+  });
+
+
   doc.querySelectorAll("[data-loop]").forEach(function (strip) {
     var originals = Array.prototype.slice.call(strip.children);
     if (originals.length < 2) return;
@@ -451,3 +641,4 @@
   }
   doc.addEventListener("visibilitychange", setRunning);
 })();
+
