@@ -480,8 +480,10 @@ button.tile.bot{padding:22px 18px 20px}
 .screen-dzvin{background:radial-gradient(circle at 50% 32%,#5a3418,#2a1709 50%,#0d0804)}
 .screen-ride{background:radial-gradient(circle at 50% 32%,#5c1a2b,#2a0c15 50%,#0c0407)}
 .screen-datinggames{background:radial-gradient(circle at 50% 32%,#6b1f4f,#2f0c24 50%,#0e040b)}
+.screen-zehoze{background:radial-gradient(circle at 50% 32%,#2f3a8f,#161c47 50%,#070917)}
 .screen-dzvin .scr-icon .rings span{border-color:#b6e34a}
 .screen-ride .scr-icon .rings span{border-color:#ff8a3d}
 .screen-datinggames .scr-icon .rings span{border-color:#ff5fa2}
+.screen-zehoze .scr-icon .rings span{border-color:#d9f264}
 .scr-icon .rings img{box-shadow:0 0 50px #ffffff33}
 

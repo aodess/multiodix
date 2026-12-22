@@ -30,6 +30,7 @@
 | DZVIN | 6844648493 (1.0 на проверке Apple с 15–16.12.2026) | — | aodess/dzvin |
 | CHUYOU Ride | 6840959029 (живое с 16.12.2026) | — | aodess/chuyou-ride |
 | Dating Games | 6848487269 (1.0 на проверке Apple с 18.12.2026, `review: true`) | com.aodess.datinggames (закрытый тест) | aodess/truth-dare-app |
+| ZeHoze | 6849663438 (1.0 на проверке Apple, `review: true`) | com.aodess.zehoze (в Google Play ещё нет) | aodess/depo |
 
 Статус «Production» и ссылки в магазины включаются сами: `scripts/store-status.mjs` перед каждой сборкой
 спрашивает App Store (itunes lookup) и Google Play. Руками ничего переключать не нужно. Флаг `review: true`
@@ -44,6 +45,12 @@
 `POST /testers` (список приложений `TESTER_APPS` в `aodess/dzvin` `server/server.js`).
 
 ## Журнал
+- 22.12.2026 ~15:40 (слово владельца 15:10 «Работай сам» на вопрос, делать ли карточку ZeHoze). Добавлено приложение **ZeHoze**:
+  карточка на главной и страница `/zehoze/` на 24 языках (`src/content/apps.ts`, ключи `zehoze.*` во всех словарях, значок `public/img/zehoze.webp|png`
+  из значка приложения, фон экрана `.screen-zehoze`), строка в общем списке политик (`InfoPages.tsx`). Тексты — по утверждённому описанию для магазинов
+  (`aodess/depo` → `docs/STORE.md`): досье аренды, договор с переводом, фото и видео до заселения, ИИ-помощник; без обещаний про хранение денег.
+  Ссылки «Privacy / Terms / Support» ведут на `zehoze.multiodix.com` (страницы отдаёт сервер приложения). Ссылки «Web version» пока нет: добавить
+  после переключения приложения на адрес `zehoze.multiodix.com`. Раздела Google и страницы тестировщиков нет — не заводились.
 - 19.12.2026 ~17:51 (слово владельца 17:48 со снимком панели с выбранным «Графитом»: «по умолчанию пусть будет этот цвет всегда»).
   По умолчанию теперь «Графит»: его набор — в `:root`, «Ночь» стала обычной темой `html[data-a11y-theme=night]`; `DEFAULT_THEME`
   в `src/lib/themes.ts`, кружок «Графит» нажат по умолчанию, `meta theme-color` = #222429, «Сбросить» возвращает «Графит»,

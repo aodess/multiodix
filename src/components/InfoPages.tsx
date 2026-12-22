@@ -14,6 +14,7 @@ const APP_POLICIES = [
   { name: "DZVIN", href: "/dzvin/privacy/" },
   { name: "CHUYOU Ride", href: "/ride/privacy/" },
   { name: "Dating Games", href: "https://datinggames.multiodix.com/privacy" },
+  { name: "ZeHoze", href: "https://zehoze.multiodix.com/privacy" },
 ];
 
 function Contacts() {

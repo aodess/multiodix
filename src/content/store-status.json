@@ -3,9 +3,11 @@
     "6844648493": true,
     "6840959029": true,
     "6848487269": true,
-    "6849512865": false
+    "6849512865": false,
+    "6849663438": false
   },
   "play": {
-    "com.aodess.datinggames": false
+    "com.aodess.datinggames": false,
+    "com.aodess.zehoze": false
   }
 }

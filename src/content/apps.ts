@@ -2,7 +2,7 @@ import type { FeatureIconName } from "@/components/FeatureIcon";
 import type { MessageKey } from "@/lib/i18n";
 import storeStatus from "./store-status.json";
 
-export type AppId = "chuyou" | "worldtalk" | "dzvin" | "ride" | "datinggames";
+export type AppId = "chuyou" | "worldtalk" | "dzvin" | "ride" | "datinggames" | "zehoze";
 
 export interface AppInfo {
   id: AppId;
@@ -174,6 +174,28 @@ export const APPS: AppInfo[] = [
       { label: "Support", href: "https://datinggames.multiodix.com/support" },
     ],
   },
+  {
+    id: "zehoze",
+    name: "ZeHoze",
+    icon: "/img/zehoze.webp",
+    appStoreId: "6849663438",
+    playId: "com.aodess.zehoze",
+    review: true,
+    chips: ["iPhone", "Android", "Web", "React Native", "Expo"],
+    stack: ["TypeScript", "React Native", "Expo", "Expo Router", "Node.js", "Railway"],
+    keys: { tag: "zehoze.tag", desc: "zehoze.desc", h1: "zehoze.h1", steps: ["zehoze.s1", "zehoze.s2", "zehoze.s3"] },
+    features: [
+      { icon: "lang", t: "zehoze.f1t", d: "zehoze.f1d" },
+      { icon: "key", t: "zehoze.f2t", d: "zehoze.f2d" },
+      { icon: "chat", t: "zehoze.f3t", d: "zehoze.f3d" },
+      { icon: "priv", t: "zehoze.f4t", d: "zehoze.f4d" },
+    ],
+    links: [
+      { label: "Privacy", href: "https://zehoze.multiodix.com/privacy" },
+      { label: "Terms", href: "https://zehoze.multiodix.com/terms" },
+      { label: "Support", href: "https://zehoze.multiodix.com/support" },
+    ],
+  },
 ];
 
 export function appSlug(app: AppInfo): string {
@@ -239,6 +261,7 @@ const GLOW: Record<AppId, string> = {
   dzvin: "#ff8a3d88",
   ride: "#e2365b88",
   datinggames: "#e0307a88",
+  zehoze: "#5262f088",
 };
 
 export const PROJECTS: ProjectCard[] = APPS.map((a): ProjectCard => ({
