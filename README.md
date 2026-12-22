@@ -27,7 +27,7 @@ before every build `scripts/store-status.mjs` asks both stores about each `appSt
   because the stores and Google's OAuth review point there; the general policy links to them.
 - **Accessibility** (`/accessibility/`, 24 languages): the statement, plus a small tab at the screen edge on
   every page that opens the settings: larger text, high contrast, plain font, highlighted links, no animation.
-- A one-time "no cookies" note. The site sets no cookies; it keeps only three `localStorage` keys in the
+- A one-time small storage note (language and settings are remembered). The site sets no cookies; it keeps only three `localStorage` keys in the
   visitor's browser: `mx-lang` (language), `mx-a11y` (accessibility settings), `mx-note` (note was closed).
 
 ## Stack
@@ -124,14 +124,12 @@ GitHub Pages. On the production domain no base path is needed.
   Analytics/RUM, Bot Fight Mode): the privacy policy promises no cookies and no tracking.
 - Carousels (`[data-loop]` in HomePage): site.js copies the tiles twice on each side and jumps by one full
   set when a swipe settles in the copies, so they never end; arrows (`.rail-btn`) move one tile.
-- The technology orbit (`TechCarousel`, `[data-tech-orbit]`, owner 22.12.2026) contains all 29 English
-  logo cards, showing at most 6/8/10 across two rows by measured scene width. Cards travel in opposite directions
-  around the opaque planet; each ring swaps plates at its own hidden back seam without clones. Drag either
-  ring with brief inertia; clicking a plate brings it forward. Arrow keys/Home/End explore, Space pauses.
-  Automatic movement pauses for mouse hover, keyboard focus, off-screen/hidden pages and reduced motion
-  (including Stop animations). Manual rotation remains available. There is no panel, counter or toolbar.
+- The technology orbit (`TechCarousel`, `[data-tech-orbit]`, owner 22.12.2026) contains 60 plates
+  on three rings around the planet. A finger or mouse drag turns the whole system; after a swipe it goes on in the
+  same direction and never stops. A pressed plate (or one under the mouse) grows and shrinks back. Arrow
+  keys/Home/End explore, Space pauses. It pauses for keyboard focus, off-screen/hidden pages and reduced motion.
   Sphere source: `aodess/worldtalk`, `public/welcome.js`, ref `95fa56b4bb7f54976e43659371422e291cf11659`.
-  Hero copy, original greeting backdrop and project content are retained; the two-ring orbit replaces just the old logo deck.
+  Hero copy, original greeting backdrop and project content are retained; the orbit replaces just the old logo deck.
 - Images below the first screen are `loading="lazy"` and have `width`/`height`; icons and badges are WebP.
 - A new language: add it to `PRELOAD` in `src/lib/fonts.ts` if it needs anything but the Latin pair.
 

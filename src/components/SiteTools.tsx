@@ -8,7 +8,7 @@ import { DEFAULT_THEME, THEMES } from "@/lib/themes";
  *    out when touched; it opens a panel with settings. Each setting is an attribute on <html>
  *    (data-a11y-text, -contrast, -font, -links, -still, -theme), the look of each is in globals.css.
  *    The site colour (six themes, src/lib/themes.ts) is chosen with round swatches at the top of the panel.
- * 2. A one-time note that the site uses no cookies and no tracking.
+ * 2. A one-time small bar: the site keeps the language and settings on the device (necessary storage, no consent needed).
  */
 export function SiteTools({ locale, t }: { locale: Locale; t: Translate }) {
   return (
@@ -59,11 +59,8 @@ export function SiteTools({ locale, t }: { locale: Locale; t: Translate }) {
       </div>
 
       <div className="note" id="note" role="status" hidden>
-        <p>{t("ck.text")}</p>
-        <div className="note-row">
-          <button type="button" className="btn" data-note-ok>{t("ck.ok")}</button>
-          <a href={localePath(locale, "/privacy/")}>{t("footer.privacy")}</a>
-        </div>
+        <p>{t("ck.text")} <a href={localePath(locale, "/privacy/")}>{t("ck.more")}</a></p>
+        <button type="button" data-note-ok>{t("ck.ok")}</button>
       </div>
     </>
   );

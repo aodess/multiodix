@@ -40,6 +40,7 @@
 | Страница приложения | `src/components/AppPage.tsx`; экран телефона — `AppScreen.tsx`; значки «Что внутри» — `FeatureIcon.tsx`; раздел о данных Google — `src/content/official.tsx` (флаг `google` в `apps.ts`) |
 | Главная | `src/components/HomePage.tsx` |
 | Планета с технологиями на главной | добавить или убрать плашку, цвет, порядок — `src/content/tech-icons.ts` (число плашек делится на 3) и значок `<symbol>` в `public/img/tech.svg` (потом `TECH_SPRITE` `?v=` +1); размеры и вид — `src/app/globals.css` (`grep -n 'tech-'`); вращение, палец, наклон — `src/client/site.js` (`grep -n 'Technology orbit'`), планета — `createTechGlobe` там же; разметка — `src/components/TechCarousel.tsx`. На другие страницы не влияет |
+| Табличка «Мы запоминаем язык и настройки» внизу | тексты `ck.text`, `ck.ok`, `ck.more` во всех 24 `src/locales/*.json`; разметка — `src/components/SiteTools.tsx`; показ и память (`mx-note`) — `src/client/site.js`; вид — `#note` в `src/app/globals.css`. Согласие не спрашивает: хранится только нужное сайту. Появится статистика или куки — нужны кнопка отказа и новая политика (`pp.site.p`) |
 | Поведение в браузере: анимации, меню, карусели | только `src/client/site.js` (`grep -n '<data-атрибут или класс>' src/client/site.js`). Компоненты с `"use client"` не добавлять |
 | Цвета и темы | переменные тем в `src/app/globals.css`, список тем `src/lib/themes.ts`, панель доступности `src/components/SiteTools.tsx`. Новый цвет — переменной во все 6 тем |
 | Шрифты | `src/lib/fonts.ts`, `scripts/build-fonts.py`, `public/fonts/` |
