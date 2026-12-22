@@ -1,118 +1,55 @@
+<h1>WorldTalk — Privacy Policy</h1><small>Effective 22 December 2026</small>
+<p>WorldTalk is a messenger with live voice translation. Developer: Multiodix. Contact: <a href="mailto:support@multiodix.com">support@multiodix.com</a>.</p>
 
-<h1>WorldTalk — Privacy Policy</h1><small>Effective 27 November 2026 · <a href="#ru">Русский</a></small>
-<p>WorldTalk is a live two-way voice translation app. Developer: Multiodix. Contact: <a href="mailto:support@multiodix.com">support@multiodix.com</a>.</p>
+<h2>Google user data</h2>
+<p><b>Sign in with Google.</b> We receive your Google account ID, name and email address and use them only to sign you in, fill in your profile and find it again.</p>
+<p><b>Free translation through your own Google account (optional).</b> It starts only when you tap “Connect with Google”, is for people aged 18 or older, and is not offered in the European Economic Area, Switzerland and the United Kingdom. The app asks for one permission, <code>cloud-platform</code>, and uses it on your device, only while connecting, to:</p>
+<ul>
+<li>find or create a Google Cloud project named “WorldTalk” in your account;</li>
+<li>only if Google does not allow a new project: look through your existing projects for one with billing turned off. To check this, the app turns on the Cloud Billing API in the project it checks. It does not choose an existing project that has billing turned on;</li>
+<li>turn on the Gemini API in the chosen project and create one API key that works only with the Gemini API.</li>
+</ul>
+<p>The app does not read, change or delete anything else in your Google account.</p>
+<p><b>Where this data goes.</b> The Google access token is used only on your device; it is not sent to our server and not saved. The Gemini key is saved on your device. When two phones talk, the app sends the key to our server for that conversation: the server keeps it in memory only, uses it to pass the speech to Google's Gemini API, and does not write it to a database or a log. In all other cases your device contacts Gemini directly. The speech and messages you translate this way go to Google; on the free tier Google may use them to improve its products, and the app tells you so before you connect. We do not give your Google user data or your key to anyone else.</p>
+<p><b>Disconnecting.</b> Profile → Settings → Free translation via Google → Disconnect removes the key from your device. You can also revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a> and delete the key or the “WorldTalk” project in your Google Cloud console.</p>
+<p>WorldTalk's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. We do not use Google user data for advertising, do not sell it and do not use it to train AI models.</p>
 
-<p>Ask a local is optional. When you volunteer, we store the country of your current GPS fix and your spoken language. When you search or volunteer, the server uses your precise position for up to five minutes in memory. Nearby searchers see only your distance in metres. Turn off the local switch to leave the list. Local messages and public reviews can be translated with Groq. Every account follows the WorldTalk team account (the owner) so that news and help reach you; you can unfollow it in Contacts and it will not be added again.</p>
-<h2>Your consent to AI processing</h2>
-<p>Translation works through external AI services. Before your first conversation, call or message to an AI guide, the app asks for your permission. If you decline, nothing is sent and translation and guides stay off. You can withdraw consent at any time by deleting your account in Profile or by writing to us.</p>
-
-<h2>Who processes your data</h2>
+<h2>Services that process your data</h2>
+<p>Translation works through external AI services. The app asks for your permission first; without it, translation and AI guides stay off.</p>
 <table>
 <tr><th>Service</th><th>What it receives</th><th>Why</th></tr>
-<tr><td>Soniox (USA)</td><td>Your speech as a live audio stream; the text to be voiced</td><td>Speech recognition, translation and synthetic voice</td></tr>
-<tr><td>Groq (USA)</td><td>The recognised phrase and its draft translation; for AI guides — your messages, the guide's recent replies and the name you entered</td><td>Checking the meaning of a translation; writing guide replies</td></tr>
-<tr><td>Soniox (USA) — only if you turn on “My own voice”</td><td>About 25 seconds of your speech, collected from your conversations after you agree</td><td>Creating your own voice for your translation. The voice stays with Soniox until you delete it (Settings → Translation voice → Delete my voice) or delete your account</td></tr>
-<tr><td>Apple (USA)</td><td>A push token of your iPhone and the text of a call notification</td><td>Delivering call notifications in the iPhone app</td></tr>
-<tr><td>Open-Meteo, MET Norway</td><td>Your location rounded to about 10 km — only if you already allowed location</td><td>The weather line on the home screen; our server asks on your behalf and keeps only the weather for that area for 30 minutes</td></tr>
-<tr><td>Google (Gmail, USA)</td><td>Your email address and the one-time code, when you ask for a sign-in code by email</td><td>Delivering the letter with the code</td></tr>
-<tr><td>Railway (hosting)</td><td>Everything our server stores (below)</td><td>Running the service</td></tr>
+<tr><td>Google Gemini</td><td>Speech and text you translate after connecting your Google account</td><td>Translation</td></tr>
+<tr><td>Soniox (USA)</td><td>Speech and the text to be voiced, when Gemini is not connected or not available, or when you use your own voice; a voice sample, if you create your own voice</td><td>Translation and synthetic voice</td></tr>
+<tr><td>Groq (USA)</td><td>Recognised phrases, video note sound, messages to locals, reviews, your messages and voice messages to AI guides and the name you entered</td><td>Recognition, translation, guide replies</td></tr>
+<tr><td>Apple, Google and your browser's push service</td><td>A push token and the notification text</td><td>Notifications</td></tr>
+<tr><td>Google (Gmail)</td><td>Your email address and a one-time code, if you sign in by email</td><td>Sending the code</td></tr>
+<tr><td>Open-Meteo, MET Norway</td><td>Location rounded to about 10 km, if you allowed location</td><td>Weather line</td></tr>
+<tr><td>OpenFreeMap</td><td>Your IP address and the map areas you open</td><td>Street map</td></tr>
+<tr><td>Railway (hosting)</td><td>Everything our server stores</td><td>Running the service</td></tr>
 </table>
-<p>We send these services only what is needed for translation and guide replies. We do not use them for advertising.</p>
 
-<p>When you allow location and open your street map, your device requests map tiles from OpenFreeMap. The provider receives your IP address and the identifiers of the map areas requested. If you also enable Nearby presence, WorldTalk receives the location fix and stores an approximate area. Other participants see symbolic markers and approximate distances.</p>
-
-<h2>What our server stores, and for how long</h2>
+<h2>What our server stores</h2>
 <table>
 <tr><th>Data</th><th>How long</th></tr>
-<tr><td>A random device identifier, your name and language, email address and phone number for new accounts, optional photo, contacts and follows inside the app, people you blocked, optional approximate area (only if you turn on "Nearby"), push-notification token, test balance and minutes used, the time you gave AI consent, last visit time, a one-time transfer code, the number of your own voice at Soniox (if you created it; the recording itself is not kept)</td><td>Until you delete your account</td></tr>
-<tr><td>If you sign in with Apple or Google: the account identifier that Apple or Google gives us, your e-mail address if they share it, and the sign-in time. We never receive your password and we do not read your contacts or mail</td><td>Until you delete your account</td></tr>
-<tr><td>Conversation invitations (room code, who created it)</td><td>Up to 24 hours</td></tr>
-<tr><td>Video notes in a conversation</td><td>In server memory up to 30 minutes, then deleted</td></tr>
-<tr><td>AI guides: your recent messages and the guide's replies (context of the chat)</td><td>In server memory up to 20 minutes</td></tr>
-<tr><td>AI guides: the text of your message as recognised, the reply and its translation; the guide's voice reply</td><td>Up to 1 hour (to repeat a reply after a lost connection), then deleted; only reply counters for limits remain</td></tr>
-<tr><td>A voice message you send to a guide</td><td>Only while it is being processed, then deleted</td></tr>
-<tr><td>Closed test before the Google Play launch: the Gmail address you enter on the test page (Google Play requires a list of testers)</td><td>Until the test ends, then deleted</td></tr>
-<tr><td>Anti-abuse record: a short salted fingerprint of your IP address (not the address itself), the device type (for example “iPhone · app”) and the time of the last 8 visits; messages the WorldTalk team sends you in the app</td><td>Until you delete your account (fingerprints older than 30 days are not used)</td></tr>
-<tr><td>Reports you send about other users</td><td>Until reviewed, at most the last 500 reports</td></tr>
-<tr><td>Diagnostics: phone/browser model, microphone state, error codes</td><td>Short technical logs of the hosting provider</td></tr>
+<tr><td>Profile: device identifier, name, language, email address, phone number if you gave one, photo, contacts, follows and blocks, settings, push token, Apple or Google account ID, last visit time, minutes, ID of your own voice at Soniox</td><td>Until you delete your account</td></tr>
+<tr><td>The last 50 messages sent to you</td><td>Until you delete your account</td></tr>
+<tr><td>Your public card, video notes, photos, comments, stars and reviews. They are visible to other people; a note is kept together with its translated copies</td><td>Until you remove them or delete your account</td></tr>
+<tr><td>Nearby (optional): your approximate area, and your country and language if you volunteer to help as a local. Your exact position is used in memory for up to 5 minutes; others see only the distance</td><td>Until you turn it off or delete your account</td></tr>
+<tr><td>Conversation invitations</td><td>Up to 24 hours</td></tr>
+<tr><td>Video notes inside a conversation</td><td>In memory, up to 30 minutes</td></tr>
+<tr><td>Chat with AI guides</td><td>Up to 1 hour</td></tr>
+<tr><td>Abuse protection: salted fingerprint of your IP address, device type, time of the last 8 visits</td><td>Until you delete your account; fingerprints older than 30 days are not used</td></tr>
+<tr><td>Reports about other users</td><td>Until reviewed, at most the last 500</td></tr>
+<tr><td>Diagnostics: device model, error codes</td><td>Short technical logs</td></tr>
+<tr><td>Purchases, if you made any: transaction number, package, date and an anonymous buyer tag. We never see your card</td><td>As accounting requires</td></tr>
 </table>
-<p>To prevent repeated welcome bonuses, we retain keyed digests of the provider account, email and telephone after account deletion, together with your former profile number so that it can be returned to you if you come back. A telephone number alone does not establish account ownership.</p>
-<p>We do not record live conversations. The regular transcript is stored on your phone. An optional translation journal operates when both participants agree for that call. On a shared phone, confirm together. Each device retains up to 500 pinned or confirmed entries plus 200 recent text examples with recognized words, delivered translations and corrections. Groq can check a phrase without its audio. Up to 64 examples you approve for the languages of a call are provided to translation services as context in future calls on this device. Delete an entry in the journal to remove it from this device and future hints. Each participant controls their own copy. Administrators may separately enter a generic word or idiom in the shared glossary. This publishes only that expression, its translation and language pair.</p>
+<p>We do not record live conversations; their text stays on your phone. If both people agree to the translation journal, phrases are kept on their phones and Groq may check the text. A voice sample for your own voice is not kept by us; the voice stays at Soniox until you delete it. If you move contacts from your phone, the app sends one-way fingerprints, not numbers or emails; they are used only to find people who already use WorldTalk.</p>
 
-<p>Your public card can include a bio, chosen interests, conversation reviews and up to 12 video notes or photos with captions that you explicitly publish or record for the card. A photo is re-encoded on upload: the original file and its embedded data (location, device model) are not kept. Notes, captions, likes and comments are visible to other people in the World feed; comments and captions are translated for the reader. Each viewer hears a note in their own language: the voice is translated by the same AI services as in a conversation, and the translated copy is kept with the note. A note recorded by the person you talked to appears on your card only after they allow it; the recording waits for their answer for up to 7 days and is then deleted, and they can remove the note later. You can remove a published note and hide a review from your card; the stars of a hidden review still count. Optional gender is used for mutual dating filters and is not displayed. Deleting your account removes your published notes and reviews you wrote or received.</p>
-<h2>Purchases of minutes</h2><p>Minute packages are paid through the App Store or Google Play; Apple or Google takes the payment and we never see your card. To add the minutes once, our server checks the purchase record signed by Apple or, for Google Play, asks Google about the purchase token. We keep the transaction number, package, minutes, date and an anonymous buyer tag (a keyed digest, not your profile number) so that a store refund removes the unused minutes and so that our accounting is correct. These records are kept without your profile after you delete your account, as accounting requires.</p>
-<h2>Stars and reviews</h2><p>People who talked with you (or whom you helped) can give you 1 to 3 stars and a short review. Your total of stars and the number of reviews are shown under your name and help order the World feed. During the beta test, sample reviews from AI guides are shown on some cards; they will be removed before the public release.</p>
-<h2>Optional: Gemini through your own Google account</h2>
-<p>WorldTalk can translate through Gemini on the free tier of your own Google account. This is optional, happens only when you tap it, needs your clear consent on a separate screen and is only for people aged 18 or older. In the European Economic Area, Switzerland and the United Kingdom it is not offered.</p>
-<p>When you connect, you sign in on Google's own page and allow the app to manage your Google Cloud resources (permission <code>cloud-platform</code>). With this permission the app, on your phone and only once: lists your active Google Cloud projects to find a project named "WorldTalk" or one with billing turned off; reads only whether billing is on in that project; if none fits, creates a project named "WorldTalk"; turns on the Gemini API in it; and creates one API key restricted to the Gemini API. A project with billing turned on is never used, so nothing paid is ever used. The app does not read, change or delete anything else in your Google account.</p>
-<p>The key stays only on your phone. The Google access token is used for these steps on the phone and is never sent to our servers or stored. Your speech then goes from your phone to Google's Gemini API under your own key; Google may use free-tier data to improve its products, and the app tells you this before you connect. You can disconnect in the app settings and revoke access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
-<p>WorldTalk's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+<h2>How we protect data</h2>
+<p>All connections between your device, our server and the services above are encrypted (HTTPS/TLS). The Gemini key is kept in the protected storage of your phone (iOS Keychain or Android Keystore); in the web version, in your browser's storage. Access to the server and its database is limited to the Multiodix team and protected by account sign-in.</p>
 
-<h2>What we do not do</h2>
-<p>No advertising, no sale of data, no tracking across other apps.</p>
+<h2>Deleting your data</h2>
+<p>Profile → Delete account erases your profile, messages to you, photo, contacts, notes, invitations, guide history and your own voice. You can also use the <a href="https://web-production-2a4c66e1.up.railway.app/legal/delete-account.html">Delete account</a> page or write to us; we delete within 30 days. After deletion we keep only keyed digests of your sign-in account, email and phone together with your former profile number, so that a welcome gift is given once and your number can be returned to you.</p>
 
-<h2>Deleting your account</h2>
-<p>Profile → Delete account. This immediately erases your profile, photo, contacts, follows and blocks, your invitations, reports from and about you, and your AI-guide history and voice replies. The page <a href="https://web-production-2a4c66e1.up.railway.app/legal/delete-account.html">Delete account</a> does the same from a browser; you can also write to us and we delete within 30 days.</p>
-
-<h2>Children</h2>
-<p>WorldTalk is not intended for anyone under 13.</p>
-
-<hr>
-<h1 id="ru">Политика конфиденциальности</h1><small>Действует с 27 ноября 2026</small>
-<p>WorldTalk — приложение живого голосового перевода. Разработчик: Multiodix, Израиль. Связь: <a href="mailto:support@multiodix.com">support@multiodix.com</a>.</p>
-
-<h2>Согласие на обработку ИИ-сервисами</h2>
-<p>Перевод работает через внешние ИИ-сервисы. Перед первым разговором, звонком или сообщением ИИ-гиду приложение спрашивает разрешение. Если отказаться, ничего не отправляется, а перевод и гиды не работают. Отозвать согласие можно в любой момент: удалить аккаунт в профиле или написать нам.</p>
-
-<h2>Кто обрабатывает данные</h2>
-<table>
-<tr><th>Сервис</th><th>Что получает</th><th>Зачем</th></tr>
-<tr><td>Soniox (США)</td><td>Вашу речь живым потоком; текст для озвучки</td><td>Распознавание, перевод, синтез голоса</td></tr>
-<tr><td>Groq (США)</td><td>Распознанную фразу и черновик перевода; для ИИ-гидов — ваши сообщения, недавние ответы гида и указанное вами имя</td><td>Проверка смысла перевода; ответы гидов</td></tr>
-<tr><td>Soniox (США) — только если вы включили «Мой собственный голос»</td><td>Около 25 секунд вашей речи, собранных из ваших разговоров после согласия</td><td>Создание вашего голоса для перевода. Голос хранится у Soniox, пока вы его не удалите (Настройки → Голос перевода → «Удалить мой голос») или не удалите аккаунт</td></tr>
-<tr><td>Apple (США)</td><td>Адрес вашего iPhone для уведомлений и текст уведомления о вызове</td><td>Уведомления о вызовах в приложении для iPhone</td></tr>
-<tr><td>Open-Meteo, MET Norway</td><td>Ваше место, округлённое примерно до 10 км, — только если вы уже разрешили геолокацию</td><td>Погода на главном экране; запрос делает наш сервер, он хранит только погоду этого района 30 минут</td></tr>
-<tr><td>Google (Gmail, США)</td><td>Ваш адрес почты и одноразовый код, когда вы запрашиваете код входа на почту</td><td>Доставка письма с кодом</td></tr>
-<tr><td>Railway (хостинг)</td><td>Всё, что хранит наш сервер (ниже)</td><td>Работа сервиса</td></tr>
-</table>
-<p>Сервисам передаётся только то, что нужно для перевода и ответов гидов. Для рекламы они не используются.</p>
-<p>Участие в поиске местных добровольное. При включении сохраняются страна по GPS и указанный разговорный язык. Во время поиска или участия точная позиция используется в памяти сервера до пяти минут. Людям поблизости показывается расстояние в метрах. Тумблер в профиле сразу убирает вас из списка. Текст сообщений местным и публичных отзывов может переводиться через Groq. После общения с владельцем WorldTalk появляется односторонняя подписка, которую можно снять в контактах. Каждый аккаунт подписан на аккаунт команды WorldTalk (владельца), чтобы до вас доходили новости и помощь; отписаться можно в «Контактах», и подписка не вернётся сама.</p>
-<p>Если вы разрешили геолокацию и открыли свою карту, устройство запрашивает у OpenFreeMap фрагменты карты. Поставщик получает ваш IP-адрес и номера запрошенных участков. Если вы также включили видимость в разделе «Рядом», WorldTalk получает координаты и сохраняет приблизительный район. Другим участникам видны условные метки и примерные расстояния.</p>
-
-<h2>Что хранит наш сервер и сколько</h2>
-<table>
-<tr><th>Данные</th><th>Срок</th></tr>
-<tr><td>Случайный идентификатор устройства, имя и язык, почта и номер телефона для новых аккаунтов, фото (по желанию), контакты и подписки в приложении, заблокированные вами люди, примерный район (только если включено «Рядом»), подписка на уведомления, тестовый баланс и минуты, время согласия на ИИ, время последнего входа, одноразовый код переноса, номер вашего голоса у Soniox (если вы его создали; сама запись не хранится)</td><td>Пока вы не удалите аккаунт</td></tr>
-<tr><td>Если вы вошли через Apple или Google: идентификатор аккаунта, который передаёт Apple или Google, адрес почты, если они им делятся, и время входа. Пароль мы не получаем, контакты и почту не читаем</td><td>Пока вы не удалите аккаунт</td></tr>
-<tr><td>Приглашения в разговор (код комнаты, кто создал)</td><td>До 24 часов</td></tr>
-<tr><td>Кружочки в разговоре</td><td>В памяти сервера до 30 минут, затем удаляются</td></tr>
-<tr><td>Кружочки в анкете</td><td>Пока вы их не уберёте или не удалите аккаунт; просьба о чужом кружочке — до 7 дней</td></tr>
-<tr><td>ИИ-гиды: ваши последние сообщения и ответы гида (контекст беседы)</td><td>В памяти сервера до 20 минут</td></tr>
-<tr><td>ИИ-гиды: распознанный текст вашего сообщения, ответ и его перевод; голосовой ответ гида</td><td>До 1 часа (чтобы повторить ответ после обрыва связи), затем удаляются; остаются только счётчики ответов для лимитов</td></tr>
-<tr><td>Голосовое сообщение гиду</td><td>Только на время обработки, затем удаляется</td></tr>
-<tr><td>Закрытый тест перед выходом в Google Play: адрес Gmail, который вы вписали на странице теста (Google Play требует список участников)</td><td>До конца теста, затем удаляется</td></tr>
-<tr><td>Защита от повторных аккаунтов: короткий отпечаток вашего IP-адреса с солью (не сам адрес), тип устройства (например, «iPhone · приложение») и время последних 8 входов; сообщения, которые команда WorldTalk присылает вам в приложении</td><td>Пока вы не удалите аккаунт (отпечатки старше 30 дней не используются)</td></tr>
-<tr><td>Ваши жалобы на других пользователей</td><td>До рассмотрения, не более 500 последних</td></tr>
-<tr><td>Диагностика: модель телефона/браузера, состояние микрофона, коды ошибок</td><td>Короткие технические журналы хостинга</td></tr>
-</table>
-<p>Для защиты от повторных подарков после удаления аккаунта остаются защищённые отпечатки идентификатора входа, почты и номера телефона, а также прежний номер профиля — чтобы вернуть его вам, если вы вернётесь. Один номер телефона не подтверждает право на аккаунт.</p>
-<p>Живые разговоры мы не записываем. Обычная расшифровка хранится на вашем телефоне. Дополнительный журнал включается по согласию обоих участников на конкретный разговор. На общем телефоне согласие подтверждают вместе. На каждом устройстве сохраняются до 500 отмеченных или подтверждённых реплик и ещё до 200 последних текстовых примеров: исходное распознавание, перевод и правки. Groq проверяет смысл фразы по тексту. До 64 подтверждённых вами примеров для языков звонка передаются сервисам перевода как подсказки в следующих разговорах с этого устройства. Удаление реплики из журнала убирает её с этого устройства и из будущих подсказок. У каждого участника своя копия. Администратор может отдельно внести общее слово или идиому в словарь WorldTalk. В общий словарь попадают только введённое выражение, его перевод и пара языков.</p>
-
-<h2>Покупки минут</h2><p>Пакеты минут оплачиваются через App Store или Google Play: деньги принимают Apple или Google, данных вашей карты мы не видим. Чтобы зачислить минуты один раз, наш сервер проверяет запись о покупке с подписью Apple, а для Google Play спрашивает у Google о токене покупки. Мы храним номер транзакции, пакет, минуты, дату и анонимную метку покупателя (ключевой отпечаток, а не номер профиля), чтобы при возврате денег магазином снять неиспользованные минуты и вести учёт доходов. После удаления аккаунта эти записи хранятся без связи с профилем, как требует бухгалтерия.</p>
-<h2>Звёзды и отзывы</h2><p>Тот, кто с вами разговаривал (или кому вы помогли), может поставить от 1 до 3 звёзд и оставить короткий отзыв. Сумма звёзд и число отзывов видны под вашим именем и помогают поднимать записи в ленте «Мир». Во время бета-теста на некоторых анкетах показываются пробные отзывы ИИ-гидов; перед публичным выпуском они будут убраны.</p>
-<h2>По желанию: Gemini через ваш собственный аккаунт Google</h2>
-<p>WorldTalk может переводить через Gemini на бесплатном тарифе вашего собственного аккаунта Google. Это по желанию, только по вашему нажатию, с ясным согласием на отдельном экране и только для тех, кому есть 18 лет. В Европейской экономической зоне, Швейцарии и Великобритании эта возможность не предлагается.</p>
-<p>При подключении вы входите на собственной странице Google и разрешаете приложению управлять ресурсами Google Cloud (разрешение <code>cloud-platform</code>). С этим разрешением приложение на вашем телефоне и только один раз: смотрит список ваших активных проектов Google Cloud, чтобы найти проект «WorldTalk» или проект с выключенной оплатой; читает только то, включена ли в нём оплата; если подходящего нет, создаёт проект «WorldTalk»; включает в нём Gemini API и создаёт один ключ, ограниченный только Gemini API. Проект с включённой оплатой не используется никогда, поэтому ничего платного не задействуется. Больше ничего в вашем аккаунте Google приложение не читает, не меняет и не удаляет.</p>
-<p>Ключ хранится только на телефоне. Токен доступа Google используется для этих шагов на телефоне, не отправляется на наши серверы и не сохраняется. Ваша речь идёт с телефона в Gemini API Google по вашему ключу; данные бесплатного тарифа Google может использовать для улучшения своих продуктов, и приложение говорит об этом до подключения. Отключить можно в настройках приложения, отозвать доступ — на <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
-<p>Использование и передача приложением WorldTalk информации, полученной через API Google, соответствуют <a href="https://developers.google.com/terms/api-services-user-data-policy">Политике Google в отношении данных пользователей API-сервисов</a>, включая требования об ограниченном использовании (Limited Use).</p>
-
-<h2>Чего мы не делаем</h2>
-<p>Нет рекламы, продажи данных и слежки в других приложениях.</p>
-
-<h2>Удаление аккаунта</h2>
-<p>Профиль → «Удалить аккаунт». Сразу стираются профиль, фото, контакты, подписки и блокировки, ваши приглашения, жалобы от вас и на вас, история и голосовые ответы ИИ-гидов. Страница <a href="https://web-production-2a4c66e1.up.railway.app/legal/delete-account.html">Удаление аккаунта</a> делает то же из браузера; можно также написать нам — удалим в течение 30 дней.</p>
-
-<p>В анкете видны описание, выбранные интересы, отзывы после общения и до 12 кружочков или фото с подписью, которые вы сами опубликовали или записали для анкеты. Фото при загрузке пересобирается: исходный файл и его служебные данные (место съёмки, модель телефона) не хранятся. Кружочки, подписи, отметки «нравится» и комментарии видны другим людям в ленте «Мир»; комментарии и подписи переводятся на язык читателя. Каждый зритель слышит кружочек на своём языке: голос переводят те же ИИ-сервисы, что и в разговоре, перевод хранится вместе с кружочком. Кружочек собеседника попадает в вашу анкету только после его разрешения; до ответа запись ждёт не дольше 7 дней и затем удаляется, а автор может убрать кружочек и позже. Кружочки можно убрать, отзыв — скрыть из анкеты; звёзды скрытого отзыва продолжают учитываться. Пол для взаимного подбора указывать необязательно, в анкете он скрыт. При удалении аккаунта стираются опубликованные кружочки и отзывы от вас и о вас.</p>
-<h2>Возраст</h2>
-<p>Приложение не предназначено для лиц младше 13 лет.</p>
-
+<h2>Other</h2>
+<p>No advertising, no sale of data, no tracking across other apps. WorldTalk is not intended for anyone under 13.</p>

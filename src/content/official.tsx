@@ -65,37 +65,26 @@ function WorldTalk() {
     <>
       <h3>Sign in</h3>
       <p>
-        You sign in with Google or with Apple. From Google the app receives only your account ID and
-        email address.
+        You sign in with Google or with Apple. We use your account ID and email address to sign you
+        in and find your profile again.
       </p>
       <h3>Optional: free translation through your own Google account</h3>
       <p>
-        WorldTalk can translate through Gemini on the free tier of your own Google account. This is
-        optional, needs your clear consent on a separate screen and is only for people aged 18 or
-        older. Before you connect, the app explains that your speech is sent to Google for
-        translation and that Google may use free-tier data to improve its products. In the European
-        Economic Area, Switzerland and the United Kingdom this option is not offered, and the app
-        translates on the phone itself instead.
+        WorldTalk can translate with Gemini on the free tier of your own Google account. It starts
+        only when you tap “Connect with Google” and is for people aged 18 or older. It is not offered
+        in the European Economic Area, Switzerland and the United Kingdom. Speech and messages
+        translated this way are sent to Google, which may use free-tier data to improve its products.
+        Without this connection, translation runs through our server.
       </p>
       <p>
-        When you connect, the app creates in your Google account, on your phone and only once, a
-        Google Cloud project with the Gemini API turned on and one API key restricted to the Gemini
-        API. The key stays only on your phone; there is no shared key of ours on the server. If you
-        do not connect Google, the app translates on the phone itself. <Revoke />
+        The app asks for permission to manage your Google Cloud resources because it needs to find or
+        create a “WorldTalk” project, turn on the Gemini API and create one API key that works only
+        with Gemini. The access token is used on your device and is not sent to our server. The key is
+        saved on your device; when two phones talk, our server uses it in memory for that conversation
+        only and does not store it. <Revoke />
       </p>
       <p>
-        That is why the app asks Google for permission to manage your Google Cloud resources:
-        finding or creating a project, turning on an API and creating a key are only possible with
-        this permission. A project with billing turned on is never used. The Google sign-in token is
-        used on the phone and is never sent to our servers. WorldTalk does not read, change or
-        delete anything else in your Google account.
-      </p>
-      <p>
-        How we handle data is described in the{" "}
-        <Link href="/worldtalk/privacy/">WorldTalk Privacy Policy</Link>.
-      </p>
-      <p>
-        A short video shows this Google sign-in and consent flow step by step:{" "}
+        Details: <Link href="/worldtalk/privacy/">WorldTalk Privacy Policy</Link>. Video:{" "}
         <a href={asset("/video/worldtalk-google-oauth-demo.mp4")}>WorldTalk Google sign-in demo</a>.
       </p>
     </>
