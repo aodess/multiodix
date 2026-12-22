@@ -113,8 +113,8 @@ GitHub Pages. On the production domain no base path is needed.
   scroll-in reveal, the language menu, the hero animation. Add browser behaviour there.
   Do NOT add `"use client"` components: with one in the project `finish-build` leaves the framework
   scripts in (it says so in the build log) and every page gets about 150 KB heavier.
-- The hero animation draws each word once onto a hidden canvas and then only copies it;
-  it runs at 30 frames a second, only while the hero is on screen. No web fonts on the canvas.
+- The home hero uses the WorldTalk point-cloud planet without greeting words. Its Canvas 2D surface
+  draws at about 30 fps with DPR capped at 2; logo plates use DOM transforms at up to 60 fps.
 - English pages send a visitor on to their language (script from `src/lib/lang-detect.ts`, placed first in
   `<head>`). `finish-build` removes it from pages that exist only in English (support, terms, policies).
 - Hosting: GitHub Pages behind Cloudflare (proxied DNS, SSL mode "Full" set by hand — not "Full (strict)":
@@ -124,10 +124,14 @@ GitHub Pages. On the production domain no base path is needed.
   Analytics/RUM, Bot Fight Mode): the privacy policy promises no cookies and no tracking.
 - Carousels (`[data-loop]` in HomePage): site.js copies the tiles twice on each side and jumps by one full
   set when a swipe settles in the copies, so they never end; arrows (`.rail-btn`) move one tile.
-- The hero technology deck (`TechCarousel`, `[data-tech-carousel]`, owner 22.12.2026) is separate: 29 English
-  logo cards, with 10/8/6/4/3 visible by viewport width. It swaps bounded pages without clones, supports
-  arrows, swipe and keyboard, and shows a short explanation on selection. Rotation pauses for interaction,
-  off-screen/hidden pages and reduced motion (including the site's Stop animations setting).
+- The technology orbit (`TechCarousel`, `[data-tech-orbit]`, owner 22.12.2026) contains all 29 English
+  logo cards, showing at most 5/6/8/10 by measured scene width. Cards travel continuously around the
+  opaque planet; replacements happen at the hidden back seam without clones. Drag directly rotates the
+  ring with brief inertia; clicking a plate brings it forward. Arrow keys/Home/End explore, Space pauses.
+  Automatic movement pauses for mouse hover, keyboard focus, off-screen/hidden pages and reduced motion
+  (including Stop animations). Manual rotation remains available. There is no panel, counter or toolbar.
+  Sphere source: `aodess/worldtalk`, `public/welcome.js`, ref `95fa56b4bb7f54976e43659371422e291cf11659`.
+  Hero copy and project content are unchanged; the orbit replaces the previous greeting backdrop and deck.
 - Images below the first screen are `loading="lazy"` and have `width`/`height`; icons and badges are WebP.
 - A new language: add it to `PRELOAD` in `src/lib/fonts.ts` if it needs anything but the Latin pair.
 

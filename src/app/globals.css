@@ -65,46 +65,51 @@ nav.links a:hover{color:var(--text)}
 h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;margin:22px 0 22px;max-width:900px;font-weight:720}
 .grad{color:var(--text)}
 .sub{font-size:clamp(16.5px,1.9vw,19px);line-height:1.6;color:var(--body);max-width:640px}
-/* Compact technology deck (owner, 22.12.2026): one row, at most ten logos, English brands.
-   Page changes fade the old set out before showing the new one: no extra edge logos or clones. */
-.tech-deck{--tech-visible:10;--tech-gap:7px;width:100%;max-width:1120px;margin-top:26px;padding:6px 10px;border:1px solid var(--hair2);border-radius:18px;background:linear-gradient(140deg,var(--surf),color-mix(in srgb,var(--surf) 80%,var(--bg)));box-shadow:var(--card-shadow);text-align:left}
-.tech-deck-head{display:flex;align-items:center;gap:12px;min-height:32px;margin-bottom:3px}
-.tech-deck-title{color:var(--text);font:500 11px/1.2 "MX Mono",var(--font);letter-spacing:.01em}
-.tech-deck-title span{color:var(--muted)}
-.tech-deck-count{margin-inline-start:auto;color:var(--muted);font:400 10px/1 "MX Mono",var(--font);font-variant-numeric:tabular-nums;white-space:nowrap}
-.tech-controls{display:flex;align-items:center;gap:2px}
-.tech-controls button{width:32px;height:32px;display:grid;place-items:center;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--body);cursor:pointer;transition:color .2s,background-color .2s,border-color .2s}
-.tech-controls button:hover{background:var(--hair1);border-color:var(--hair2);color:var(--text)}
-.tech-controls button:disabled{opacity:.4;cursor:default}
-.tech-controls svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tech-controls .tech-play{display:none}
-.tech-controls .is-paused .tech-play{display:block}
-.tech-controls .is-paused .tech-pause{display:none}
-.tech-controls .is-paused{color:var(--accent)}
-.techs{list-style:none;margin:0;padding:5px 0;display:flex;flex-wrap:nowrap;justify-content:center;gap:var(--tech-gap);overflow:hidden;touch-action:pan-y;user-select:none}
-.techs li{--c:var(--cd,var(--text));flex:0 0 calc((100% - (var(--tech-visible) - 1)*var(--tech-gap))/var(--tech-visible));min-width:0}
+/* WorldTalk planet + a finger-driven Saturn orbit (owner, 22.12.2026).
+   No deck chrome; at most ten English logo plates. The list adds no stacking context,
+   so the opaque planet genuinely covers the back of the orbit. */
+.hero.hero--orbit{min-height:min(760px,100svh)}
+.hero.hero--orbit::before,.hero.hero--orbit::after{display:none}
+.hero.hero--orbit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;padding:122px 0 54px}
+.hero-copy{min-width:0}
+.tech-orbit{--tech-card-w:104px;--tech-card-h:72px;--planet-size:210px;--planet-hi:#27333b;--planet-mid:#192229;--planet-lo:#141b22;--planet-land:#c6f2dc;position:relative;isolation:isolate;width:100%;height:286px;outline:none;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab;align-self:center}
+html[data-a11y-theme=graphite] .tech-orbit{--planet-hi:#27333b;--planet-mid:#192229;--planet-lo:#141b22;--planet-land:#c6f2dc}
+html[data-a11y-theme=night] .tech-orbit{--planet-hi:#24343d;--planet-mid:#111e29;--planet-lo:#0b121a;--planet-land:#c6f2dc}
+html[data-a11y-theme=indigo] .tech-orbit{--planet-hi:#304960;--planet-mid:#182b45;--planet-lo:#101b31;--planet-land:#bceada}
+html[data-a11y-theme=mist] .tech-orbit{--planet-hi:#fdfdfc;--planet-mid:#edf1ef;--planet-lo:#d5ddda;--planet-land:#39735d}
+html[data-a11y-theme=sand] .tech-orbit{--planet-hi:#fffcf4;--planet-mid:#f0eee3;--planet-lo:#dbdfcf;--planet-land:#4e7157}
+html[data-a11y-theme=white] .tech-orbit{--planet-hi:#ffffff;--planet-mid:#f0f4f2;--planet-lo:#d9e2dd;--planet-land:#39735d}
+.tech-orbit.is-dragging,.tech-orbit.is-dragging .tech-card{cursor:grabbing}
+.tech-orbit:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:16px}
+.tech-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.tech-planet{position:absolute;left:50%;top:50%;width:var(--planet-size);height:var(--planet-size);transform:translate(-50%,-50%);z-index:100;pointer-events:none}
+.tech-planet::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--planet-hi),var(--planet-mid) 65%,var(--planet-lo));box-shadow:0 0 28px color-mix(in srgb,var(--planet-land) 9%,transparent)}
+.tech-planet canvas{position:relative;display:block;width:100%;height:100%}
+.tech-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;pointer-events:none}
+.tech-ring-back{z-index:1;opacity:.45}
+.tech-ring-front{z-index:101;opacity:.75}
+.tech-ring-line{stroke:color-mix(in srgb,var(--planet-land) 34%,var(--lilac));stroke-width:.8;opacity:.5}
+.tech-ring-glow{stroke:var(--planet-land);stroke-width:6;opacity:.035}
+.techs{display:contents;list-style:none;margin:0;padding:0}
+.techs li{--c:var(--cd,var(--text));position:absolute;left:50%;top:50%;width:var(--tech-card-w);height:var(--tech-card-h);transform-origin:center;will-change:transform,opacity}
 .techs li[hidden]{display:none!important}
-.tech-card{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:66px;padding:6px 4px;border:1px solid var(--hair2);border-radius:12px;color:var(--text);background:var(--surf);background:linear-gradient(145deg,color-mix(in srgb,var(--c) var(--plate-mix),var(--surf)),var(--surf) 78%);font:400 11px/1.25 "MX Mono",var(--font);cursor:pointer;transition:background-color .2s,border-color .2s,transform .2s;overflow:hidden}
-.tech-card::before{content:"";position:absolute;inset:0 auto auto 50%;width:25px;height:1px;transform:translateX(-50%);background:var(--c);opacity:.65}
-.tech-card svg{width:23px;height:23px;flex:none;color:var(--c);filter:drop-shadow(0 0 8px color-mix(in srgb,var(--c) 25%,transparent));transition:transform .25s}
-.tech-name{display:flex;align-items:center;justify-content:center;min-height:2.5em;max-width:100%;text-align:center;overflow-wrap:anywhere}
-.tech-card:hover,.tech-card[aria-pressed=true]{border-color:color-mix(in srgb,var(--c) 65%,var(--hair2));background:linear-gradient(145deg,color-mix(in srgb,var(--c) 23%,var(--surf)),var(--surf));transform:translateY(-2px)}
-.tech-card:hover svg,.tech-card[aria-pressed=true] svg{transform:scale(1.09)}
-.tech-card:focus-visible,.tech-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.tech-detail{margin-top:4px;min-height:1.35em;display:flex;justify-content:center;align-content:center;align-items:baseline;flex-wrap:wrap;column-gap:7px;color:var(--muted);font:400 11px/1.35 var(--font);text-align:center}
-.tech-detail strong{font-weight:600;color:var(--text)}
-.tech-detail strong[hidden]{display:none}
-html[data-a11y-font] .tech-card,html[data-a11y-font] .tech-deck-title,html[data-a11y-font] .tech-deck-count{font-family:var(--font)}
+.tech-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;height:100%;padding:7px 6px;border:1px solid color-mix(in srgb,var(--c) 29%,var(--hair2));border-radius:11px;background:linear-gradient(145deg,color-mix(in srgb,var(--c) var(--plate-mix),var(--surf)),var(--surf) 76%);color:var(--text);font:500 11px/1.2 "MX Mono",var(--font);text-align:center;cursor:grab;appearance:none;-webkit-appearance:none;box-shadow:0 5px 15px color-mix(in srgb,var(--shade) 32%,transparent),inset 0 1px 0 var(--hair1);overflow:hidden;transition:border-color .22s,box-shadow .22s}
+.tech-card::before{content:"";position:absolute;left:15%;right:15%;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.9}
+.tech-card::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent 72%);pointer-events:none}
+.tech-card svg{position:relative;z-index:1;width:27px;height:27px;flex:none;color:var(--c);filter:drop-shadow(0 0 7px color-mix(in srgb,var(--c) 42%,transparent))}
+.tech-name{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:2.4em;max-width:100%;overflow-wrap:normal;word-break:normal}
+.techs li[data-front] .tech-card{border-color:color-mix(in srgb,var(--c) 60%,var(--hair2));box-shadow:0 7px 18px color-mix(in srgb,var(--shade) 40%,transparent),0 0 18px color-mix(in srgb,var(--c) 12%,transparent),inset 0 1px 0 var(--hair2)}
+.tech-card:hover,.tech-card:focus-visible{border-color:color-mix(in srgb,var(--c) 76%,var(--hair2));box-shadow:0 0 20px color-mix(in srgb,var(--c) 14%,transparent),inset 0 1px 0 var(--hair2)}
+.tech-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+html[data-a11y-font] .tech-card{font-family:var(--font)}
 html[data-a11y-theme=mist] .techs li,html[data-a11y-theme=sand] .techs li,html[data-a11y-theme=white] .techs li{--c:var(--cl,var(--cd))}
 html[data-a11y-theme=mist] .tech-card svg,html[data-a11y-theme=sand] .tech-card svg,html[data-a11y-theme=white] .tech-card svg{filter:none}
 html[data-a11y-contrast] .techs li{--c:var(--cd)}
 html[data-a11y-contrast] .tech-card{border-color:var(--body)}
-html[data-a11y-still] .techs,html[data-a11y-still] .tech-card,html[data-a11y-still] .tech-card svg{transform:none!important;transition:none!important}
-@media (max-width:1100px){.tech-deck{--tech-visible:8}.tech-deck:not([data-ready]) .techs li:nth-child(n+9){display:none}}
-@media (max-width:850px){.tech-deck{--tech-visible:6}.tech-deck:not([data-ready]) .techs li:nth-child(n+7){display:none}}
-@media (max-width:600px){.tech-deck{--tech-visible:4;padding:7px 9px 8px;margin-top:22px}.tech-deck:not([data-ready]) .techs li:nth-child(n+5){display:none}.tech-deck-head{gap:5px}.tech-deck-title{font-size:10px}.tech-controls{gap:0}.tech-controls button{width:40px;height:40px}.tech-card{font-size:10px;min-height:66px}.tech-detail{font-size:10.5px;min-height:2.7em}}
-@media (max-width:390px){.tech-deck{--tech-visible:3}.tech-deck:not([data-ready]) .techs li:nth-child(n+4){display:none}.tech-deck-title span{display:none}}
-@media (prefers-reduced-motion:reduce){.techs,.tech-card,.tech-card svg{transform:none!important;transition:none!important}}
+html[data-a11y-still] .tech-card{transition:none}
+@media (max-width:940px){.hero.hero--orbit{min-height:auto}.hero.hero--orbit .wrap{display:block;padding:106px 0 20px}.hero--orbit .title,.hero--orbit .sub{max-width:720px}.tech-orbit{max-width:740px;margin:18px auto 0;height:260px}}
+@media (max-width:600px){.tech-orbit{height:224px;margin-top:12px;--tech-card-w:92px;--planet-size:158px}.tech-card{font-size:11px}.hero.hero--orbit .wrap{padding-top:100px}}
+@media (prefers-reduced-motion:reduce){.tech-card{transition:none}}
 /* Buttons: chamfered panels of an audio device.
    Primary: an amber key with a small level meter that plays on hover.
    Ghost: an outlined panel with an indicator light that turns on under the finger. */

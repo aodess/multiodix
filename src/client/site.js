@@ -129,194 +129,361 @@
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches || root.hasAttribute("data-a11y-still");
   }
 
-  // ---- Technology deck: bounded pages, never more than ten logos, no clones ----------------------
-  doc.querySelectorAll("[data-tech-carousel]").forEach(function (deck) {
-    var list = deck.querySelector("[data-tech-list]");
-    var items = Array.prototype.slice.call(list.children);
-    var toggle = deck.querySelector("[data-tech-toggle]");
-    var counter = deck.querySelector("[data-tech-page]");
-    var detail = deck.querySelector("[data-tech-detail]");
-    var detailName = deck.querySelector("[data-tech-detail-name]");
-    var detailText = deck.querySelector("[data-tech-detail-text]");
-    var capacity = 10, page = 0, targetPage = 0, timer = 0, serial = 0, motion = null;
-    var manualPaused = false, hovering = false, focused = false, allowFocusedPlay = false;
-    var visible = false, pointer = null, ignoreClickUntil = 0;
-    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Adapted from aodess/worldtalk public/welcome.js, globe(canvas).
+// Source ref: 95fa56b4bb7f54976e43659371422e291cf11659.
+// Original Fibonacci point cloud, land patches, tilt, surface and halo.
+// The caller owns animation, visibility, motion preferences and resize events.
+function createTechGlobe(canvas, scene) {
+  var noop = function () {};
+  var g = canvas && canvas.getContext("2d");
+  if (!g) return { resize: noop, draw: noop };
 
-    function pages() { return Math.ceil(items.length / capacity); }
-    function resetDetail() {
-      items.forEach(function (item) { item.querySelector("button").setAttribute("aria-pressed", "false"); });
-      detailName.hidden = true;
-      detailName.textContent = "";
-      detailText.textContent = detail.getAttribute("data-hint");
+  var LAND = [
+    [48, -100, 22, 32], [20, -100, 10, 12], [72, -40, 8, 14],
+    [-10, -60, 16, 14], [-35, -65, 14, 8], [52, 15, 12, 22],
+    [8, 20, 20, 22], [-18, 25, 14, 12], [50, 90, 20, 50],
+    [25, 80, 12, 14], [30, 110, 14, 18], [15, 102, 10, 8],
+    [24, 45, 9, 10], [-25, 134, 10, 16]
+  ];
+  function isLand(lat, lon) {
+    if (lat < -72) return true;
+    for (var j = 0; j < LAND.length; j++) {
+      var p = LAND[j], d = lon - p[1];
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      var a = (lat - p[0]) / p[2], b = d / p[3];
+      if (a * a + b * b <= 1) return true;
     }
-    function cancelMotion() {
-      serial++;
-      if (motion) { motion.onfinish = null; motion.cancel(); motion = null; }
+    return false;
+  }
+
+  var pts = [], count = 1500;
+  for (var i = 0; i < count; i++) {
+    var py = 1 - (2 * (i + 0.5)) / count;
+    var rr = Math.sqrt(1 - py * py);
+    var angle = i * 2.399963229728653;
+    var lat = Math.asin(py) * 57.2958;
+    var lon = ((angle * 57.2958) % 360) - 180;
+    pts.push([Math.cos(angle) * rr, py, Math.sin(angle) * rr, isLand(lat, lon)]);
+  }
+
+  var w = 0, h = 0, R = 0, cx = 0, cy = 0, dotScale = 1;
+  var surface = null, halo = null, landColor = "#c6f2dc";
+  var tiltCos = Math.cos(0.38), tiltSin = Math.sin(0.38);
+  var tau = Math.PI * 2;
+
+  function resize() {
+    var bounds = canvas.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(0, bounds.width);
+    h = Math.max(0, bounds.height);
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    R = Math.min(w, h) * 0.42;
+    cx = w / 2;
+    cy = h / 2;
+    surface = halo = null;
+    if (!R) return;
+
+    var style = getComputedStyle(scene);
+    function color(name, fallback) {
+      return style.getPropertyValue(name).trim() || fallback;
     }
-    function render(next, focusIndex) {
-      page = targetPage = (next + pages()) % pages();
-      var first = page * capacity;
-      // Hide the old page first, then reveal exactly one bounded set.
-      items.forEach(function (item) { item.hidden = true; });
-      items.slice(first, first + capacity).forEach(function (item) { item.hidden = false; });
-      resetDetail();
-      counter.textContent = (page + 1) + " / " + pages();
-      if (typeof focusIndex === "number") items[focusIndex].querySelector("button").focus({ preventScroll: true });
+    landColor = color("--planet-land", "#c6f2dc");
+    surface = g.createRadialGradient(cx - R * 0.28, cy - R * 0.38, 0, cx, cy, R);
+    surface.addColorStop(0, color("--planet-hi", "#27333b"));
+    surface.addColorStop(0.78, color("--planet-mid", "#192229"));
+    surface.addColorStop(1, color("--planet-lo", "#141b22"));
+    halo = g.createRadialGradient(cx, cy, R * 0.55, cx, cy, R * 1.28);
+    halo.addColorStop(0, "rgba(0,0,0,0)");
+    halo.addColorStop(0.72, landColor);
+    halo.addColorStop(1, "rgba(0,0,0,0)");
+    dotScale = Math.max(0.55, Math.min(1, R / 135));
+  }
+
+  function draw(rotation) {
+    if (!surface || !halo || !R) return;
+    var c = Math.cos(rotation), s = Math.sin(rotation);
+    g.clearRect(0, 0, w, h);
+    g.globalAlpha = 0.11;
+    g.fillStyle = halo;
+    g.beginPath();
+    g.arc(cx, cy, R * 1.3, 0, tau);
+    g.fill();
+    g.globalAlpha = 1;
+    g.fillStyle = surface;
+    g.beginPath();
+    g.arc(cx, cy, R, 0, tau);
+    g.fill();
+    g.fillStyle = landColor;
+
+    for (var k = 0; k < pts.length; k++) {
+      var p = pts[k];
+      var X = p[0] * c + p[2] * s;
+      var Z = -p[0] * s + p[2] * c;
+      var Y = p[1] * tiltCos - Z * tiltSin;
+      var depthZ = p[1] * tiltSin + Z * tiltCos;
+      if (depthZ < -0.15) continue;
+      var depth = (depthZ + 0.15) / 1.15;
+      var dotRadius = (p[3] ? 1.5 : 0.9) * (0.6 + 0.5 * depth) * dotScale;
+      g.globalAlpha = (p[3] ? 0.95 : 0.2) * (0.25 + 0.75 * depth);
+      g.beginPath();
+      g.arc(cx + X * R, cy - Y * R, dotRadius, 0, tau);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+  }
+
+  resize();
+  return { resize: resize, draw: draw };
+}
+
+  // ---- Technology orbit: WorldTalk planet, continuous depth, 5–10 plates ---------------------
+  doc.querySelectorAll("[data-tech-orbit]").forEach(function (scene) {
+    var items = Array.prototype.slice.call(scene.querySelector("[data-tech-list]").children);
+    var status = scene.querySelector("[data-tech-status]");
+    var globe = createTechGlobe(scene.querySelector("[data-tech-globe]"), scene);
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var TAU = Math.PI * 2, capacity = 6, cursor = -2, rotation = 0.6;
+    var width = 0, height = 0, radiusX = 100, radiusY = 58;
+    var raf = 0, last = 0, lastGlobe = 0, velocity = 0, target = null;
+    var visible = false, hovering = false, keyboardFocus = false, pointerInput = false;
+    var paused = false, pointer = null, ignoreClickUntil = 0, resumeAt = 0, resumeTimer = 0;
+    var tilt = -0.12, ct = Math.cos(tilt), st = Math.sin(tilt);
+
+    function mod(n, length) { return ((n % length) + length) % length; }
+    function clock() { return performance.now(); }
+    function limited() { return reduced.matches || root.hasAttribute("data-a11y-still"); }
+    function position(angle) {
+      var z = Math.sin(angle), depth = (z + 1) / 2, perspective = 0.86 + 0.14 * depth;
+      var x = radiusX * Math.cos(angle) * perspective, y = radiusY * z * perspective;
+      return { x: x * ct - y * st, y: x * st + y * ct, z: z, depth: depth };
+    }
+    function setCursor(next) {
+      rotation += (next - cursor) * TAU / capacity * 0.45;
+      cursor = next;
+    }
+    function announce() {
+      var front = items[mod(Math.round(cursor + capacity / 2 - 1), items.length)].querySelector("button");
+      status.textContent = front.getAttribute("data-tech-name") + ". " + front.getAttribute("data-tech-description");
+    }
+    function render(forceGlobe, now) {
+      var first = Math.floor(cursor), active = [], poses = [];
+      for (var j = 0; j < capacity; j++) {
+        var virtual = first + j, item = items[mod(virtual, items.length)];
+        var progress = virtual - cursor + 1;
+        var p = position(-Math.PI / 2 + progress * TAU / capacity);
+        // Swap a plate only at the far seam, where it is both faded and behind the planet.
+        var seam = Math.min(progress, capacity - progress);
+        var fade = Math.max(0, Math.min(1, (seam - 0.05) / 0.55));
+        fade = fade * fade * (3 - 2 * fade);
+        active.push(item);
+        poses.push({ item: item, virtual: virtual, p: p, alpha: fade * (0.45 + 0.55 * Math.min(1, p.depth * 2)) });
+      }
+      // Hide departing nodes before exposing replacements: no clones and no transient 11th logo.
+      items.forEach(function (item) {
+        if (active.indexOf(item) < 0) item.hidden = true;
+      });
+      poses.forEach(function (pose) {
+        var item = pose.item, p = pose.p;
+        item._orbitVirtual = pose.virtual;
+        item.style.left = "50%";
+        item.style.top = "50%";
+        item.style.transform = "translate(-50%,-50%) translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0) scale(" + (0.72 + p.depth * 0.32).toFixed(4) + ")";
+        item.style.opacity = pose.alpha.toFixed(3);
+        item.style.zIndex = String(Math.round(100 + p.z * 45));
+        item.style.pointerEvents = pose.alpha < 0.12 ? "none" : "auto";
+        item.setAttribute("aria-hidden", pose.alpha < 0.05 ? "true" : "false");
+        item.toggleAttribute("data-front", p.z > 0.7);
+        item.hidden = false;
+      });
+      if (forceGlobe || !lastGlobe || now - lastGlobe >= 32) {
+        globe.draw(rotation);
+        lastGlobe = now || clock();
+      }
+    }
+    function ringPath(start) {
+      var path = "";
+      for (var i = 0; i <= 64; i++) {
+        var p = position(start + Math.PI * i / 64);
+        path += (i ? "L" : "M") + (width / 2 + p.x).toFixed(2) + " " + (height / 2 + p.y).toFixed(2);
+      }
+      return path;
+    }
+    function canRun(now) {
+      if (!visible || doc.hidden || pointer) return false;
+      if (target !== null) return true;
+      if (limited()) return false;
+      return Math.abs(velocity) > 0.00002 || (!paused && !hovering && !keyboardFocus && now >= resumeAt);
     }
     function update() {
-      clearTimeout(timer);
-      var stopped = manualPaused || stillMotion();
-      var label = stopped ? deck.getAttribute("data-play-label") : deck.getAttribute("data-pause-label");
-      toggle.classList.toggle("is-paused", stopped);
-      toggle.setAttribute("aria-label", label);
-      toggle.title = label;
-      toggle.disabled = stillMotion();
-      if (!stopped && !hovering && (!focused || allowFocusedPlay) && visible && !doc.hidden && pages() > 1) {
-        timer = setTimeout(function () { go(targetPage + 1, false); }, 5200);
+      if (canRun(clock())) {
+        if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+      } else if (raf) {
+        cancelAnimationFrame(raf); raf = 0; last = 0;
       }
     }
-    function go(next, user, focusIndex) {
-      clearTimeout(timer);
-      if (user) { manualPaused = true; allowFocusedPlay = false; }
-      cancelMotion();
-      var token = serial;
-      var direction = next < targetPage ? -1 : 1;
-      targetPage = (next + pages()) % pages();
-      function swap() {
-        if (token !== serial) return;
-        if (motion) { motion.onfinish = null; motion.cancel(); motion = null; }
-        render(targetPage, focusIndex);
-        if (!stillMotion() && visible && !doc.hidden && list.animate) {
-          motion = list.animate([
-            { opacity: 0, transform: "translateX(" + (direction * 14) + "px)" },
-            { opacity: 1, transform: "translateX(0)" }
-          ], { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)" });
-          motion.onfinish = function () { motion = null; };
-        }
-        update();
+    function frame(now) {
+      raf = 0;
+      if (!canRun(now)) { last = 0; return; }
+      if (!last) last = now - 16;
+      var elapsed = now - last;
+      // Do not double the work on 120 Hz phones. The planet itself is drawn at ~30 fps.
+      if (elapsed < 15) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(40, elapsed); last = now;
+      if (target !== null) {
+        var distance = target - cursor;
+        if (limited() || Math.abs(distance) < 0.003) { setCursor(target); target = null; announce(); }
+        else setCursor(cursor + distance * (1 - Math.exp(-dt / 110)));
+      } else if (Math.abs(velocity) > 0.00002) {
+        setCursor(cursor + velocity * dt);
+        velocity *= Math.exp(-dt / 320);
+      } else {
+        velocity = 0;
+        setCursor(cursor + dt * 0.00038);
       }
-      if (stillMotion() || !visible || doc.hidden || !list.animate) swap();
-      else {
-        motion = list.animate([
-          { opacity: 1, transform: "translateX(0)" },
-          { opacity: 0, transform: "translateX(" + (-direction * 14) + "px)" }
-        ], { duration: 170, easing: "ease-in" });
-        motion.onfinish = swap;
-        update();
-      }
+      render(false, now);
+      if (canRun(now)) raf = requestAnimationFrame(frame);
+      else last = 0;
+    }
+    function hold(ms) {
+      resumeAt = clock() + ms;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(update, ms + 20);
+    }
+    function go(next) {
+      velocity = 0;
+      hold(3200);
+      if (limited()) { target = null; setCursor(next); render(true, clock()); announce(); }
+      else target = next;
+      update();
     }
     function measure() {
-      var next = Math.max(1, Math.min(10, parseInt(getComputedStyle(deck).getPropertyValue("--tech-visible"), 10) || 10));
-      if (next !== capacity || !deck.hasAttribute("data-ready")) {
-        var activeIndex = items.findIndex(function (item) { return item.contains(doc.activeElement); });
-        var first = activeIndex >= 0 ? activeIndex : page * capacity;
-        cancelMotion();
-        capacity = next;
-        render(Math.floor(first / capacity));
-        deck.setAttribute("data-ready", "");
-        update();
+      var rect = scene.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      width = rect.width; height = rect.height;
+      var nextCapacity = Math.min(items.length, width < 320 ? 5 : width < 460 ? 6 : width < 740 ? 8 : 10);
+      if (nextCapacity !== capacity) {
+        var front = cursor + capacity / 2 - 1;
+        cursor = front - nextCapacity / 2 + 1;
+        capacity = nextCapacity;
+        target = null; velocity = 0;
       }
+      var cardWidth = width < 420 ? 92 : 104;
+      scene.style.setProperty("--tech-card-w", cardWidth + "px");
+      scene.style.setProperty("--planet-size", Math.min(220, Math.max(138, width * 0.43)) + "px");
+      radiusX = Math.max(50, (width - cardWidth * 1.04) / 2 - 8);
+      radiusY = Math.min(84, Math.max(52, width * 0.14 + 8));
+      // Keep complete plates inside short landscape scenes, including the ring's tilt.
+      var roomY = Math.max(32, height / 2 - 72 * 0.52 - 10);
+      var sideLift = radiusX * Math.abs(st);
+      radiusY = Math.min(radiusY, Math.sqrt(Math.max(900, roomY * roomY - sideLift * sideLift)) / ct);
+      scene.querySelectorAll(".tech-ring").forEach(function (ring) {
+        ring.setAttribute("viewBox", "0 0 " + width + " " + height);
+        var d = ringPath(ring.classList.contains("tech-ring-front") ? 0 : -Math.PI);
+        ring.querySelectorAll("path").forEach(function (path) { path.setAttribute("d", d); });
+      });
+      globe.resize();
+      render(true, clock());
+      scene.setAttribute("data-ready", "");
+      update();
     }
-    deck.querySelectorAll("[data-tech-step]").forEach(function (button) {
-      button.addEventListener("click", function () { go(targetPage + Number(button.getAttribute("data-tech-step")), true); });
-    });
-    toggle.addEventListener("click", function () {
-      manualPaused = !manualPaused;
-      allowFocusedPlay = !manualPaused;
-      if (manualPaused) { cancelMotion(); render(targetPage); }
-      update();
-    });
-    list.addEventListener("click", function (event) {
-      if (Date.now() < ignoreClickUntil) { event.preventDefault(); return; }
+    scene.addEventListener("click", function (event) {
+      if (clock() < ignoreClickUntil) { event.preventDefault(); return; }
       var button = event.target.closest("[data-tech-name]");
-      if (!button || !list.contains(button)) return;
-      var selected = button.getAttribute("aria-pressed") === "true";
-      manualPaused = true;
-      cancelMotion();
-      targetPage = page;
-      resetDetail();
-      if (!selected) {
-        button.setAttribute("aria-pressed", "true");
-        detailName.textContent = button.getAttribute("data-tech-name");
-        detailName.hidden = false;
-        detailText.textContent = button.getAttribute("data-tech-description");
-      }
-      update();
+      if (!button || !scene.contains(button)) return;
+      var item = button.parentElement;
+      scene.focus({ preventScroll: true });
+      go(item._orbitVirtual + 1 - capacity / 2);
     });
-    list.addEventListener("keydown", function (event) {
-      var button = event.target.closest("[data-tech-name]");
-      if (!button) return;
-      var index = items.findIndex(function (item) { return item.contains(button); });
-      var next = index;
-      if (event.key === "ArrowRight") next = (index + 1) % items.length;
-      else if (event.key === "ArrowLeft") next = (index - 1 + items.length) % items.length;
-      else if (event.key === "Home") next = 0;
-      else if (event.key === "End") next = items.length - 1;
-      else return;
+    scene.addEventListener("keydown", function (event) {
+      var front = Math.round(cursor + capacity / 2 - 1), next = null;
+      pointerInput = false; keyboardFocus = true;
+      if (event.key === "ArrowRight") next = front + 1;
+      else if (event.key === "ArrowLeft") next = front - 1;
+      else if (event.key === "Home" || event.key === "End") {
+        var wanted = event.key === "Home" ? 0 : items.length - 1;
+        next = front + mod(wanted - front + Math.floor(items.length / 2), items.length) - Math.floor(items.length / 2);
+      } else if (event.key === " " || event.key === "Spacebar") {
+        event.preventDefault();
+        paused = !paused; velocity = 0; target = null;
+        // An explicit resume may run while the region retains keyboard focus.
+        keyboardFocus = paused;
+        resumeAt = 0;
+        status.textContent = paused ? "Rotation paused." : "Rotation resumed.";
+        update(); return;
+      } else return;
       event.preventDefault();
-      manualPaused = true;
-      if (Math.floor(next / capacity) === page) { items[next].querySelector("button").focus(); update(); }
-      else go(Math.floor(next / capacity), true, next);
+      go(next + 1 - capacity / 2);
     });
-    list.addEventListener("pointerdown", function (event) {
-      if (event.button !== 0) return;
-      pointer = { x: event.clientX, y: event.clientY };
-      clearTimeout(timer);
-    }, { passive: true });
-    list.addEventListener("pointerup", function (event) {
-      if (!pointer) return;
-      var dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
-      pointer = null;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-        ignoreClickUntil = Date.now() + 450;
-        go(targetPage + (dx < 0 ? 1 : -1), true);
-      } else update();
-    }, { passive: true });
-    list.addEventListener("pointercancel", function () { pointer = null; update(); }, { passive: true });
-    deck.addEventListener("mouseenter", function () {
-      if (window.matchMedia("(hover: hover)").matches) {
-        hovering = true;
-        cancelMotion();
-        targetPage = page;
-        update();
-      }
-    });
-    deck.addEventListener("mouseleave", function () { hovering = false; pointer = null; update(); });
-    deck.addEventListener("focusin", function () {
-      focused = true;
-      allowFocusedPlay = false;
-      cancelMotion();
-      targetPage = page;
+    scene.addEventListener("pointerdown", function (event) {
+      if (pointer || event.isPrimary === false || event.button !== 0) return;
+      pointerInput = true; keyboardFocus = false; velocity = 0; target = null;
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastTime: clock(), locked: false };
       update();
-    });
-    deck.addEventListener("focusout", function () {
-      setTimeout(function () { focused = deck.contains(doc.activeElement); update(); }, 0);
+    }, { passive: true });
+    scene.addEventListener("pointermove", function (event) {
+      if (!pointer || event.pointerId !== pointer.id) return;
+      var dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
+      if (!pointer.locked) {
+        if (Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx) * 1.15) { finishPointer(false); return; }
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+        pointer.locked = true;
+        scene.classList.add("is-dragging");
+        try { scene.setPointerCapture(pointer.id); } catch (e) { finishPointer(false); return; }
+        scene.focus({ preventScroll: true });
+      }
+      if (event.cancelable) event.preventDefault();
+      var now = clock(), dt = Math.max(8, now - pointer.lastTime);
+      var move = (event.clientX - pointer.lastX) / (radiusX * TAU / capacity);
+      setCursor(cursor + move);
+      velocity = Math.max(-0.0045, Math.min(0.0045, velocity * 0.3 + move / dt * 0.7));
+      pointer.lastX = event.clientX; pointer.lastTime = now;
+      render(true, now);
+    }, { passive: false });
+    function finishPointer(inertia) {
+      if (!pointer) return;
+      var id = pointer.id, moved = pointer.locked;
+      if (!inertia || !moved || limited() || clock() - pointer.lastTime > 100) velocity = 0;
+      pointer = null;
+      scene.classList.remove("is-dragging");
+      if (moved) ignoreClickUntil = clock() + 350;
+      try { if (scene.hasPointerCapture(id)) scene.releasePointerCapture(id); } catch (e) { /* capture was released by the browser */ }
+      hold(1900); update();
+    }
+    scene.addEventListener("pointerup", function (event) { if (pointer && event.pointerId === pointer.id) finishPointer(true); });
+    scene.addEventListener("pointercancel", function (event) { if (pointer && event.pointerId === pointer.id) finishPointer(false); });
+    scene.addEventListener("lostpointercapture", function (event) { if (pointer && event.pointerId === pointer.id) finishPointer(false); });
+    scene.addEventListener("pointerleave", function () { if (pointer && !pointer.locked) finishPointer(false); });
+    scene.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) { hovering = true; update(); } });
+    scene.addEventListener("mouseleave", function () { hovering = false; update(); });
+    scene.addEventListener("focusin", function () { if (!pointerInput) { keyboardFocus = true; velocity = 0; update(); } });
+    scene.addEventListener("focusout", function () {
+      setTimeout(function () { if (!scene.contains(doc.activeElement)) { keyboardFocus = false; pointerInput = false; update(); } }, 0);
     });
     doc.addEventListener("visibilitychange", function () {
-      if (doc.hidden) { cancelMotion(); render(targetPage); }
+      if (doc.hidden) { finishPointer(false); velocity = 0; target = null; }
       update();
     });
+    window.addEventListener("blur", function () { finishPointer(false); velocity = 0; update(); });
     function motionSetting() {
-      if (stillMotion()) { cancelMotion(); render(targetPage); }
-      update();
+      if (limited()) { velocity = 0; target = null; }
+      globe.resize(); render(true, clock()); update();
     }
     if (reduced.addEventListener) reduced.addEventListener("change", motionSetting);
     else if (reduced.addListener) reduced.addListener(motionSetting);
-    if ("MutationObserver" in window) new MutationObserver(motionSetting).observe(root, { attributes: true, attributeFilter: ["data-a11y-still"] });
-    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(deck);
+    if ("MutationObserver" in window) new MutationObserver(motionSetting).observe(root, { attributes: true, attributeFilter: ["data-a11y-still", "data-a11y-theme", "data-a11y-contrast"] });
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(scene);
     else window.addEventListener("resize", measure, { passive: true });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting;
-        if (!visible) { cancelMotion(); render(targetPage); }
-        update();
-      }, { threshold: 0.15 }).observe(deck);
-    } else visible = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
+      if (!visible) { finishPointer(false); velocity = 0; target = null; }
+      update();
+    }, { threshold: 0.08 }).observe(scene);
+    else visible = true;
     measure();
-    update();
   });
-
 
   doc.querySelectorAll("[data-loop]").forEach(function (strip) {
     var originals = Array.prototype.slice.call(strip.children);
