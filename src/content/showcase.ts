@@ -68,6 +68,7 @@ export interface Bot {
 export const BOTS: Bot[] = [
   { id: "media-clean", name: "Media Clean", user: "AIMediaclean_bot", img: "/img/bots/media-clean.webp", desc: "b.mc" },
   { id: "media-clean-save", name: "Media Clean Save", user: "MediaCleanSave_bot", img: "/img/bots/media-clean-save.webp", desc: "b.mcs" },
+  { id: "chat-xray", name: "Chat X-Ray", user: "ChatXrayBot", img: "/img/bots/chat-xray.webp", desc: "b.xray" },
   { id: "games", name: "Couple Games", user: "datingamess_bot", img: "/img/bots/games.webp", desc: "b.games" },
   { id: "reels", name: "Reels Activ", user: "reels_activ_bot", img: "/img/bots/reels.webp", desc: "b.reels" },
   { id: "bloggers", name: "Bloggers Market", user: "BloggersMarketBot", img: "/img/bots/bloggers.webp", desc: "b.bloggers" },
