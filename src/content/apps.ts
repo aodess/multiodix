@@ -156,9 +156,8 @@ export const APPS: AppInfo[] = [
     slug: "dating-games",
     name: "Dating Games",
     icon: "/img/dating.webp",
+    storeUrl: "https://apps.apple.com/app/id6848487269",
     appStoreId: "6848487269",
-    // Версия 1.0 у Apple на проверке с 18.12.2026 — надпись «На проверке» вместо «Скоро».
-    review: true,
     playId: "com.aodess.datinggames",
     chips: ["iPhone", "Android", "React Native", "Expo"],
     stack: ["TypeScript", "React Native", "Expo", "Expo Router", "Reanimated", "Node.js", "Railway"],

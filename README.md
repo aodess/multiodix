@@ -10,7 +10,7 @@ Multiodix is a team of developers building native and cross-platform apps for iP
 - **WorldTalk**: voice conversations between people who speak different languages (iPhone, App Store).
 - **DZVIN**: phone calls with live translation (iPhone; version 1.0 in Apple's review).
 - **CHUYOU Ride**: an intercom for two through any headphones, no mobile network needed (iPhone, App Store).
-- **Dating Games**: Truth or Dare and Never Have I Ever for couples, each partner in their own language (iPhone and Android, coming to the App Store and Google Play).
+- **Dating Games**: Truth or Dare and Never Have I Ever for couples, each partner in their own language (iPhone, App Store; Android closed testing, Google Play coming).
 
 A card shows "Production" with a working store badge as soon as the App Store or Google Play publishes the app:
 before every build `scripts/store-status.mjs` asks both stores about each `appStoreId` / `playId` in
