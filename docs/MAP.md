@@ -33,9 +33,9 @@
 ## 3. Что меняю → куда идти
 | Задача | Файлы |
 |---|---|
-| Добавить приложение | `src/content/apps.ts` (тип `AppId`, запись в `APPS`, цвет в `GLOW`); пара страниц `src/app/(en)/<адрес>/page.tsx` и `src/app/[lang]/<адрес>/page.tsx` (образец — `zehoze`); ключи `<id>.tag, desc, h1, s1–s3, f1t…f4d` во всех 24 файлах `src/locales/`; значок `public/img/<id>.webp` и `.png` 256×256; фон экрана `.screen-<id>` в `src/app/globals.css`; строка в `APP_POLICIES` (`src/components/InfoPages.tsx`); строка в таблице `CLAUDE.md`; блок проекта в коридоре |
-| Лендинг или бот на главной | `src/content/showcase.ts`, картинка в `public/img/landings/` или `public/img/bots/`, ключи текста в 24 словарях |
-| Текст на сайте | найти ключ: `grep -n '<слово>' src/locales/ru.json`; править во всех языках: `grep -n '"<ключ>"' src/locales/*.json`. Новый ключ — сразу во все 24 файла, рядом с родственными |
+| Добавить приложение | `src/content/apps.ts` (тип `AppId`, запись в `APPS`, цвет в `GLOW`); пара страниц `src/app/(en)/<адрес>/page.tsx` и `src/app/[lang]/<адрес>/page.tsx` (образец — `zehoze`); ключи `<id>.tag, desc, h1, s1–s3, f1t…f4d` во всех 24 файлах `src/locales/`; значок `public/img/<id>.webp` и `.png` 256×256; фон экрана `.screen-<id>` в `src/app/globals.css`; строка в `APP_POLICIES` (`src/components/InfoPages.tsx`); экран телефона — общий, со звуковой волной (`src/components/AppScreen.tsx`; не подходит по смыслу — своя ветка, как у `zehoze`); название страницы в списке `tools/map/notes.json`; строка в таблице `CLAUDE.md` и в срезе (раздел 1); блок проекта в коридоре. Карта сайта и метки магазинов обновятся сами. Тестировщики Android — отдельной строкой ниже, только когда в Google Play заведён закрытый тест |
+| Лендинг или бот на главной | `src/content/showcase.ts`, картинка в `public/img/landings/` или `public/img/bots/`. Текст карточки — ключ из поля `desc` в `showcase.ts` (например `b.mc`), значение — в 24 словарях; названий ботов и лендингов в словарях нет |
+| Текст на сайте | найти ключ: `grep -n '<слово>' src/locales/ru.json`; все языки: `grep -n '"<ключ>"' src/locales/*.json`. Меняется смысл — править все 24 файла; правится формулировка одного языка — только его файл. Новый ключ — сразу во все 24, рядом с родственными. Проверка словарей: `node -e "const fs=require('fs'),d='src/locales/';const n=fs.readdirSync(d).map(f=>Object.keys(JSON.parse(fs.readFileSync(d+f))).length);console.log(new Set(n).size===1?'ok: '+n.length+' файлов по '+n[0]+' ключей':n)"` |
 | Метки «в магазине / на проверке / скоро» | статус магазинов — сам: `scripts/store-status.mjs` → `src/content/store-status.json`; «на проверке» — флаг `review` в `apps.ts`; вид значков — `src/components/StoreBadges.tsx` |
 | Страница приложения | `src/components/AppPage.tsx`; экран телефона — `AppScreen.tsx`; значки «Что внутри» — `FeatureIcon.tsx`; раздел о данных Google — `src/content/official.tsx` (флаг `google` в `apps.ts`) |
 | Главная | `src/components/HomePage.tsx`; орбита технологий — `TechCarousel.tsx`, `src/content/tech-icons.ts`, `tech-copy.ts` |
@@ -45,7 +45,7 @@
 | Языки: новый язык, направление письма, автоопределение | `src/lib/locales.ts`, `src/locales/<код>.json`, `src/lib/fonts.ts` (`PRELOAD`), `src/lib/lang-detect.ts`, меню — `LanguageSwitcher.tsx` |
 | Политики, условия, поддержка | общая политика и доступность — `src/components/InfoPages.tsx`; политика приложения — `LegalPage.tsx`; простые страницы — `DocPage.tsx` + `src/content/legal/*.html`; что подтягивается само — `scripts/fetch-legal.mjs` |
 | Услуги и сроки | `src/components/ServicesPage.tsx`, ключи `sv.*` |
-| Тестировщики Android | `TESTER_PAGES` и `EXTERNAL_TESTER_PAGES` в `apps.ts`, `src/components/TesterPage.tsx`, страницы `<адрес>/testers/` |
+| Тестировщики Android | кнопку «Стать тестировщиком» рисует `src/components/HomePage.tsx`, пока приложения нет в Google Play и для него есть запись в `TESTER_PAGES` или `EXTERNAL_TESTER_PAGES` (`apps.ts`); страница — `src/components/TesterPage.tsx` и пара `<адрес>/testers/page.tsx`; приём заявок — список `TESTER_APPS` в проекте DZVIN (`docs/map/LINKS.md`) |
 | Перенос аккаунта ZigZug | `src/components/ZigzugTransfer.tsx`, `src/content/zigzug-transfer.json`, `src/app/(en)/zigzug/` |
 | Поиск и индексация | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/lib/metadata.ts`, `scripts/finish-build.mjs`; правила и консоли — `docs/SEARCH.md` |
 | Шапка, подвал, контакты | `SiteHeader.tsx`, `SiteFooter.tsx`, `src/lib/site.ts` |
@@ -67,4 +67,4 @@
 - Шрифты не должны прыгать, сайт не должен тормозить: браузерный код — только в `site.js`.
 - Запись о каждой работе — в начало `docs/JOURNAL.md`; в `CLAUDE.md` журнал не писать.
 - Срез «Сейчас» и таблицу приложений правит тот, кто добавил или изменил приложение.
-- Новый файл кода начинается строкой-комментарием «что он делает».
+- Новый файл кода начинается строкой-комментарием «что он делает». Страницы-обёртки в `src/app/` комментария не требуют: они описаны одной строкой на папку в `tools/map/notes.json`.
