@@ -51,11 +51,18 @@ function IconScreen({ app }: { app: AppId }) {
         <span /><span /><span />
         <img src={asset(getApp(app).icon)} alt="" width={96} height={96} />
       </div>
-      <div className="bars">
-        {Array.from({ length: 14 }, (_, i) => (
-          <i key={i} style={{ animationDelay: `${(i % 7) * -0.13}s` }} />
-        ))}
-      </div>
+      {app === "zehoze" ? (
+        /* A document app: lines of a lease being written instead of a voice waveform. */
+        <div className="lines">
+          <b /><b /><b />
+        </div>
+      ) : (
+        <div className="bars">
+          {Array.from({ length: 14 }, (_, i) => (
+            <i key={i} style={{ animationDelay: `${(i % 7) * -0.13}s` }} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
