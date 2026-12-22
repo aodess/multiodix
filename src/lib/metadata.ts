@@ -16,7 +16,8 @@ export function pageMetadata(locale: Locale, path: string, title?: string, descr
     title: fullTitle,
     description: desc,
     alternates: { canonical: localePath(locale, path), languages },
-    icons: { icon: asset("/favicon.svg") },
+    // Google Search shows a PNG/ICO icon of 48 px and up more reliably than an SVG.
+    icons: { icon: [{ url: asset("/favicon.ico"), sizes: "48x48" }, { url: asset("/icon-192.png"), sizes: "192x192", type: "image/png" }, { url: asset("/favicon.svg"), type: "image/svg+xml", sizes: "any" }] },
     openGraph: {
       title: fullTitle,
       description: desc,

@@ -36,7 +36,7 @@ const ORG_JSON_LD = JSON.stringify({
       // The same name as people type it in Russian, Ukrainian and Hebrew, so a search in those letters finds us.
       alternateName: BRAND_SPELLINGS,
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/favicon.svg`,
+      logo: `${SITE_URL}/icon-192.png`,
       email: CONTACT_EMAIL,
       description:
         "Multiodix develops iPhone and Android apps, Telegram bots and Mini Apps, landing pages and web services end to end: design, code, payments, App Store and Google Play release.",
