@@ -29,7 +29,7 @@ Metadata for a localized page, with links to the same page in every language.
 
 ### src/lib/site.ts · малый
 Общие настройки сайта: имя, адрес, почта поддержки, Telegram, путь к файлам.
-- **задевает (кто использует):** 18 файлов — components ×11, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
+- **задевает (кто использует):** 19 файлов — components ×12, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
 
 ### src/lib/themes.ts · малый
 Site colours offered in the accessibility panel (owner, 19.12.2026), from dark to light.

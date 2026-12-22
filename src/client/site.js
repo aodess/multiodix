@@ -170,7 +170,8 @@ function createTechGlobe(canvas, scene) {
   var w = 0, h = 0, R = 0, cx = 0, cy = 0, dotScale = 1;
   var surface = null, halo = null, landColor = "#c6f2dc";
   var tiltCos = Math.cos(0.38), tiltSin = Math.sin(0.38);
-  var tau = Math.PI * 2;
+  var tau = Math.PI * 2, LEVELS = 6, buckets = [];
+  for (var n = 0; n < 2 * LEVELS; n++) buckets.push([]);
 
   function resize() {
     var bounds = canvas.getBoundingClientRect();
@@ -218,18 +219,25 @@ function createTechGlobe(canvas, scene) {
     g.fill();
     g.fillStyle = landColor;
 
+    // Dots of the same kind and depth go into one path: a dozen fills per frame instead of a thousand.
+    for (var b = 0; b < 2 * LEVELS; b++) buckets[b].length = 0;
     for (var k = 0; k < pts.length; k++) {
       var p = pts[k];
-      var X = p[0] * c + p[2] * s;
       var Z = -p[0] * s + p[2] * c;
-      var Y = p[1] * tiltCos - Z * tiltSin;
       var depthZ = p[1] * tiltSin + Z * tiltCos;
       if (depthZ < -0.15) continue;
-      var depth = (depthZ + 0.15) / 1.15;
-      var dotRadius = (p[3] ? 1.5 : 0.9) * (0.6 + 0.5 * depth) * dotScale;
-      g.globalAlpha = (p[3] ? 0.95 : 0.2) * (0.25 + 0.75 * depth);
+      var level = Math.min(LEVELS - 1, Math.floor((depthZ + 0.15) / 1.15 * LEVELS));
+      buckets[level + (p[3] ? LEVELS : 0)].push(cx + (p[0] * c + p[2] * s) * R, cy - (p[1] * tiltCos - Z * tiltSin) * R);
+    }
+    for (b = 0; b < 2 * LEVELS; b++) {
+      var land = b >= LEVELS, depth = (b % LEVELS + 0.5) / LEVELS, dots = buckets[b];
+      var dotRadius = (land ? 1.5 : 0.9) * (0.6 + 0.5 * depth) * dotScale;
+      g.globalAlpha = (land ? 0.95 : 0.2) * (0.25 + 0.75 * depth);
       g.beginPath();
-      g.arc(cx + X * R, cy - Y * R, dotRadius, 0, tau);
+      for (k = 0; k < dots.length; k += 2) {
+        g.moveTo(dots[k] + dotRadius, dots[k + 1]);
+        g.arc(dots[k], dots[k + 1], dotRadius, 0, tau);
+      }
       g.fill();
     }
     g.globalAlpha = 1;
@@ -239,254 +247,238 @@ function createTechGlobe(canvas, scene) {
   return { resize: resize, draw: draw };
 }
 
-  // ---- Technology orbit: two counter-rotating rings, 6–10 plates ---------------------
+  // ---- Technology orbit: three rings of brand plates around the planet --------------------
+  // Each ring has its own position and inertia. A sideways drag turns the ring under the finger,
+  // moving the finger up or down during that drag tilts the whole scene; on release it settles back.
   doc.querySelectorAll("[data-tech-orbit]").forEach(function (scene) {
     var items = Array.prototype.slice.call(scene.querySelector("[data-tech-list]").children);
     var status = scene.querySelector("[data-tech-status]");
-    var lanes = [items.filter(function (_, i) { return i % 2 === 0; }), items.filter(function (_, i) { return i % 2 === 1; })];
     var globe = createTechGlobe(scene.querySelector("[data-tech-globe]"), scene);
+    var paths = Array.prototype.slice.call(scene.querySelectorAll(".tech-ring"));
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var TAU = Math.PI * 2, capacity = 4, cursor = -1, rotation = 0.6;
-    var width = 0, height = 0, radiusX = 100, radiusY = 42, rowOffset = 55;
-    var raf = 0, last = 0, lastGlobe = 0, velocity = 0, target = null;
-    var visible = false, hovering = false, keyboardFocus = false, pointerInput = false;
-    var paused = false, pointer = null, ignoreClickUntil = 0, resumeAt = 0, resumeTimer = 0;
-    var tilt = -0.12, ct = Math.cos(tilt), st = Math.sin(tilt);
+    var TAU = Math.PI * 2, SPEED = 0.00026, COUNT = paths.length / 2;
+    var capacity = 4, rotation = 0.6, pitch = 0, drawnPitch = null;
+    var width = 0, height = 0, radiusX = 100, radiusY = 30, rowGap = 100;
+    var raf = 0, last = 0, lastGlobe = 0, resumeAt = 0, resumeTimer = 0, ignoreClickUntil = 0;
+    var visible = false, hovering = false, keyboardFocus = false, pointerInput = false, paused = false, pointer = null;
+    var roll = -0.1, cr = Math.cos(roll), sr = Math.sin(roll);
+    var rings = [];
+    for (var r = 0; r < COUNT; r++) {
+      rings.push({
+        items: items.filter(function (_, i) { return i % COUNT === r; }),
+        cursor: (r % 2 ? 0 : 0.5) - 2, velocity: 0, target: null, dir: r % 2 ? -1 : 1
+      });
+    }
 
     function mod(n, length) { return ((n % length) + length) % length; }
+    function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
     function clock() { return performance.now(); }
     function limited() { return reduced.matches || root.hasAttribute("data-a11y-still"); }
-    function laneDirection(row) { return row === 0 ? 1 : -1; }
-    function laneCursor(row) { return cursor * laneDirection(row) + (row === 0 ? 0 : -2); }
-    function cursorFor(row, phase) { return (phase - (row === 0 ? 0 : -2)) * laneDirection(row); }
+    function stop() { rings.forEach(function (ring) { ring.velocity = 0; ring.target = null; }); }
     function position(angle, row) {
-      var z = Math.sin(angle), depth = (z + 1) / 2, perspective = 0.92 + 0.08 * depth;
-      var x = radiusX * Math.cos(angle) * perspective, y = radiusY * z * perspective;
-      return { x: x * ct - y * st, y: x * st + y * ct + (row === 0 ? -rowOffset : rowOffset), z: z, depth: depth };
+      var z = Math.sin(angle), k = 0.94 + 0.06 * z;
+      var x = radiusX * Math.cos(angle) * k, y = radiusY * (1 + pitch * 0.75) * z * k;
+      return { x: x * cr - y * sr, y: x * sr + y * cr + (row - (COUNT - 1) / 2) * rowGap * (1 - Math.abs(pitch) * 0.12), z: z };
     }
-    function setCursor(next) {
-      rotation += (next - cursor) * TAU / capacity * 0.45;
-      cursor = next;
+    function move(ring, delta) {
+      ring.cursor += delta;
+      rotation -= delta * ring.dir * 0.12;
     }
+    function frontItem(ring) { return ring.items[mod(Math.round(ring.cursor + capacity / 2), ring.items.length)]; }
     function announce() {
-      var names = lanes.map(function (lane, row) {
-        var front = lane[mod(Math.round(laneCursor(row) + capacity / 2 - 1), lane.length)].querySelector("button");
+      status.textContent = rings.map(function (ring) {
+        var front = frontItem(ring).firstElementChild;
         return front.getAttribute("data-tech-name") + ". " + front.getAttribute("data-tech-description");
+      }).join(" · ");
+    }
+    function drawRings() {
+      if (drawnPitch === pitch) return;
+      drawnPitch = pitch;
+      paths.forEach(function (svg) {
+        var row = Number(svg.getAttribute("data-tech-ring")), start = svg.classList.contains("tech-ring-front") ? 0 : -Math.PI, d = "";
+        for (var i = 0; i <= 48; i++) {
+          var p = position(start + Math.PI * i / 48, row);
+          d += (i ? "L" : "M") + (width / 2 + p.x).toFixed(1) + " " + (height / 2 + p.y).toFixed(1);
+        }
+        svg.firstElementChild.setAttribute("d", d);
       });
-      status.textContent = names.join(" · ");
     }
     function render(forceGlobe, now) {
-      var active = [], poses = [];
-      lanes.forEach(function (lane, row) {
-        var phase = laneCursor(row), first = Math.floor(phase);
-        for (var j = 0; j < capacity; j++) {
-          var virtual = first + j, item = lane[mod(virtual, lane.length)];
-          var progress = virtual - phase + 1;
+      rings.forEach(function (ring, row) {
+        var first = Math.floor(ring.cursor), shown = [];
+        for (var j = 0; j <= capacity; j++) {
+          var virtual = first + j, progress = virtual - ring.cursor;
+          if (progress < 0 || progress > capacity) continue;
+          var item = ring.items[mod(virtual, ring.items.length)];
           var p = position(-Math.PI / 2 + progress * TAU / capacity, row);
-          // Replace only at the back seam; both rings keep their own stable pool.
-          var seam = Math.min(progress, capacity - progress);
-          var fade = Math.max(0, Math.min(1, (seam - 0.05) / 0.55));
-          fade = fade * fade * (3 - 2 * fade);
-          active.push(item);
-          poses.push({ item: item, virtual: virtual, row: row, p: p, alpha: fade * (0.62 + 0.38 * Math.min(1, p.depth * 2)) });
+          // A plate is replaced by the next one only at the far point of the ring, behind the planet.
+          var fade = clamp((Math.min(progress, capacity - progress) - 0.04) / 0.4, 0, 1);
+          shown.push(item);
+          item._orbit = { row: row, virtual: virtual };
+          item.style.transform = "translate(-50%,-50%) translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0) scale(" + (p.z > 0 ? 0.88 + 0.12 * p.z : 0.88 + 0.24 * p.z).toFixed(4) + ")";
+          item.style.opacity = (fade * (p.z < 0 ? 1 + p.z * 0.78 : 1)).toFixed(3);
+          // 10–40: behind the planet and the lines; 60–99: in front of both, so a line never crosses a plate.
+          item.style.zIndex = String(p.z < -0.45 ? Math.round(40 + p.z * 30) : Math.round(75 + p.z * 24));
+          item.style.pointerEvents = fade < 0.3 ? "none" : "auto";
+          item.setAttribute("aria-hidden", fade < 0.1 ? "true" : "false");
+          item.toggleAttribute("data-front", p.z > 0.86);
+          item.hidden = false;
         }
+        ring.items.forEach(function (item) { if (shown.indexOf(item) < 0 && !item.hidden) item.hidden = true; });
       });
-      // Hide departing nodes before exposing replacements: no clones and no transient 11th logo.
-      items.forEach(function (item) {
-        if (active.indexOf(item) < 0) item.hidden = true;
-      });
-      poses.forEach(function (pose) {
-        var item = pose.item, p = pose.p;
-        item._orbitVirtual = pose.virtual;
-        item._orbitRow = pose.row;
-        item.style.left = "50%";
-        item.style.top = "50%";
-        item.style.transform = "translate(-50%,-50%) translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0) scale(" + (0.79 + p.depth * 0.23).toFixed(4) + ")";
-        item.style.opacity = pose.alpha.toFixed(3);
-        item.style.zIndex = String(Math.round(100 + p.z * 45));
-        item.style.pointerEvents = pose.alpha < 0.12 ? "none" : "auto";
-        item.setAttribute("aria-hidden", pose.alpha < 0.05 ? "true" : "false");
-        item.toggleAttribute("data-front", p.z > 0.7);
-        item.hidden = false;
-      });
-      if (forceGlobe || !lastGlobe || now - lastGlobe >= 32) {
-        globe.draw(rotation);
-        lastGlobe = now || clock();
-      }
+      drawRings();
+      if (forceGlobe || now - lastGlobe >= 32) { globe.draw(rotation); lastGlobe = now; }
     }
-    function ringPath(start, row) {
-      var path = "";
-      for (var i = 0; i <= 64; i++) {
-        var p = position(start + Math.PI * i / 64, row);
-        path += (i ? "L" : "M") + (width / 2 + p.x).toFixed(2) + " " + (height / 2 + p.y).toFixed(2);
-      }
-      return path;
+    function busy() {
+      return Math.abs(pitch) > 0.002 || rings.some(function (ring) { return ring.target !== null || Math.abs(ring.velocity) > 0.00002; });
     }
-    function canRun(now) {
-      if (!visible || doc.hidden || pointer) return false;
-      if (target !== null) return true;
-      if (limited()) return false;
-      return Math.abs(velocity) > 0.00002 || (!paused && !hovering && !keyboardFocus && now >= resumeAt);
-    }
+    function idle(now) { return !limited() && !paused && !hovering && !keyboardFocus && now >= resumeAt; }
+    function canRun(now) { return visible && !doc.hidden && !pointer && (busy() || idle(now)); }
     function update() {
       if (canRun(clock())) {
         if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
-      } else if (raf) {
-        cancelAnimationFrame(raf); raf = 0; last = 0;
-      }
+      } else if (raf) { cancelAnimationFrame(raf); raf = 0; }
     }
     function frame(now) {
       raf = 0;
-      if (!canRun(now)) { last = 0; return; }
+      if (!canRun(now)) return;
       if (!last) last = now - 16;
-      var elapsed = now - last;
       // Do not double the work on 120 Hz phones. The planet itself is drawn at ~30 fps.
-      if (elapsed < 15) { raf = requestAnimationFrame(frame); return; }
-      var dt = Math.min(40, elapsed); last = now;
-      if (target !== null) {
-        var distance = target - cursor;
-        if (limited() || Math.abs(distance) < 0.003) { setCursor(target); target = null; announce(); }
-        else setCursor(cursor + distance * (1 - Math.exp(-dt / 110)));
-      } else if (Math.abs(velocity) > 0.00002) {
-        setCursor(cursor + velocity * dt);
-        velocity *= Math.exp(-dt / 320);
-      } else {
-        velocity = 0;
-        setCursor(cursor + dt * 0.00038);
-      }
+      if (now - last < 12) { raf = requestAnimationFrame(frame); return; }
+      var dt = Math.min(40, now - last), auto = idle(now);
+      last = now;
+      rings.forEach(function (ring) {
+        if (ring.target !== null) {
+          var distance = ring.target - ring.cursor;
+          if (limited() || Math.abs(distance) < 0.003) { move(ring, distance); ring.target = null; announce(); }
+          else move(ring, distance * (1 - Math.exp(-dt / 120)));
+        } else if (Math.abs(ring.velocity) > 0.00002) {
+          move(ring, ring.velocity * dt);
+          ring.velocity *= Math.exp(-dt / 520);
+        } else {
+          ring.velocity = 0;
+          if (auto) move(ring, dt * SPEED * ring.dir);
+        }
+      });
+      pitch = Math.abs(pitch) > 0.002 && !limited() ? pitch * Math.exp(-dt / 420) : 0;
       render(false, now);
-      if (canRun(now)) raf = requestAnimationFrame(frame);
-      else last = 0;
+      raf = requestAnimationFrame(frame);
     }
     function hold(ms) {
       resumeAt = clock() + ms;
       clearTimeout(resumeTimer);
       resumeTimer = setTimeout(update, ms + 20);
     }
-    function go(next) {
-      velocity = 0;
+    function go(ring, cursor) {
+      ring.velocity = 0;
       hold(3200);
-      if (limited()) { target = null; setCursor(next); render(true, clock()); announce(); }
-      else target = next;
+      if (limited()) { ring.target = null; move(ring, cursor - ring.cursor); render(true, clock()); announce(); }
+      else ring.target = cursor;
       update();
     }
     function measure() {
       var rect = scene.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       width = rect.width; height = rect.height;
-      var nextCapacity = Math.min(lanes[0].length, lanes[1].length, width < 310 ? 3 : width < 550 ? 4 : 5);
-      if (nextCapacity !== capacity) {
-        var front = cursor + capacity / 2 - 1;
-        cursor = front - nextCapacity / 2 + 1;
-        capacity = nextCapacity;
-        target = null; velocity = 0;
+      var next = width < 310 ? 3 : width < 560 ? 4 : width < 760 ? 5 : 6;
+      if (next !== capacity) {
+        rings.forEach(function (ring) { ring.cursor += (capacity - next) / 2; ring.target = null; ring.velocity = 0; });
+        capacity = next;
       }
-      var cardWidth = width < 420 ? 84 : width < 550 ? 94 : 104;
-      var cardHeight = width < 420 ? 54 : 62;
-      scene.style.setProperty("--tech-card-w", cardWidth + "px");
-      scene.style.setProperty("--tech-card-h", cardHeight + "px");
-      scene.style.setProperty("--planet-size", Math.min(225, Math.max(142, width * 0.41)) + "px");
-      radiusX = Math.max(50, (width - cardWidth * 1.02) / 2 - 11);
-      rowOffset = width < 420 ? 44 : 55;
-      radiusY = Math.min(58, Math.max(31, width * 0.11));
-      // Account for the separation of the two tracks and keep complete cards inside the scene.
-      var roomY = Math.max(25, height / 2 - rowOffset - cardHeight * 0.51 - 8);
-      var sideLift = radiusX * Math.abs(st);
-      radiusY = Math.min(radiusY, Math.sqrt(Math.max(625, roomY * roomY - sideLift * sideLift)) / ct);
-      scene.querySelectorAll(".tech-ring").forEach(function (ring) {
-        ring.setAttribute("viewBox", "0 0 " + width + " " + height);
-        var row = Number(ring.getAttribute("data-tech-ring")) || 0;
-        var d = ringPath(ring.classList.contains("tech-ring-front") ? 0 : -Math.PI, row);
-        ring.querySelectorAll("path").forEach(function (path) { path.setAttribute("d", d); });
-      });
+      var card = items.filter(function (item) { return !item.hidden; })[0];
+      var cardWidth = card.offsetWidth, cardHeight = card.offsetHeight;
+      radiusX = Math.max(50, (width - cardWidth) / 2 - 8);
+      rowGap = cardHeight * 1.42;
+      radiusY = Math.max(12, height / 2 - rowGap - cardHeight / 2 - radiusX * Math.abs(sr) * 0.35 - 6);
+      paths.forEach(function (svg) { svg.setAttribute("viewBox", "0 0 " + width + " " + height); });
+      drawnPitch = null;
       globe.resize();
       render(true, clock());
       scene.setAttribute("data-ready", "");
       update();
     }
+    items.forEach(function (item) { item.style.left = item.style.top = "50%"; });
     scene.addEventListener("click", function (event) {
       if (clock() < ignoreClickUntil) { event.preventDefault(); return; }
       var button = event.target.closest("[data-tech-name]");
-      if (!button || !scene.contains(button)) return;
-      var item = button.parentElement;
+      if (!button || !button.parentElement._orbit) return;
+      var at = button.parentElement._orbit;
       scene.focus({ preventScroll: true });
-      go(cursorFor(item._orbitRow, item._orbitVirtual + 1 - capacity / 2));
+      go(rings[at.row], at.virtual - capacity / 2);
     });
     scene.addEventListener("keydown", function (event) {
-      var front = Math.round(cursor + capacity / 2 - 1), next = null;
       pointerInput = false; keyboardFocus = true;
-      if (event.key === "ArrowRight") next = front + 1;
-      else if (event.key === "ArrowLeft") next = front - 1;
-      else if (event.key === "Home" || event.key === "End") {
-        var wanted = event.key === "Home" ? 0 : lanes[0].length - 1;
-        next = front + mod(wanted - front + Math.floor(lanes[0].length / 2), lanes[0].length) - Math.floor(lanes[0].length / 2);
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        var step = event.key === "ArrowRight" ? 1 : -1;
+        rings.forEach(function (ring) {
+          var from = ring.target === null ? ring.cursor : ring.target;
+          go(ring, Math.round(from + capacity / 2) + step * ring.dir - capacity / 2);
+        });
       } else if (event.key === " " || event.key === "Spacebar") {
         event.preventDefault();
-        paused = !paused; velocity = 0; target = null;
-        // An explicit resume may run while the region retains keyboard focus.
-        keyboardFocus = paused;
+        paused = !paused; stop();
+        keyboardFocus = paused; // an explicit resume may run while the region keeps the focus
         resumeAt = 0;
         status.textContent = paused ? "Rotation paused." : "Rotation resumed.";
-        update(); return;
-      } else return;
-      event.preventDefault();
-      go(next + 1 - capacity / 2);
+        update();
+      }
     });
     scene.addEventListener("pointerdown", function (event) {
       if (pointer || event.isPrimary === false || event.button !== 0) return;
-      pointerInput = true; keyboardFocus = false; velocity = 0; target = null;
-      var card = event.target.closest("[data-tech-name]");
-      var rect = scene.getBoundingClientRect();
-      var row = card && Number.isInteger(card.parentElement._orbitRow) ? card.parentElement._orbitRow : (event.clientY - rect.top < height / 2 ? 0 : 1);
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastTime: clock(), locked: false, row: row };
+      pointerInput = true; keyboardFocus = false; stop();
+      var card = event.target.closest("li"), rect = scene.getBoundingClientRect();
+      var row = card && card._orbit ? card._orbit.row : clamp(Math.floor((event.clientY - rect.top) / rect.height * COUNT), 0, COUNT - 1);
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastTime: clock(), pitch: pitch, locked: false, ring: rings[row] };
       update();
     }, { passive: true });
     scene.addEventListener("pointermove", function (event) {
       if (!pointer || event.pointerId !== pointer.id) return;
       var dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
       if (!pointer.locked) {
-        if (Math.abs(dy) > 6 && Math.abs(dy) > Math.abs(dx) * 1.15) { finishPointer(false); return; }
-        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy) * 1.15) return;
+        // With a finger a vertical move belongs to the page scroll; with a mouse any direction turns the scene.
+        if (event.pointerType !== "mouse" && Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx) * 1.3) { finishPointer(false); return; }
+        if (Math.abs(dx) < 5 && (event.pointerType !== "mouse" || Math.abs(dy) < 5)) return;
         pointer.locked = true;
         scene.classList.add("is-dragging");
         try { scene.setPointerCapture(pointer.id); } catch (e) { finishPointer(false); return; }
         scene.focus({ preventScroll: true });
       }
       if (event.cancelable) event.preventDefault();
-      var now = clock(), dt = Math.max(8, now - pointer.lastTime);
-      var move = laneDirection(pointer.row) * (event.clientX - pointer.lastX) / (radiusX * TAU / capacity);
-      setCursor(cursor + move);
-      velocity = Math.max(-0.0045, Math.min(0.0045, velocity * 0.3 + move / dt * 0.7));
+      var now = clock(), dt = Math.max(8, now - pointer.lastTime), ring = pointer.ring;
+      // To the right on the near side of the ring = towards smaller angles.
+      var delta = (event.clientX - pointer.lastX) / (radiusX * TAU / capacity);
+      move(ring, delta);
+      ring.velocity = clamp(ring.velocity * 0.3 + delta / dt * 0.7, -0.006, 0.006);
+      if (!limited()) pitch = clamp(pointer.pitch + dy / 130, -1, 1);
       pointer.lastX = event.clientX; pointer.lastTime = now;
-      render(true, now);
+      render(false, now);
     }, { passive: false });
     function finishPointer(inertia) {
       if (!pointer) return;
-      var id = pointer.id, moved = pointer.locked;
-      if (!inertia || !moved || limited() || clock() - pointer.lastTime > 100) velocity = 0;
+      var p = pointer;
       pointer = null;
+      if (!inertia || !p.locked || limited() || clock() - p.lastTime > 100) p.ring.velocity = 0;
       scene.classList.remove("is-dragging");
-      if (moved) ignoreClickUntil = clock() + 350;
-      try { if (scene.hasPointerCapture(id)) scene.releasePointerCapture(id); } catch (e) { /* capture was released by the browser */ }
+      if (p.locked) ignoreClickUntil = clock() + 350;
+      try { if (scene.hasPointerCapture(p.id)) scene.releasePointerCapture(p.id); } catch (e) { /* the browser released it */ }
       hold(1900); update();
     }
     scene.addEventListener("pointerup", function (event) { if (pointer && event.pointerId === pointer.id) finishPointer(true); });
     scene.addEventListener("pointercancel", function (event) { if (pointer && event.pointerId === pointer.id) finishPointer(false); });
-    scene.addEventListener("lostpointercapture", function (event) { if (pointer && event.pointerId === pointer.id) finishPointer(false); });
+    // A touched plate holds the pointer first; when the scene takes it over, the plate's own "lost" event is not the end of the drag.
+    scene.addEventListener("lostpointercapture", function (event) { if (event.target === scene && pointer && event.pointerId === pointer.id) finishPointer(false); });
     scene.addEventListener("pointerleave", function () { if (pointer && !pointer.locked) finishPointer(false); });
     scene.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) { hovering = true; update(); } });
     scene.addEventListener("mouseleave", function () { hovering = false; update(); });
-    scene.addEventListener("focusin", function () { if (!pointerInput) { keyboardFocus = true; velocity = 0; update(); } });
+    scene.addEventListener("focusin", function () { if (!pointerInput) { keyboardFocus = true; stop(); update(); } });
     scene.addEventListener("focusout", function () {
       setTimeout(function () { if (!scene.contains(doc.activeElement)) { keyboardFocus = false; pointerInput = false; update(); } }, 0);
     });
-    doc.addEventListener("visibilitychange", function () {
-      if (doc.hidden) { finishPointer(false); velocity = 0; target = null; }
-      update();
-    });
-    window.addEventListener("blur", function () { finishPointer(false); velocity = 0; update(); });
+    doc.addEventListener("visibilitychange", function () { if (doc.hidden) { finishPointer(false); stop(); } update(); });
+    window.addEventListener("blur", function () { finishPointer(false); stop(); update(); });
     function motionSetting() {
-      if (limited()) { velocity = 0; target = null; }
+      if (limited()) { stop(); pitch = 0; }
       globe.resize(); render(true, clock()); update();
     }
     if (reduced.addEventListener) reduced.addEventListener("change", motionSetting);
@@ -496,7 +488,7 @@ function createTechGlobe(canvas, scene) {
     else window.addEventListener("resize", measure, { passive: true });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting;
-      if (!visible) { finishPointer(false); velocity = 0; target = null; }
+      if (!visible) { finishPointer(false); stop(); }
       update();
     }, { threshold: 0.08 }).observe(scene);
     else visible = true;

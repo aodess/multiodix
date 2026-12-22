@@ -1,10 +1,10 @@
 import type React from "react";
-import { TECH } from "@/content/tech-icons";
-import { TECH_COPY } from "@/content/tech-copy";
-import { TechLogo } from "./TechLogo";
+import { asset } from "@/lib/site";
+import { TECH, TECH_RINGS, TECH_SPRITE } from "@/content/tech-icons";
 
-/** Static HTML. The WorldTalk planet and its draggable orbit run in site.js. */
+/** Technology orbit on the home page: static HTML; the planet, the rings and dragging run in site.js (data-tech-orbit). */
 export function TechCarousel() {
+  const rings = Array.from({ length: TECH_RINGS }, (_, row) => row);
   return (
     <div
       className="tech-orbit"
@@ -17,38 +17,27 @@ export function TechCarousel() {
       lang="en"
       dir="ltr"
     >
-      <span className="tech-sr" id="tech-orbit-help">Two rings rotate in opposite directions. Drag either ring or use the left and right arrow keys to explore. Space pauses or resumes rotation.</span>
-      {[0, 1].map((row) => <svg key={row} className="tech-ring tech-ring-back" data-tech-ring={row} aria-hidden="true"><path className="tech-ring-glow" /><path className="tech-ring-line" /></svg>)}
+      <span className="tech-sr" id="tech-orbit-help">Three rings of technologies rotate around a planet. Drag any ring or use the left and right arrow keys to explore. Space pauses or resumes rotation.</span>
+      {rings.map((row) => <svg key={row} className="tech-ring tech-ring-back" data-tech-ring={row} aria-hidden="true"><path /></svg>)}
       <div className="tech-planet" aria-hidden="true"><canvas data-tech-globe /></div>
-      {[0, 1].map((row) => <svg key={row} className="tech-ring tech-ring-front" data-tech-ring={row} aria-hidden="true"><path className="tech-ring-glow" /><path className="tech-ring-line" /></svg>)}
+      {rings.map((row) => <svg key={row} className="tech-ring tech-ring-front" data-tech-ring={row} aria-hidden="true"><path /></svg>)}
       <ul className="techs" data-tech-list aria-label="Technology orbit">
         {TECH.map((item, index) => {
-          // Both rows have four plates in the static fallback. No duplicate DOM nodes.
-          const row = index % 2;
-          const laneIndex = Math.floor(index / 2);
-          const laneLength = Math.ceil((TECH.length - row) / 2);
-          const virtual = laneIndex >= laneLength - 1 ? laneIndex - laneLength : laneIndex;
-          const shown = virtual >= -1 && virtual <= 2;
-          const angle = -Math.PI / 2 + (virtual + 2) * Math.PI / 2;
-          const depth = (Math.sin(angle) + 1) / 2;
+          // Without scripts: the first four plates of every ring, standing still.
+          const row = index % TECH_RINGS;
+          const place = Math.floor(index / TECH_RINGS);
+          const angle = Math.PI / 4 + (place * Math.PI) / 2 + (row % 2) * (Math.PI / 4);
           return (
-            <li key={item.name} hidden={!shown} style={{
-              "--cd": item.color,
-              "--cl": item.light,
-              left: `${50 + 34 * Math.cos(angle)}%`,
-              top: `${50 + (row === 0 ? -17 : 17) + 14 * Math.sin(angle)}%`,
-              transform: `translate(-50%, -50%) scale(${0.79 + depth * 0.23})`,
+            <li key={item.id} hidden={place > 3} style={{
+              "--b": item.bg,
+              "--f": item.ink,
+              left: `${50 + 36 * Math.cos(angle)}%`,
+              top: `${50 + (row - 1) * 28 + 9 * Math.sin(angle)}%`,
+              transform: `translate(-50%, -50%) scale(${0.9 + 0.1 * Math.sin(angle)})`,
               zIndex: Math.round(100 + Math.sin(angle) * 45),
             } as React.CSSProperties}>
-              <button
-                className="tech-card"
-                type="button"
-                tabIndex={-1}
-                data-tech-name={item.name}
-                data-tech-description={TECH_COPY.descriptions[item.name]}
-                aria-label={`Bring ${item.name} to the front`}
-              >
-                <TechLogo item={item} />
+              <button className="tech-card" type="button" tabIndex={-1} data-tech-name={item.name} data-tech-description={item.about} aria-label={`Bring ${item.name} to the front`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href={`${asset(TECH_SPRITE)}#${item.id}`} /></svg>
                 <span className="tech-name">{item.name}</span>
               </button>
             </li>

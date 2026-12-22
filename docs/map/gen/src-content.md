@@ -1,5 +1,5 @@
 <!-- Сгенерировано tools/map/gen.mjs. Руками не править: запусти `node tools/map/gen.mjs`. -->
-# src/content — узлов: 5
+# src/content — узлов: 4
 
 Назад: [карта проекта](../../MAP.md). Найти один файл: `grep -A6 '^### <путь>' docs/map/gen/src-content.md`.
 
@@ -18,11 +18,6 @@ Landing pages and Telegram bots shown on the home page.
 - берёт из: lib/i18n.ts
 - **задевает (кто использует):** components/HomePage.tsx
 
-### src/content/tech-copy.ts · малый
-Подписи карточек технологий (английские на всех языках).
-- **задевает (кто использует):** components/TechCarousel.tsx, content/tech-icons.ts
-
 ### src/content/tech-icons.ts · малый
-Technologies and payment systems shown as small logo plates in the home hero (owner, 19.12.2026).
-- берёт из: content/tech-copy.ts
-- **задевает (кто использует):** components/TechCarousel.tsx, components/TechLogo.tsx
+Technologies on the home page orbit: names, brand colours and descriptions (English on every language, owner 22.12.2026).
+- **задевает (кто использует):** components/TechCarousel.tsx

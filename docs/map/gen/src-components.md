@@ -1,5 +1,5 @@
 <!-- Сгенерировано tools/map/gen.mjs. Руками не править: запусти `node tools/map/gen.mjs`. -->
-# src/components — узлов: 19
+# src/components — узлов: 18
 
 Назад: [карта проекта](../../MAP.md). Найти один файл: `grep -A6 '^### <путь>' docs/map/gen/src-components.md`.
 
@@ -77,14 +77,9 @@ Official App Store and Google Play badges.
 - **задевает (кто использует):** components/AppPage.tsx, components/HomePage.tsx
 
 ### src/components/TechCarousel.tsx · малый
-Static HTML. The WorldTalk planet and its draggable orbit run in site.js.
-- берёт из: components/TechLogo.tsx, content/tech-copy.ts, content/tech-icons.ts
+Technology orbit on the home page: static HTML; the planet, the rings and dragging run in site.js (data-tech-orbit).
+- берёт из: content/tech-icons.ts, lib/site.ts
 - **задевает (кто использует):** components/HomePage.tsx
-
-### src/components/TechLogo.tsx · малый
-Logo of one technology or payment system (24×24, coloured by the plate's --c).
-- берёт из: content/tech-icons.ts
-- **задевает (кто использует):** components/TechCarousel.tsx
 
 ### src/components/TesterPage.tsx · малый
 "Become a tester" for Android: three steps, each a link (Google group, the Play test, the download).
