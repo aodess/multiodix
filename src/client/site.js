@@ -239,14 +239,15 @@ function createTechGlobe(canvas, scene) {
   return { resize: resize, draw: draw };
 }
 
-  // ---- Technology orbit: WorldTalk planet, continuous depth, 5–10 plates ---------------------
+  // ---- Technology orbit: two counter-rotating rings, 6–10 plates ---------------------
   doc.querySelectorAll("[data-tech-orbit]").forEach(function (scene) {
     var items = Array.prototype.slice.call(scene.querySelector("[data-tech-list]").children);
     var status = scene.querySelector("[data-tech-status]");
+    var lanes = [items.filter(function (_, i) { return i % 2 === 0; }), items.filter(function (_, i) { return i % 2 === 1; })];
     var globe = createTechGlobe(scene.querySelector("[data-tech-globe]"), scene);
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    var TAU = Math.PI * 2, capacity = 6, cursor = -2, rotation = 0.6;
-    var width = 0, height = 0, radiusX = 100, radiusY = 58;
+    var TAU = Math.PI * 2, capacity = 4, cursor = -1, rotation = 0.6;
+    var width = 0, height = 0, radiusX = 100, radiusY = 42, rowOffset = 55;
     var raf = 0, last = 0, lastGlobe = 0, velocity = 0, target = null;
     var visible = false, hovering = false, keyboardFocus = false, pointerInput = false;
     var paused = false, pointer = null, ignoreClickUntil = 0, resumeAt = 0, resumeTimer = 0;
@@ -255,32 +256,41 @@ function createTechGlobe(canvas, scene) {
     function mod(n, length) { return ((n % length) + length) % length; }
     function clock() { return performance.now(); }
     function limited() { return reduced.matches || root.hasAttribute("data-a11y-still"); }
-    function position(angle) {
-      var z = Math.sin(angle), depth = (z + 1) / 2, perspective = 0.86 + 0.14 * depth;
+    function laneDirection(row) { return row === 0 ? 1 : -1; }
+    function laneCursor(row) { return cursor * laneDirection(row) + (row === 0 ? 0 : -2); }
+    function cursorFor(row, phase) { return (phase - (row === 0 ? 0 : -2)) * laneDirection(row); }
+    function position(angle, row) {
+      var z = Math.sin(angle), depth = (z + 1) / 2, perspective = 0.92 + 0.08 * depth;
       var x = radiusX * Math.cos(angle) * perspective, y = radiusY * z * perspective;
-      return { x: x * ct - y * st, y: x * st + y * ct, z: z, depth: depth };
+      return { x: x * ct - y * st, y: x * st + y * ct + (row === 0 ? -rowOffset : rowOffset), z: z, depth: depth };
     }
     function setCursor(next) {
       rotation += (next - cursor) * TAU / capacity * 0.45;
       cursor = next;
     }
     function announce() {
-      var front = items[mod(Math.round(cursor + capacity / 2 - 1), items.length)].querySelector("button");
-      status.textContent = front.getAttribute("data-tech-name") + ". " + front.getAttribute("data-tech-description");
+      var names = lanes.map(function (lane, row) {
+        var front = lane[mod(Math.round(laneCursor(row) + capacity / 2 - 1), lane.length)].querySelector("button");
+        return front.getAttribute("data-tech-name") + ". " + front.getAttribute("data-tech-description");
+      });
+      status.textContent = names.join(" · ");
     }
     function render(forceGlobe, now) {
-      var first = Math.floor(cursor), active = [], poses = [];
-      for (var j = 0; j < capacity; j++) {
-        var virtual = first + j, item = items[mod(virtual, items.length)];
-        var progress = virtual - cursor + 1;
-        var p = position(-Math.PI / 2 + progress * TAU / capacity);
-        // Swap a plate only at the far seam, where it is both faded and behind the planet.
-        var seam = Math.min(progress, capacity - progress);
-        var fade = Math.max(0, Math.min(1, (seam - 0.05) / 0.55));
-        fade = fade * fade * (3 - 2 * fade);
-        active.push(item);
-        poses.push({ item: item, virtual: virtual, p: p, alpha: fade * (0.45 + 0.55 * Math.min(1, p.depth * 2)) });
-      }
+      var active = [], poses = [];
+      lanes.forEach(function (lane, row) {
+        var phase = laneCursor(row), first = Math.floor(phase);
+        for (var j = 0; j < capacity; j++) {
+          var virtual = first + j, item = lane[mod(virtual, lane.length)];
+          var progress = virtual - phase + 1;
+          var p = position(-Math.PI / 2 + progress * TAU / capacity, row);
+          // Replace only at the back seam; both rings keep their own stable pool.
+          var seam = Math.min(progress, capacity - progress);
+          var fade = Math.max(0, Math.min(1, (seam - 0.05) / 0.55));
+          fade = fade * fade * (3 - 2 * fade);
+          active.push(item);
+          poses.push({ item: item, virtual: virtual, row: row, p: p, alpha: fade * (0.62 + 0.38 * Math.min(1, p.depth * 2)) });
+        }
+      });
       // Hide departing nodes before exposing replacements: no clones and no transient 11th logo.
       items.forEach(function (item) {
         if (active.indexOf(item) < 0) item.hidden = true;
@@ -288,9 +298,10 @@ function createTechGlobe(canvas, scene) {
       poses.forEach(function (pose) {
         var item = pose.item, p = pose.p;
         item._orbitVirtual = pose.virtual;
+        item._orbitRow = pose.row;
         item.style.left = "50%";
         item.style.top = "50%";
-        item.style.transform = "translate(-50%,-50%) translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0) scale(" + (0.72 + p.depth * 0.32).toFixed(4) + ")";
+        item.style.transform = "translate(-50%,-50%) translate3d(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px,0) scale(" + (0.79 + p.depth * 0.23).toFixed(4) + ")";
         item.style.opacity = pose.alpha.toFixed(3);
         item.style.zIndex = String(Math.round(100 + p.z * 45));
         item.style.pointerEvents = pose.alpha < 0.12 ? "none" : "auto";
@@ -303,10 +314,10 @@ function createTechGlobe(canvas, scene) {
         lastGlobe = now || clock();
       }
     }
-    function ringPath(start) {
+    function ringPath(start, row) {
       var path = "";
       for (var i = 0; i <= 64; i++) {
-        var p = position(start + Math.PI * i / 64);
+        var p = position(start + Math.PI * i / 64, row);
         path += (i ? "L" : "M") + (width / 2 + p.x).toFixed(2) + " " + (height / 2 + p.y).toFixed(2);
       }
       return path;
@@ -363,25 +374,29 @@ function createTechGlobe(canvas, scene) {
       var rect = scene.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       width = rect.width; height = rect.height;
-      var nextCapacity = Math.min(items.length, width < 320 ? 5 : width < 460 ? 6 : width < 740 ? 8 : 10);
+      var nextCapacity = Math.min(lanes[0].length, lanes[1].length, width < 310 ? 3 : width < 550 ? 4 : 5);
       if (nextCapacity !== capacity) {
         var front = cursor + capacity / 2 - 1;
         cursor = front - nextCapacity / 2 + 1;
         capacity = nextCapacity;
         target = null; velocity = 0;
       }
-      var cardWidth = width < 420 ? 92 : 104;
+      var cardWidth = width < 420 ? 84 : width < 550 ? 94 : 104;
+      var cardHeight = width < 420 ? 54 : 62;
       scene.style.setProperty("--tech-card-w", cardWidth + "px");
-      scene.style.setProperty("--planet-size", Math.min(220, Math.max(138, width * 0.43)) + "px");
-      radiusX = Math.max(50, (width - cardWidth * 1.04) / 2 - 8);
-      radiusY = Math.min(84, Math.max(52, width * 0.14 + 8));
-      // Keep complete plates inside short landscape scenes, including the ring's tilt.
-      var roomY = Math.max(32, height / 2 - 72 * 0.52 - 10);
+      scene.style.setProperty("--tech-card-h", cardHeight + "px");
+      scene.style.setProperty("--planet-size", Math.min(225, Math.max(142, width * 0.41)) + "px");
+      radiusX = Math.max(50, (width - cardWidth * 1.02) / 2 - 11);
+      rowOffset = width < 420 ? 44 : 55;
+      radiusY = Math.min(58, Math.max(31, width * 0.11));
+      // Account for the separation of the two tracks and keep complete cards inside the scene.
+      var roomY = Math.max(25, height / 2 - rowOffset - cardHeight * 0.51 - 8);
       var sideLift = radiusX * Math.abs(st);
-      radiusY = Math.min(radiusY, Math.sqrt(Math.max(900, roomY * roomY - sideLift * sideLift)) / ct);
+      radiusY = Math.min(radiusY, Math.sqrt(Math.max(625, roomY * roomY - sideLift * sideLift)) / ct);
       scene.querySelectorAll(".tech-ring").forEach(function (ring) {
         ring.setAttribute("viewBox", "0 0 " + width + " " + height);
-        var d = ringPath(ring.classList.contains("tech-ring-front") ? 0 : -Math.PI);
+        var row = Number(ring.getAttribute("data-tech-ring")) || 0;
+        var d = ringPath(ring.classList.contains("tech-ring-front") ? 0 : -Math.PI, row);
         ring.querySelectorAll("path").forEach(function (path) { path.setAttribute("d", d); });
       });
       globe.resize();
@@ -395,7 +410,7 @@ function createTechGlobe(canvas, scene) {
       if (!button || !scene.contains(button)) return;
       var item = button.parentElement;
       scene.focus({ preventScroll: true });
-      go(item._orbitVirtual + 1 - capacity / 2);
+      go(cursorFor(item._orbitRow, item._orbitVirtual + 1 - capacity / 2));
     });
     scene.addEventListener("keydown", function (event) {
       var front = Math.round(cursor + capacity / 2 - 1), next = null;
@@ -403,8 +418,8 @@ function createTechGlobe(canvas, scene) {
       if (event.key === "ArrowRight") next = front + 1;
       else if (event.key === "ArrowLeft") next = front - 1;
       else if (event.key === "Home" || event.key === "End") {
-        var wanted = event.key === "Home" ? 0 : items.length - 1;
-        next = front + mod(wanted - front + Math.floor(items.length / 2), items.length) - Math.floor(items.length / 2);
+        var wanted = event.key === "Home" ? 0 : lanes[0].length - 1;
+        next = front + mod(wanted - front + Math.floor(lanes[0].length / 2), lanes[0].length) - Math.floor(lanes[0].length / 2);
       } else if (event.key === " " || event.key === "Spacebar") {
         event.preventDefault();
         paused = !paused; velocity = 0; target = null;
@@ -420,7 +435,10 @@ function createTechGlobe(canvas, scene) {
     scene.addEventListener("pointerdown", function (event) {
       if (pointer || event.isPrimary === false || event.button !== 0) return;
       pointerInput = true; keyboardFocus = false; velocity = 0; target = null;
-      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastTime: clock(), locked: false };
+      var card = event.target.closest("[data-tech-name]");
+      var rect = scene.getBoundingClientRect();
+      var row = card && Number.isInteger(card.parentElement._orbitRow) ? card.parentElement._orbitRow : (event.clientY - rect.top < height / 2 ? 0 : 1);
+      pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, lastTime: clock(), locked: false, row: row };
       update();
     }, { passive: true });
     scene.addEventListener("pointermove", function (event) {
@@ -436,7 +454,7 @@ function createTechGlobe(canvas, scene) {
       }
       if (event.cancelable) event.preventDefault();
       var now = clock(), dt = Math.max(8, now - pointer.lastTime);
-      var move = (event.clientX - pointer.lastX) / (radiusX * TAU / capacity);
+      var move = laneDirection(pointer.row) * (event.clientX - pointer.lastX) / (radiusX * TAU / capacity);
       setCursor(cursor + move);
       velocity = Math.max(-0.0045, Math.min(0.0045, velocity * 0.3 + move / dt * 0.7));
       pointer.lastX = event.clientX; pointer.lastTime = now;

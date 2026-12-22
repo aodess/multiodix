@@ -42,15 +42,17 @@ export function HomePage({ locale }: { locale: Locale }) {
     <>
       <SiteHeader locale={locale} t={t} path="/" variant="home" />
       <main id="main">
-        <section className="hero hero--orbit">
+        <section className="hero">
+          {/* Original multilingual sky animation. */}
+          <canvas id="sky" aria-hidden="true" />
           <div className="wrap">
-            <div className="hero-copy">
-              <span className="kicker">{t("hero.kicker")}</span>
-              <h1 className="title grad">{t("hero.title")}</h1>
-              <p className="sub">{t("hero.lead")}</p>
-            </div>
-            <TechCarousel />
+            <span className="kicker">{t("hero.kicker")}</span>
+            <h1 className="title grad">{t("hero.title")}</h1>
+            <p className="sub">{t("hero.lead")}</p>
           </div>
+        </section>
+        <section className="tech-orbit-section">
+          <div className="wrap"><TechCarousel /></div>
         </section>
 
         <div className="sep sep-hero" aria-hidden="true"><span className="orb"><i /><b /></span></div>

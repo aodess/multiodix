@@ -17,24 +17,27 @@ export function TechCarousel() {
       lang="en"
       dir="ltr"
     >
-      <span className="tech-sr" id="tech-orbit-help">Drag to rotate. Use the left and right arrow keys to explore technologies. Space pauses or resumes rotation.</span>
-      <svg className="tech-ring tech-ring-back" aria-hidden="true"><path className="tech-ring-glow" /><path className="tech-ring-line" /></svg>
+      <span className="tech-sr" id="tech-orbit-help">Two rings rotate in opposite directions. Drag either ring or use the left and right arrow keys to explore. Space pauses or resumes rotation.</span>
+      {[0, 1].map((row) => <svg key={row} className="tech-ring tech-ring-back" data-tech-ring={row} aria-hidden="true"><path className="tech-ring-glow" /><path className="tech-ring-line" /></svg>)}
       <div className="tech-planet" aria-hidden="true"><canvas data-tech-globe /></div>
-      <svg className="tech-ring tech-ring-front" aria-hidden="true"><path className="tech-ring-glow" /><path className="tech-ring-line" /></svg>
+      {[0, 1].map((row) => <svg key={row} className="tech-ring tech-ring-front" data-tech-ring={row} aria-hidden="true"><path className="tech-ring-glow" /><path className="tech-ring-line" /></svg>)}
       <ul className="techs" data-tech-list aria-label="Technology orbit">
         {TECH.map((item, index) => {
-          // A bounded, already-positioned fallback before JS starts. Swift is in front.
-          const virtual = index >= TECH.length - 2 ? index - TECH.length : index;
-          const shown = virtual >= -2 && virtual <= 3;
-          const angle = -Math.PI / 2 + (virtual + 3) * Math.PI / 3;
+          // Both rows have four plates in the static fallback. No duplicate DOM nodes.
+          const row = index % 2;
+          const laneIndex = Math.floor(index / 2);
+          const laneLength = Math.ceil((TECH.length - row) / 2);
+          const virtual = laneIndex >= laneLength - 1 ? laneIndex - laneLength : laneIndex;
+          const shown = virtual >= -1 && virtual <= 2;
+          const angle = -Math.PI / 2 + (virtual + 2) * Math.PI / 2;
           const depth = (Math.sin(angle) + 1) / 2;
           return (
             <li key={item.name} hidden={!shown} style={{
               "--cd": item.color,
               "--cl": item.light,
               left: `${50 + 34 * Math.cos(angle)}%`,
-              top: `${50 + 26 * Math.sin(angle)}%`,
-              transform: `translate(-50%, -50%) scale(${0.72 + depth * 0.32})`,
+              top: `${50 + (row === 0 ? -17 : 17) + 14 * Math.sin(angle)}%`,
+              transform: `translate(-50%, -50%) scale(${0.79 + depth * 0.23})`,
               zIndex: Math.round(100 + Math.sin(angle) * 45),
             } as React.CSSProperties}>
               <button
