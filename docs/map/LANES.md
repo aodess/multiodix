@@ -11,7 +11,7 @@
 | Дорожка | Свои файлы (правит свободно) |
 |---|---|
 | **приложения** · `apps` | `src/content/apps.ts`, `src/content/store-status.json`, `src/components/AppPage.tsx`, `AppScreen.tsx`, `StoreBadges.tsx`, `TesterPage.tsx`, `FeatureIcon.tsx`, страницы приложений в `src/app/(en)/` и `src/app/[lang]/`, `public/img/*.webp|png` |
-| **главная** · `home` | `src/components/HomePage.tsx`, `TechCarousel.tsx`, `TechLogo.tsx`, `src/content/showcase.ts`, `tech-icons.ts`, `tech-copy.ts`, `public/img/landings/`, `public/img/bots/` |
+| **главная** · `home` | `src/components/HomePage.tsx`, `TechCarousel.tsx`, `src/content/showcase.ts`, `tech-icons.ts`, `public/img/tech.svg`, `public/img/landings/`, `public/img/bots/` |
 | **вид** · `look` | `src/app/globals.css`, `src/client/site.js`, `src/lib/themes.ts`, `src/lib/fonts.ts`, `scripts/build-fonts.py`, `public/fonts/`, `SiteTools.tsx`, `SiteHeader.tsx`, `SiteFooter.tsx`, `Logo.tsx`, `RootShell.tsx` |
 | **тексты** · `texts` | `src/locales/*.json`, `src/lib/locales.ts`, `src/lib/i18n.ts`, `src/lib/lang-detect.ts`, `LanguageSwitcher.tsx` |
 | **политики** · `legal` | `src/components/InfoPages.tsx`, `LegalPage.tsx`, `DocPage.tsx`, `src/content/legal/`, `src/content/official.tsx`, `scripts/fetch-legal.mjs` |
