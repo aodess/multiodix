@@ -1,0 +1,70 @@
+# multiodix.com — карта проекта (читать первой, вместо поиска по репозиторию)
+
+Сайт компании Multiodix: приложения, лендинги, Telegram-боты, услуги, политики. Next.js, статическая сборка, 24 языка.
+Репозиторий `aodess/multiodix` (открытый). Общий вход во все проекты («коридор»): `aodess/corridor` → `README.md`.
+
+## 0. Как идти по карте (экономия)
+1. Этот файл → раздел 3 «что меняю → куда идти» → **один** узел из `docs/map/gen/` → только нужные файлы.
+2. Перед правкой файла: `grep -A6 '^### <путь>' docs/map/gen/<узел>.md` — строка «задевает».
+3. Журнал `docs/JOURNAL.md` (48 КБ) целиком не читать: `grep -n '^- [0-9][0-9]\.[0-9][0-9]\.' docs/JOURNAL.md | head -8`, затем одна запись через `sed -n`. Новые записи — в начало.
+4. Не читать целиком: `src/locales/*` (24 файла по 280 строк), `src/content/legal/*`, `src/client/site.js` (800+ строк — только `grep`), `package-lock.json`.
+5. После добавления, удаления или переименования файлов кода: `node tools/map/gen.mjs` (проверка без записи: `--check`).
+
+## 1. Сейчас (срез 22.12.2026)
+- Ветка одна — `main`. **Любой push в `main` = выкладка на живой сайт** (GitHub Pages, около двух минут; кэш Cloudflare до 10 минут). Плюс ежедневная пересборка в 04:23 UTC.
+- Коммит только с документами — с пометкой `[skip ci]` в сообщении: выкладка не запускается.
+- Перед push с кодом: `npm run typecheck` и `npm run build` в `/tmp` (сборка должна дойти до строки `finish-build`). После выкладки — открыть страницу и посмотреть глазами.
+- Репозиторий открытый: секретов нет и быть не должно; имени владельца на сайте и в текстах нет.
+- Приложения на сайте: CHUYOU, WorldTalk, DZVIN, CHUYOU Ride, Dating Games, ZeHoze (на проверке Apple). Таблица статусов — в `CLAUDE.md`; сам статус «в магазине» сайт проверяет при сборке.
+
+## 2. Дерево → узлы
+| Папка | Что там | Узел карты |
+|---|---|---|
+| `src/app/` | страницы: `(en)/` — английские в корне, `[lang]/` — те же для 23 языков; `sitemap.ts`, `robots.ts`, `globals.css` | [gen/src-app.md](map/gen/src-app.md) |
+| `src/components/` | блоки страниц (собираются в HTML при сборке) | [gen/src-components.md](map/gen/src-components.md) |
+| `src/content/` | данные: приложения, лендинги и боты, тексты политик, официальный текст о данных Google | [gen/src-content.md](map/gen/src-content.md) |
+| `src/client/` | `site.js` — весь код, который работает в браузере | [gen/src-client.md](map/gen/src-client.md) |
+| `src/lib/` | языки, подстановка текстов, шрифты, метаданные, настройки сайта, темы | [gen/src-lib.md](map/gen/src-lib.md) |
+| `src/locales/` | тексты: один JSON на язык | — |
+| `scripts/` | шаги сборки: политики, статус магазинов, шрифты, доводка страниц | [gen/scripts.md](map/gen/scripts.md) |
+| `public/` | значки, картинки, шрифты, значки магазинов | — |
+| `docs/` | карта, журнал, поиск | [map/DOCS.md](map/DOCS.md) |
+
+## 3. Что меняю → куда идти
+| Задача | Файлы |
+|---|---|
+| Добавить приложение | `src/content/apps.ts` (тип `AppId`, запись в `APPS`, цвет в `GLOW`); пара страниц `src/app/(en)/<адрес>/page.tsx` и `src/app/[lang]/<адрес>/page.tsx` (образец — `zehoze`); ключи `<id>.tag, desc, h1, s1–s3, f1t…f4d` во всех 24 файлах `src/locales/`; значок `public/img/<id>.webp` и `.png` 256×256; фон экрана `.screen-<id>` в `src/app/globals.css`; строка в `APP_POLICIES` (`src/components/InfoPages.tsx`); строка в таблице `CLAUDE.md`; блок проекта в коридоре |
+| Лендинг или бот на главной | `src/content/showcase.ts`, картинка в `public/img/landings/` или `public/img/bots/`, ключи текста в 24 словарях |
+| Текст на сайте | найти ключ: `grep -n '<слово>' src/locales/ru.json`; править во всех языках: `grep -n '"<ключ>"' src/locales/*.json`. Новый ключ — сразу во все 24 файла, рядом с родственными |
+| Метки «в магазине / на проверке / скоро» | статус магазинов — сам: `scripts/store-status.mjs` → `src/content/store-status.json`; «на проверке» — флаг `review` в `apps.ts`; вид значков — `src/components/StoreBadges.tsx` |
+| Страница приложения | `src/components/AppPage.tsx`; экран телефона — `AppScreen.tsx`; значки «Что внутри» — `FeatureIcon.tsx`; раздел о данных Google — `src/content/official.tsx` (флаг `google` в `apps.ts`) |
+| Главная | `src/components/HomePage.tsx`; орбита технологий — `TechCarousel.tsx`, `src/content/tech-icons.ts`, `tech-copy.ts` |
+| Поведение в браузере: анимации, меню, карусели | только `src/client/site.js` (`grep -n '<data-атрибут или класс>' src/client/site.js`). Компоненты с `"use client"` не добавлять |
+| Цвета и темы | переменные тем в `src/app/globals.css`, список тем `src/lib/themes.ts`, панель доступности `src/components/SiteTools.tsx`. Новый цвет — переменной во все 6 тем |
+| Шрифты | `src/lib/fonts.ts`, `scripts/build-fonts.py`, `public/fonts/` |
+| Языки: новый язык, направление письма, автоопределение | `src/lib/locales.ts`, `src/locales/<код>.json`, `src/lib/fonts.ts` (`PRELOAD`), `src/lib/lang-detect.ts`, меню — `LanguageSwitcher.tsx` |
+| Политики, условия, поддержка | общая политика и доступность — `src/components/InfoPages.tsx`; политика приложения — `LegalPage.tsx`; простые страницы — `DocPage.tsx` + `src/content/legal/*.html`; что подтягивается само — `scripts/fetch-legal.mjs` |
+| Услуги и сроки | `src/components/ServicesPage.tsx`, ключи `sv.*` |
+| Тестировщики Android | `TESTER_PAGES` и `EXTERNAL_TESTER_PAGES` в `apps.ts`, `src/components/TesterPage.tsx`, страницы `<адрес>/testers/` |
+| Перенос аккаунта ZigZug | `src/components/ZigzugTransfer.tsx`, `src/content/zigzug-transfer.json`, `src/app/(en)/zigzug/` |
+| Поиск и индексация | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/lib/metadata.ts`, `scripts/finish-build.mjs`; правила и консоли — `docs/SEARCH.md` |
+| Шапка, подвал, контакты | `SiteHeader.tsx`, `SiteFooter.tsx`, `src/lib/site.ts` |
+| Скорость и сборка | `scripts/finish-build.mjs`, `next.config.ts`, `README.md` → «Speed rules» |
+
+Задачи нет в таблице — после работы добавить строку.
+
+## 4. Где что живёт снаружи
+- Выкладка: GitHub Pages из `main` (`.github/workflows/pages.yml`), перед ней Cloudflare (зона `multiodix.com`). Railway не используется.
+- Ключей и нейросетей у сайта нет. Настройки сборки: `SITE_URL`, `BASE_PATH` (не секреты).
+- Почта поддержки и Telegram — константы в `src/lib/site.ts`.
+
+## 5. Несколько агентов сразу → [map/LANES.md](map/LANES.md)
+## 6. Связи с другими проектами → [map/LINKS.md](map/LINKS.md)
+## 7. Правила, которые нельзя забыть (полный список — `CLAUDE.md`)
+- Ничего не убирать и не менять сверх задачи без слова владельца.
+- Всё, что добавляется для одного языка, добавляется для всех 24.
+- На сайте только компания Multiodix; метки «Production» и «Pre-production» — английские на всех языках.
+- Шрифты не должны прыгать, сайт не должен тормозить: браузерный код — только в `site.js`.
+- Запись о каждой работе — в начало `docs/JOURNAL.md`; в `CLAUDE.md` журнал не писать.
+- Срез «Сейчас» и таблицу приложений правит тот, кто добавил или изменил приложение.
+- Новый файл кода начинается строкой-комментарием «что он делает».
