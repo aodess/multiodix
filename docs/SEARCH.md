@@ -46,3 +46,12 @@
   на 18.12), по точному слову «multiodix» — первое место, но Google сам исправляет запрос на «multimix», имя ему незнакомо; в Search Console
   внешних ссылок — 0. Технических запретов нет. Сделано: иконка для поиска `favicon.ico` 48 px + `icon-192.png` (в выдаче был глобус), логотип
   организации — PNG; запрошен повторный обход `/` и `https://www.barbarashop.co.il/` (там ссылка «Сайт сделан Multiodix», которую Google ещё не учёл). Лечится упоминаниями имени и ссылками с других сайтов и профилей, не настройками.
+- 22–23.12.2026 (слово владельца 22.12 20:33: ставить ссылку и короткое описание везде, где есть свободный доступ). Сделано:
+  внизу 97 страниц сайта Media Clean — ссылка «Multiodix» (aodess/media-clean, шаблоны `build_i18n.py`, `build_blog.py`);
+  статьи о компании на Telegraph, токен на мосту `/data/telegraph_multiodix_token.txt`:
+  en https://telegra.ph/Multiodix-apps-websites-and-Telegram-bots-in-24-languages-12-22 ,
+  ru https://telegra.ph/Multiodix-prilozheniya-sajty-i-Telegram-boty-na-24-yazykah-12-22 , he — в том же аккаунте;
+  каталог Launching Next — заявка отправлена (почта support@multiodix.com), бесплатная очередь около 4 месяцев, платное ускорение 99 $ не бралось.
+  Не делали: комментарии и сообщения на чужих сайтах «под предлогом» — это спам (баны, риск для сайта в Google).
+  Дальше: каталоги с регистрацией (SaaSHub, Indie Hackers, Peerlist, Fazier, Uneed) — только после «да» владельца на создание аккаунтов.
+  Описания ботов в Telegram ведёт код ботов (`profile_sync.py` и др.), ссылка туда пока не добавлена.
