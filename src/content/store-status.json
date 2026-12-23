@@ -8,6 +8,7 @@
   },
   "play": {
     "com.aodess.datinggames": false,
-    "com.aodess.zehoze": false
+    "com.aodess.zehoze": false,
+    "com.aodess.zigzug": false
   }
 }

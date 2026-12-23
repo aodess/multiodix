@@ -297,10 +297,16 @@ export interface TesterSetup {
   playId: string;
   /** Join link of the Google group that is the closed test's tester list. Until it is set, the steps show with the buttons off. */
   group?: string;
+  /** The Play test is not open yet: only the group step works, the note says to wait. */
+  playPending?: boolean;
+  /** Extra lines in the site dictionary: what the tester gets, and the note shown while the Play test is pending. */
+  gift?: MessageKey;
+  wait?: MessageKey;
 }
 
 /** Tester pages on this site, by card id; the page lives at /<slug>/testers/ in every language. */
 export const TESTER_PAGES: Record<string, TesterSetup & { slug: string }> = {
+  zigzug: { slug: "zigzug", name: "ZigZug", icon: "/img/zigzug.webp", playId: "com.aodess.zigzug", group: "https://groups.google.com/g/zigzug-testers", playPending: true, gift: "zz.tstGift", wait: "zz.tstWait" },
   datinggames: { slug: "dating-games", name: "Dating Games", icon: "/img/dating.webp", playId: "com.aodess.datinggames", group: "https://groups.google.com/g/dating-games-testers" },
 };
 

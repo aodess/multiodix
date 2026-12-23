@@ -133,6 +133,8 @@
  "tst.title": "{app} para Android: seja testador",
  "tst.note": "No Android, {app} está em teste fechado no Google Play. Participar é grátis e leva um minuto. Abra o app algumas vezes durante duas semanas: assim você nos ajuda a lançá-lo no Google Play para todos.",
  "tst.soon": "As inscrições de testadores abrem nos próximos dias. Os botões vão funcionar aqui mesmo.",
+ "zz.tstGift": "Presente pela mudança: curtidas ilimitadas por um ano.",
+ "zz.tstWait": "A versão para Android está quase pronta. Entre agora no grupo de testadores — o bot do ZigZug avisa quando o teste abrir. Até lá, o ZigZug funciona no Telegram como sempre.",
  "tst.s1h": "Entre no grupo de testadores",
  "tst.s1p": "Uma página do Google vai abrir. Toque em “Participar do grupo”. Use a mesma conta Google do Google Play no seu celular.",
  "tst.s1b": "Entrar no grupo",

@@ -24,7 +24,8 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
           <img className="app-icon" src={asset(s.icon)} alt={s.name} width={84} height={84} />
           <p className="app-name">{s.name}</p>
           <h1 className="grad">{tx("tst.title")}</h1>
-          <p className="lead">{tx("tst.note")}</p>
+          {s.gift && <p className="lead tst-gift">🎁 {tx(s.gift)}</p>}
+          <p className="lead">{tx(s.playPending && s.wait ? s.wait : "tst.note")}</p>
           {!ready && <p className="tst-soon">{tx("tst.soon")}</p>}
         </div>
         <ol className="tst-steps">
@@ -33,7 +34,7 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
               <span className="tst-n" aria-hidden="true">{i + 1}</span>
               <h4>{tx(h)}</h4>
               <p>{tx(p)}</p>
-              {ready && href ? (
+              {ready && href && (i === 0 || !s.playPending) ? (
                 <a className="btn" href={href} target="_blank" rel="noopener">{tx(b)}</a>
               ) : (
                 <span className="btn ghost off" aria-disabled="true">{tx(b)}</span>

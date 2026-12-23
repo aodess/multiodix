@@ -133,6 +133,8 @@
  "tst.title": "Android için {app}: test kullanıcısı olun",
  "tst.note": "Android’de {app} şu an Google Play’de kapalı testte. Katılmak ücretsiz ve bir dakika sürer. İki hafta boyunca uygulamayı birkaç kez açın: böylece onu Google Play’de herkese sunmamıza yardım edersiniz.",
  "tst.soon": "Test kullanıcısı kaydı önümüzdeki günlerde açılacak. Düğmeler burada çalışmaya başlayacak.",
+ "zz.tstGift": "Geçiş hediyesi: bir yıl sınırsız beğeni.",
+ "zz.tstWait": "Android sürümü neredeyse hazır. Test grubuna şimdi katıl — test açıldığında ZigZug botu sana haber verecek. O zamana kadar ZigZug Telegram'da her zamanki gibi çalışıyor.",
  "tst.s1h": "Test grubuna katılın",
  "tst.s1p": "Bir Google sayfası açılır. “Gruba katıl” seçeneğine dokunun. Telefonunuzdaki Google Play'de kullandığınız Google hesabını kullanın.",
  "tst.s1b": "Gruba katıl",
