@@ -8,7 +8,7 @@ import { Logo } from "./Logo";
  * The header of every page: a planet's horizon with an orbit on it (owner's word 23.12.2026: no plain rectangle).
  * The planets are the sections of the home page, in page order. A comet flies along the orbit with the scroll and
  * reaches a planet exactly when its section comes up (src/client/site.js, "Orbit header"). Scrolling down folds the
- * upper row away, so only the orbit stays on the screen. Inner pages have a clearly visible arrow back.
+ * upper row away, so only the orbit stays on the screen. Inner pages have a small thin arrow back.
  */
 const PLANETS: { sec: string; label: MessageKey; look: string }[] = [
   { sec: "apps", label: "nav.apps", look: "violet" },
@@ -36,24 +36,25 @@ export function SiteHeader({ locale, t, path, variant = "page", back }: Props) {
   return (
     <header className={`top ${variant === "home" ? "is-home" : "is-page"}`} data-orbit>
       <div className="hz" aria-hidden="true">
-        <svg className="hz-sky" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0H100V68Q50 132 0 68Z" /></svg>
+        <span className="hz-sky" />
         <svg className="hz-line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 68Q50 132 100 68" /></svg>
         <span className="hz-trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 68Q50 132 100 68" /></svg></span>
       </div>
       <div className="wrap hrow">
-        {variant === "page" && (
-          <Link className="hback" href={to.href} aria-label={`${t("nav.back")}: ${to.label}`}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5" /></svg>
-            <span>{to.label}</span>
-          </Link>
-        )}
+        <div className="hside">
+          {variant === "page" && (
+            <Link className="hback" href={to.href} aria-label={`${t("nav.back")}: ${to.label}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12h-15M10 6.5 4.5 12l5.5 5.5" /></svg>
+              <span>{to.label}</span>
+            </Link>
+          )}
+          <a className="hbtn" href={localePath(locale, "/services/")} aria-current={path === "/services/" ? "page" : undefined}>{t("sv.nav")}</a>
+        </div>
         <Link className="brand" href={home} aria-label="Multiodix">
           <Logo live />
           <span>Multiodix</span>
         </Link>
-        <span className="hgap" />
-        <a className="hbtn" href={localePath(locale, "/services/")} aria-current={path === "/services/" ? "page" : undefined}>{t("sv.nav")}</a>
-        {path && <LanguageSwitcher locale={locale} path={path} label={t("lang.label")} />}
+        <div className="hside">{path && <LanguageSwitcher locale={locale} path={path} label={t("lang.label")} />}</div>
       </div>
       <nav className="orbit" aria-label="Multiodix">
         {PLANETS.map((p, i) => (

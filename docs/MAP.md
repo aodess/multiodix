@@ -52,6 +52,7 @@
 | Перенос аккаунта ZigZug | `src/components/ZigzugTransfer.tsx`, `src/content/zigzug-transfer.json`, `src/app/(en)/zigzug/` |
 | Поиск и индексация | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/lib/metadata.ts`, `scripts/finish-build.mjs`; правила и консоли — `docs/SEARCH.md` |
 | Шапка «орбита» (планеты-разделы, комета, стрелка назад) | разметка — `SiteHeader.tsx` (список планет `PLANETS`, куда ведёт стрелка — `back`); подписи `nav.*` в 24 словарях; вид — `globals.css` («header: a planet's horizon», высота — `--h-all`, `--h-row`); движение — `site.js` («Orbit header»). Шапка одна на всех страницах, в том числе в политиках и поддержке |
+| Картинка первого экрана (свет из-за шапки, слова на орбитах, искры к планетам) | `src/client/site.js` («Hero animation»): места слов — `SLOTS_PHONE`, `SLOTS_WIDE`, слова — `WORDS`, сколько держится слово — `WORD_SECONDS`; изгиб общий с шапкой — `EDGE`, `SAG` |
 | Шапка, подвал, контакты | `SiteHeader.tsx`, `SiteFooter.tsx`, `src/lib/site.ts` |
 | Скорость и сборка | `scripts/finish-build.mjs`, `next.config.ts`, `README.md` → «Speed rules» |
 

@@ -60,11 +60,13 @@
     window.addEventListener("scroll", function () {
       var y = window.scrollY, d = y - last;
       speed = Math.min(9, speed + Math.abs(d) * 0.04);
+      hdr.classList.toggle("thick", y > (home ? 150 : 24));
       if (y < 90) hdr.classList.remove("fold");
       else if (d > 6) hdr.classList.add("fold");
       else if (d < -6) hdr.classList.remove("fold");
       last = y; wake();
     }, { passive: true });
+    hdr.classList.toggle("thick", last > (home ? 150 : 24)); // a page opened in the middle
     window.addEventListener("resize", wake);
     window.addEventListener("load", wake);
     wake();
@@ -630,9 +632,10 @@ function createTechGlobe(canvas, scene) {
   });
 
   // ---- Hero animation ----------------------------------------------------------------------------
-  // "Hello" in many languages orbiting a glowing core, with translation pulses travelling from one
-  // word through the core to another. Runs only while the hero is on screen and the tab is visible;
-  // draws a single still frame when the visitor prefers reduced motion.
+  // One scene with the header (owner, 23.12.2026): a star rises from behind the header's horizon, the orbits below repeat
+  // its curve, and only a few greetings are visible at a time; they take turns until every language has been shown.
+  // A spark carries a word up to one of the header's planets and another word comes back down.
+  // Runs only while the hero is on screen and the tab is visible; one still frame with reduced motion.
   var cv = doc.getElementById("sky");
   var ctx = cv && cv.getContext && cv.getContext("2d");
   if (!ctx) return;
@@ -642,15 +645,14 @@ function createTechGlobe(canvas, scene) {
     "Merhaba", "Cześć", "Salut", "Ahoj", "Γειά", "你好", "こんにちは", "안녕하세요", "नमस्ते", "Halo",
     "Xin chào", "สวัสดี", "سلام", "Hej", "Szia", "Jambo"
   ];
-  // The three orbits: size relative to the scene radius, flattening, turn speed (rad/s), number of words.
-  var RINGS = [
-    { radius: 0.45, tilt: 0.42, speed: 0.085, count: 6 },
-    { radius: 0.72, tilt: 0.47, speed: -0.06, count: 9 },
-    { radius: 0.99, tilt: 0.52, speed: 0.045, count: 11 }
-  ];
+  // Places for the words: orbit number (0 is nearest to the header) and position along it. They never touch each other.
+  var SLOTS_PHONE = [[0, 0.17], [2, 0.3], [1, 0.8], [0, 0.6], [2, 0.7], [1, 0.42]];
+  var SLOTS_WIDE = [[0, 0.56], [2, 0.66], [1, 0.9], [1, 0.73], [2, 0.86], [0, 0.93]];
+  var WORD_SECONDS = 7.5; // how long one word stays, with a slow fade at both ends
+  var SAG = 0.32, EDGE = 0.68; // the header's curve, the same numbers as in SiteHeader.tsx
   var TAU = Math.PI * 2;
   var FRAME_MS = 1000 / 30; // the motion is slow: 30 frames a second look the same and cost half
-  var PULSE_SECONDS = 1.6;
+  var PULSE_SECONDS = 2.4;
   // System fonts only: Safari on iPhone keeps a copy of a web font for every size drawn on a canvas.
   var WORD_FONT = '-apple-system, system-ui, "Segoe UI", Roboto, "Noto Sans", sans-serif';
 
@@ -686,9 +688,7 @@ function createTechGlobe(canvas, scene) {
       key: light + "|" + word + "|" + star,
       light: light,
       word: "rgb(" + word + ")",
-      star: star,
-      ring: light ? "rgba(60,70,150,0.16)" : "rgba(140,160,255,0.10)",
-      pulse: light ? "15,157,132" : "69,227,200"
+      star: star
     };
   }
   var colors = skyColors();
@@ -714,7 +714,7 @@ function createTechGlobe(canvas, scene) {
   var t0 = performance.now();
 
   // Each frame copies the words from the atlas scaled and faded, so the browser shapes the text
-  // only once instead of 26 times per frame.
+  // only once instead of in every frame.
   function buildAtlas(px) {
     var font = "600 " + px + "px " + WORD_FONT;
     var probe = makeCanvas(1, 1).getContext("2d");
@@ -728,17 +728,9 @@ function createTechGlobe(canvas, scene) {
     g.fillStyle = colors.word;
     g.textAlign = "center";
     g.textBaseline = "middle";
-    words = [];
-    var i = 0;
-    RINGS.forEach(function (ring, r) {
-      for (var k = 0; k < ring.count && i < WORDS.length; k++, i++) {
-        g.fillText(WORDS[i], widths[i] / 2, rowH * i + rowH / 2);
-        words.push({
-          ring: r,
-          angle: (k / ring.count) * TAU + r * 0.9, // evenly spaced: words of one orbit never run into each other
-          sy: rowH * i * dpr, sw: widths[i] * dpr, sh: rowH * dpr
-        });
-      }
+    words = WORDS.map(function (w, i) {
+      g.fillText(w, widths[i] / 2, rowH * i + rowH / 2);
+      return { sy: rowH * i * dpr, sw: widths[i] * dpr, sh: rowH * dpr };
     });
     atlasPx = px;
     pulses = [];
@@ -756,28 +748,52 @@ function createTechGlobe(canvas, scene) {
     for (var n = Math.round((W * H) / 5200); n > 0; n--) {
       stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.2, phase: Math.random() * TAU });
     }
+    var bar = hdr ? hdr.offsetHeight : 96;
+    var room = (wide ? H * 0.8 : H * 0.5) - bar;
+    var tints = ["#a795ff", "#ffc46b", "#ff9cc6", "#5fe9d0", "#86b4ff", "#e9e6df"];
     scene = {
-      W: W, H: H, stars: stars,
-      cx: wide ? (rtl ? W * 0.27 : W * 0.73) : W * 0.5,
-      cy: wide ? H * 0.5 : H * 0.27,
-      R: wide ? Math.min(W * 0.27, H * 0.42) : Math.min(W * 0.44, H * 0.24)
+      W: W, H: H, stars: stars, bar: bar, wide: wide,
+      orbits: [room * 0.27, room * 0.54, room * 0.84],
+      slots: wide ? SLOTS_WIDE : SLOTS_PHONE,
+      sun: wide ? 0.74 : 0.5,
+      size: wide ? Math.min(W * 0.5, 720) : W * 1.02,
+      planets: hdr ? [].slice.call(hdr.querySelectorAll(".pl")).map(function (a, i) {
+        return { a: a, t: parseFloat(a.style.getPropertyValue("--t")), tint: tints[i] };
+      }) : []
     };
     var px = wide ? 22 : 20;
     if (px !== atlasPx) buildAtlas(px);
     if (reduce || !raf) draw(performance.now());
   }
 
-  function place(w, t) {
-    var ring = RINGS[w.ring];
-    var a = w.angle + ring.speed * t;
-    var rr = scene.R * ring.radius;
-    var z = Math.sin(a);
-    return { w: w, x: scene.cx + Math.cos(a) * rr, y: scene.cy + z * rr * ring.tilt, z: z };
+  // A point on the header's curve moved down by `d`; lower orbits bend a little more. Mirrored for right-to-left pages.
+  function curve(t, d) {
+    return { x: (rtl ? 1 - t : t) * scene.W, y: scene.bar * EDGE + d + (scene.bar * SAG + d * 0.22) * 4 * t * (1 - t) };
+  }
+  function arc(d) {
+    var a = curve(0, d), m = curve(0.5, d), b = curve(1, d);
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.quadraticCurveTo(scene.W / 2, 2 * m.y - a.y, b.x, b.y);
+  }
+
+  // The word that stands in slot `i` now. Slots start one after another, so two or three are fading while the rest stay.
+  function wordIn(i, t) {
+    var n = scene.slots.length, cycle = WORD_SECONDS * 1.5, at = t + (i / n) * cycle + 3;
+    var turn = Math.floor(at / cycle), k = (at - turn * cycle) / WORD_SECONDS;
+    if (k >= 1) return null;
+    var slot = scene.slots[i], pos = curve(slot[1] + (k - 0.5) * 0.05 * (slot[0] % 2 ? -1 : 1), scene.orbits[slot[0]]);
+    return { w: words[(turn * n + i) % words.length], x: pos.x, y: pos.y, depth: slot[0] / 2, a: Math.min(1, Math.sin(Math.PI * k) * 1.9) };
+  }
+
+  function bend(A, B, k) { // a soft path: the spark leaves the word sideways and comes to the planet from below
+    var cx = B.x, cy = A.y + (B.y - A.y) * 0.25, u = 1 - k;
+    return { x: u * u * A.x + 2 * u * k * cx + k * k * B.x, y: u * u * A.y + 2 * u * k * cy + k * k * B.y };
   }
 
   function draw(now) {
     if (!scene || !atlas) return;
-    var W = scene.W, H = scene.H, cx = scene.cx, cy = scene.cy, R = scene.R;
+    var W = scene.W, H = scene.H;
     var t = (now - t0) / 1000;
     ctx.clearRect(0, 0, W, H);
 
@@ -786,51 +802,62 @@ function createTechGlobe(canvas, scene) {
       ctx.globalAlpha = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.8 + s.phase));
       ctx.fillRect(s.x, s.y, s.r, s.r);
     });
-    ctx.globalAlpha = 1;
 
-    ctx.strokeStyle = colors.ring;
-    ctx.lineWidth = 1;
-    RINGS.forEach(function (ring) {
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, R * ring.radius, R * ring.radius * ring.tilt, 0, 0, TAU);
-      ctx.stroke();
+    // the star behind the horizon: its upper half shines through the glass of the header
+    var sun = curve(scene.sun, 0), size = scene.size * (1 + 0.03 * Math.sin(t * 1.1));
+    ctx.globalAlpha = 0.62;
+    ctx.drawImage(core, sun.x - size / 2, sun.y - size * 0.31, size, size * 0.62);
+    // each planet of the header casts a little light of its own colour down
+    if (!colors.light) scene.planets.forEach(function (p) {
+      var c = curve(p.t, 6), r = p.flash && t - p.flash < 0.9 ? 44 + 40 * (1 - (t - p.flash) / 0.9) : 44;
+      var g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r);
+      g.addColorStop(0, p.tint + "38"); g.addColorStop(1, p.tint + "00");
+      ctx.globalAlpha = 0.8; ctx.fillStyle = g; ctx.fillRect(c.x - r, c.y - r, r * 2, r * 2);
     });
 
-    var glow = R * 0.16 * (1 + 0.06 * Math.sin(t * 2)) * 6.4;
-    ctx.drawImage(core, cx - glow / 2, cy - glow / 2, glow, glow);
+    // orbits: brightest under the star, gone at the edges
+    scene.orbits.forEach(function (d, i) {
+      var g = ctx.createLinearGradient(sun.x - W * 0.62, 0, sun.x + W * 0.62, 0), c = colors.light ? "60,70,150" : "170,180,255";
+      g.addColorStop(0, "rgba(" + c + ",0)"); g.addColorStop(0.5, "rgba(" + c + "," + (0.34 - i * 0.08) + ")"); g.addColorStop(1, "rgba(" + c + ",0)");
+      ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.2;
+      arc(d); ctx.stroke();
+      if (reduce) return;
+      var m = curve((t * (0.022 - i * 0.004) + i * 0.37) % 1, d); // a small moon on each orbit
+      ctx.fillStyle = colors.star; ctx.globalAlpha = 0.75;
+      ctx.beginPath(); ctx.arc(m.x, m.y, 1.7 + i * 0.4, 0, TAU); ctx.fill();
+    });
 
-    if (!reduce && Math.random() < 0.07) {
-      var from = Math.floor(Math.random() * words.length);
-      var to = (from + 5 + Math.floor(Math.random() * 10)) % words.length;
-      pulses.push({ from: words[from], to: words[to], born: t });
+    var shown = scene.slots.map(function (_, i) { return wordIn(i, t); }).filter(Boolean);
+
+    if (!reduce && scene.planets.length && shown.length > 1 && (!pulses.length || t - pulses[pulses.length - 1].born > 2.8)) {
+      var from = shown.filter(function (s) { return s.a > 0.9; })[0];
+      if (from) pulses.push({ A: { x: from.x, y: from.y - 28 }, p: scene.planets[Math.floor(Math.random() * scene.planets.length)], born: t });
     }
     pulses = pulses.filter(function (p) { return t - p.born < PULSE_SECONDS; });
     pulses.forEach(function (p) {
-      var k = (t - p.born) / PULSE_SECONDS;
-      var A = place(p.from, t);
-      var B = place(p.to, t);
-      var x = k < 0.5 ? A.x + (cx - A.x) * k * 2 : cx + (B.x - cx) * (k - 0.5) * 2;
-      var y = k < 0.5 ? A.y + (cy - A.y) * k * 2 : cy + (B.y - cy) * (k - 0.5) * 2;
-      ctx.strokeStyle = "rgba(" + colors.pulse + "," + 0.28 * (1 - k) + ")";
-      ctx.beginPath();
-      ctx.moveTo(A.x, A.y);
-      ctx.lineTo(cx, cy);
-      ctx.lineTo(B.x, B.y);
-      ctx.stroke();
-      ctx.drawImage(spark, x - 10, y - 10, 20, 20);
+      var k = (t - p.born) / PULSE_SECONDS, B = curve(p.p.t, 4), fly = Math.min(1, k / 0.7), fade = k < 0.7 ? 1 : (1 - k) / 0.3;
+      fly = fly * fly * (3 - 2 * fly);
+      ctx.lineCap = "round"; ctx.strokeStyle = p.p.tint;
+      for (var i = 0; i < 16; i++) { // the tail
+        var k1 = fly - i * 0.022, k0 = k1 - 0.022;
+        if (k0 < 0) break;
+        var a = bend(p.A, B, k0), b = bend(p.A, B, k1);
+        ctx.globalAlpha = 0.75 * fade * (1 - i / 16); ctx.lineWidth = 2.4 * (1 - i / 16) + 0.3;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      if (fly < 1) { var q = bend(p.A, B, fly); ctx.globalAlpha = 1; ctx.drawImage(spark, q.x - 9, q.y - 9, 18, 18); }
+      else if (!p.hit) {
+        p.hit = true; p.p.flash = t; p.p.a.classList.add("hit");
+        setTimeout(function () { p.p.a.classList.remove("hit"); }, 850);
+      }
     });
 
-    // far words first, so the near ones are drawn over them
-    words.map(function (w) { return place(w, t); })
-      .sort(function (a, b) { return a.z - b.z; })
-      .forEach(function (p) {
-        var depth = (p.z + 1) / 2;
-        var scale = (0.55 + depth * 0.45) / dpr;
-        var w = p.w.sw * scale;
-        var h = p.w.sh * scale;
-        ctx.globalAlpha = 0.22 + depth * 0.7;
-        ctx.drawImage(atlas, 0, p.w.sy, p.w.sw, p.w.sh, p.x - w / 2, p.y - h / 2, w, h);
-      });
+    shown.forEach(function (p) {
+      var scale = (0.72 + p.depth * 0.28) / dpr, w = p.w.sw * scale, h = p.w.sh * scale;
+      var x = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, p.x));
+      ctx.globalAlpha = p.a * (0.62 + p.depth * 0.3);
+      ctx.drawImage(atlas, 0, p.w.sy, p.w.sw, p.w.sh, x - w / 2, p.y - h / 2 - 15, w, h);
+    });
     ctx.globalAlpha = 1;
   }
 
