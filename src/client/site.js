@@ -60,13 +60,13 @@
     window.addEventListener("scroll", function () {
       var y = window.scrollY, d = y - last;
       speed = Math.min(9, speed + Math.abs(d) * 0.04);
-      hdr.classList.toggle("thick", y > (home ? 150 : 24));
+      hdr.classList.toggle("over", y > 24);
       if (y < 90) hdr.classList.remove("fold");
       else if (d > 6) hdr.classList.add("fold");
       else if (d < -6) hdr.classList.remove("fold");
       last = y; wake();
     }, { passive: true });
-    hdr.classList.toggle("thick", last > (home ? 150 : 24)); // a page opened in the middle
+    hdr.classList.toggle("over", last > 24); // a page opened in the middle
     window.addEventListener("resize", wake);
     window.addEventListener("load", wake);
     wake();
@@ -632,9 +632,9 @@ function createTechGlobe(canvas, scene) {
   });
 
   // ---- Hero animation ----------------------------------------------------------------------------
-  // One scene with the header (owner, 23.12.2026): a star rises from behind the header's horizon, the orbits below repeat
-  // its curve, and only a few greetings are visible at a time; they take turns until every language has been shown.
-  // A spark carries a word up to one of the header's planets and another word comes back down.
+  // A glowing core with three orbits and a few greetings on them (owner, 23.12.2026: the core with its rings stays, but
+  // lower than the header's arc and with far fewer words). The words take turns until every language has been shown.
+  // A spark carries a word up to one of the planets on the header's arc, and that planet answers with a jump.
   // Runs only while the hero is on screen and the tab is visible; one still frame with reduced motion.
   var cv = doc.getElementById("sky");
   var ctx = cv && cv.getContext && cv.getContext("2d");
@@ -645,9 +645,14 @@ function createTechGlobe(canvas, scene) {
     "Merhaba", "Cześć", "Salut", "Ahoj", "Γειά", "你好", "こんにちは", "안녕하세요", "नमस्ते", "Halo",
     "Xin chào", "สวัสดี", "سلام", "Hej", "Szia", "Jambo"
   ];
-  // Places for the words: orbit number (0 is nearest to the header) and position along it. They never touch each other.
-  var SLOTS_PHONE = [[0, 0.17], [2, 0.3], [1, 0.8], [0, 0.6], [2, 0.7], [1, 0.42]];
-  var SLOTS_WIDE = [[0, 0.56], [2, 0.66], [1, 0.9], [1, 0.73], [2, 0.86], [0, 0.93]];
+  // The three orbits: size relative to the scene radius, flattening, turn speed (rad/s).
+  var RINGS = [
+    { radius: 0.45, tilt: 0.42, speed: 0.1 },
+    { radius: 0.72, tilt: 0.47, speed: -0.075 },
+    { radius: 0.99, tilt: 0.52, speed: 0.06 }
+  ];
+  // Places for the words: orbit and starting angle. Opposite sides of one orbit, so the words never touch.
+  var SLOTS = [[2, 0.5], [0, 1.2], [1, 2.6], [2, 2.6], [1, 5.6], [0, 4.3], [2, 4.7]];
   var WORD_SECONDS = 7.5; // how long one word stays, with a slow fade at both ends
   var SAG = 0.32, EDGE = 0.68; // the header's curve, the same numbers as in SiteHeader.tsx
   var TAU = Math.PI * 2;
@@ -688,7 +693,8 @@ function createTechGlobe(canvas, scene) {
       key: light + "|" + word + "|" + star,
       light: light,
       word: "rgb(" + word + ")",
-      star: star
+      star: star,
+      ring: light ? "rgba(60,70,150,0.2)" : "rgba(150,165,255,0.17)"
     };
   }
   var colors = skyColors();
@@ -749,14 +755,12 @@ function createTechGlobe(canvas, scene) {
       stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 + 0.2, phase: Math.random() * TAU });
     }
     var bar = hdr ? hdr.offsetHeight : 96;
-    var room = (wide ? H * 0.8 : H * 0.5) - bar;
     var tints = ["#a795ff", "#ffc46b", "#ff9cc6", "#5fe9d0", "#86b4ff", "#e9e6df"];
     scene = {
       W: W, H: H, stars: stars, bar: bar, wide: wide,
-      orbits: [room * 0.27, room * 0.54, room * 0.84],
-      slots: wide ? SLOTS_WIDE : SLOTS_PHONE,
-      sun: wide ? 0.74 : 0.5,
-      size: wide ? Math.min(W * 0.5, 720) : W * 1.02,
+      cx: wide ? (rtl ? W * 0.27 : W * 0.73) : W * 0.5,
+      cy: wide ? H * 0.53 : bar + (H * 0.5 - bar) * 0.52,
+      R: wide ? Math.min(W * 0.27, H * 0.42) : Math.min(W * 0.45, (H * 0.5 - bar) * 0.86),
       planets: hdr ? [].slice.call(hdr.querySelectorAll(".pl")).map(function (a, i) {
         return { a: a, t: parseFloat(a.style.getPropertyValue("--t")), tint: tints[i] };
       }) : []
@@ -766,24 +770,21 @@ function createTechGlobe(canvas, scene) {
     if (reduce || !raf) draw(performance.now());
   }
 
-  // A point on the header's curve moved down by `d`; lower orbits bend a little more. Mirrored for right-to-left pages.
+  // A point just under the header's arc, where a planet hangs. Mirrored for right-to-left pages.
   function curve(t, d) {
-    return { x: (rtl ? 1 - t : t) * scene.W, y: scene.bar * EDGE + d + (scene.bar * SAG + d * 0.22) * 4 * t * (1 - t) };
-  }
-  function arc(d) {
-    var a = curve(0, d), m = curve(0.5, d), b = curve(1, d);
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.quadraticCurveTo(scene.W / 2, 2 * m.y - a.y, b.x, b.y);
+    return { x: (rtl ? 1 - t : t) * scene.W, y: scene.bar * EDGE + d + scene.bar * SAG * 4 * t * (1 - t) };
   }
 
   // The word that stands in slot `i` now. Slots start one after another, so two or three are fading while the rest stay.
   function wordIn(i, t) {
-    var n = scene.slots.length, cycle = WORD_SECONDS * 1.5, at = t + (i / n) * cycle + 3;
+    var n = SLOTS.length, cycle = WORD_SECONDS * 1.35, at = t + (i / n) * cycle + 3;
     var turn = Math.floor(at / cycle), k = (at - turn * cycle) / WORD_SECONDS;
     if (k >= 1) return null;
-    var slot = scene.slots[i], pos = curve(slot[1] + (k - 0.5) * 0.05 * (slot[0] % 2 ? -1 : 1), scene.orbits[slot[0]]);
-    return { w: words[(turn * n + i) % words.length], x: pos.x, y: pos.y, depth: slot[0] / 2, a: Math.min(1, Math.sin(Math.PI * k) * 1.9) };
+    var ring = RINGS[SLOTS[i][0]], angle = SLOTS[i][1] + ring.speed * t, z = Math.sin(angle), rr = scene.R * ring.radius;
+    return {
+      w: words[(turn * n + i) % words.length], x: scene.cx + Math.cos(angle) * rr, y: scene.cy + z * rr * ring.tilt,
+      depth: (z + 1) / 2, a: Math.min(1, Math.sin(Math.PI * k) * 1.9)
+    };
   }
 
   function bend(A, B, k) { // a soft path: the spark leaves the word sideways and comes to the planet from below
@@ -803,10 +804,25 @@ function createTechGlobe(canvas, scene) {
       ctx.fillRect(s.x, s.y, s.r, s.r);
     });
 
-    // the star behind the horizon: its upper half shines through the glass of the header
-    var sun = curve(scene.sun, 0), size = scene.size * (1 + 0.03 * Math.sin(t * 1.1));
-    ctx.globalAlpha = 0.62;
-    ctx.drawImage(core, sun.x - size / 2, sun.y - size * 0.31, size, size * 0.62);
+    // orbits and the core
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = colors.ring;
+    ctx.lineWidth = 1;
+    RINGS.forEach(function (ring, i) {
+      ctx.beginPath();
+      ctx.ellipse(scene.cx, scene.cy, scene.R * ring.radius, scene.R * ring.radius * ring.tilt, 0, 0, TAU);
+      ctx.stroke();
+      if (reduce) return;
+      var a = t * ring.speed * 2.4 + i * 2.1, rr = scene.R * ring.radius; // a small moon on each orbit
+      ctx.fillStyle = colors.star;
+      ctx.globalAlpha = 0.45 + 0.4 * (Math.sin(a) + 1) / 2;
+      ctx.beginPath();
+      ctx.arc(scene.cx + Math.cos(a) * rr, scene.cy + Math.sin(a) * rr * ring.tilt, 1.6 + (Math.sin(a) + 1) * 0.4, 0, TAU);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    });
+    var glow = scene.R * (1 + 0.05 * Math.sin(t * 2)) * 1.12;
+    ctx.drawImage(core, scene.cx - glow / 2, scene.cy - glow / 2, glow, glow);
     // each planet of the header casts a little light of its own colour down
     if (!colors.light) scene.planets.forEach(function (p) {
       var c = curve(p.t, 6), r = p.flash && t - p.flash < 0.9 ? 44 + 40 * (1 - (t - p.flash) / 0.9) : 44;
@@ -815,19 +831,7 @@ function createTechGlobe(canvas, scene) {
       ctx.globalAlpha = 0.8; ctx.fillStyle = g; ctx.fillRect(c.x - r, c.y - r, r * 2, r * 2);
     });
 
-    // orbits: brightest under the star, gone at the edges
-    scene.orbits.forEach(function (d, i) {
-      var g = ctx.createLinearGradient(sun.x - W * 0.62, 0, sun.x + W * 0.62, 0), c = colors.light ? "60,70,150" : "170,180,255";
-      g.addColorStop(0, "rgba(" + c + ",0)"); g.addColorStop(0.5, "rgba(" + c + "," + (0.34 - i * 0.08) + ")"); g.addColorStop(1, "rgba(" + c + ",0)");
-      ctx.globalAlpha = 1; ctx.strokeStyle = g; ctx.lineWidth = 1.2;
-      arc(d); ctx.stroke();
-      if (reduce) return;
-      var m = curve((t * (0.022 - i * 0.004) + i * 0.37) % 1, d); // a small moon on each orbit
-      ctx.fillStyle = colors.star; ctx.globalAlpha = 0.75;
-      ctx.beginPath(); ctx.arc(m.x, m.y, 1.7 + i * 0.4, 0, TAU); ctx.fill();
-    });
-
-    var shown = scene.slots.map(function (_, i) { return wordIn(i, t); }).filter(Boolean);
+    var shown = SLOTS.map(function (_, i) { return wordIn(i, t); }).filter(Boolean);
 
     if (!reduce && scene.planets.length && shown.length > 1 && (!pulses.length || t - pulses[pulses.length - 1].born > 2.8)) {
       var from = shown.filter(function (s) { return s.a > 0.9; })[0];
@@ -852,11 +856,11 @@ function createTechGlobe(canvas, scene) {
       }
     });
 
-    shown.forEach(function (p) {
-      var scale = (0.72 + p.depth * 0.28) / dpr, w = p.w.sw * scale, h = p.w.sh * scale;
+    shown.sort(function (a, b) { return a.depth - b.depth; }).forEach(function (p) {
+      var scale = (0.6 + p.depth * 0.36) / dpr, w = p.w.sw * scale, h = p.w.sh * scale;
       var x = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, p.x));
-      ctx.globalAlpha = p.a * (0.62 + p.depth * 0.3);
-      ctx.drawImage(atlas, 0, p.w.sy, p.w.sw, p.w.sh, x - w / 2, p.y - h / 2 - 15, w, h);
+      ctx.globalAlpha = p.a * (0.36 + p.depth * 0.56);
+      ctx.drawImage(atlas, 0, p.w.sy, p.w.sw, p.w.sh, x - w / 2, p.y - h / 2, w, h);
     });
     ctx.globalAlpha = 1;
   }

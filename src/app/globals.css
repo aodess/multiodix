@@ -48,10 +48,13 @@ header.top.fold:focus-within{transform:none}
 .hz{position:absolute;inset:0;container-type:inline-size}
 .hz svg{position:absolute;inset-block:0;inset-inline-start:0;width:100cqw;height:100%;overflow:visible}
 /* tinted glass: solid at the top, see-through at the orbit, so the light below shines through it */
-.hz-sky{position:absolute;inset:0;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);clip-path:polygon(0 0,100% 0,100.00% 68.00%,96.43% 72.41%,92.86% 76.49%,89.29% 80.24%,85.71% 83.67%,82.14% 86.78%,78.57% 89.55%,75.00% 92.00%,71.43% 94.12%,67.86% 95.92%,64.29% 97.39%,60.71% 98.53%,57.14% 99.35%,53.57% 99.84%,50.00% 100.00%,46.43% 99.84%,42.86% 99.35%,39.29% 98.53%,35.71% 97.39%,32.14% 95.92%,28.57% 94.12%,25.00% 92.00%,21.43% 89.55%,17.86% 86.78%,14.29% 83.67%,10.71% 80.24%,7.14% 76.49%,3.57% 72.41%,0.00% 68.00%);background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 86%,transparent) 46%,color-mix(in srgb,var(--bg) 48%,transparent) 100%),linear-gradient(100deg,#7a63ea59,#ff9cc62e 34%,#ffb64833 52%,#23ab954d 78%,#4a78e059)}
-/* over the text of the page the glass thickens, so the section names stay easy to read */
-.hz-sky::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .35s}
-.thick .hz-sky::after{opacity:.55}
+.hz-sky{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100.00% 68.00%,96.43% 72.41%,92.86% 76.49%,89.29% 80.24%,85.71% 83.67%,82.14% 86.78%,78.57% 89.55%,75.00% 92.00%,71.43% 94.12%,67.86% 95.92%,64.29% 97.39%,60.71% 98.53%,57.14% 99.35%,53.57% 99.84%,50.00% 100.00%,46.43% 99.84%,42.86% 99.35%,39.29% 98.53%,35.71% 97.39%,32.14% 95.92%,28.57% 94.12%,25.00% 92.00%,21.43% 89.55%,17.86% 86.78%,14.29% 83.67%,10.71% 80.24%,7.14% 76.49%,3.57% 72.41%,0.00% 68.00%);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.hz-sky::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 86%,transparent) 46%,color-mix(in srgb,var(--bg) 48%,transparent) 100%),linear-gradient(100deg,#7a63ea59,#ff9cc62e 34%,#ffb64833 52%,#23ab954d 78%,#4a78e059);transition:opacity .35s}
+/* over the page the glass clears almost completely (owner, 23.12.2026): the page shows through, only the planets stay */
+.over .hz-sky::before{opacity:.5}.over.fold .hz-sky::before{opacity:.22}
+.over .pl span{color:var(--text);text-shadow:0 0 3px var(--bg),0 0 5px var(--bg),0 0 8px var(--bg),0 1px 10px var(--bg)}
+.over .hback{color:var(--text);filter:drop-shadow(0 0 3px var(--bg)) drop-shadow(0 0 5px var(--bg))}
+.over .brand{filter:drop-shadow(0 0 4px var(--bg)) drop-shadow(0 0 6px var(--bg))}
 .hz-line path,.hz-trail path{fill:none;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .hz-line path{stroke:var(--muted);opacity:.42;stroke-dasharray:.1 8}
 .hz-trail{position:absolute;inset-block:0 -20px;inset-inline-start:0;width:calc(var(--p)*100%);overflow:hidden}
