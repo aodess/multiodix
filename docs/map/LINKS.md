@@ -9,6 +9,7 @@
 | Значок приложения | проект приложения | значок из его `assets/` → `public/img/<id>.webp|png`, 256×256 |
 | Политика, условия, поддержка приложений со своим сервером | сервер приложения | Dating Games — `datinggames.multiodix.com/privacy|support`; ZeHoze — `zehoze.multiodix.com/privacy|terms|support`; WorldTalk (тестировщики) — `worldtalk.multiodix.com/testers.html` |
 | Условия CHUYOU с актуальными ценами (подтягиваются при каждой сборке) | сервер CHUYOU | `scripts/fetch-legal.mjs` → `src/content/legal/chuyou-terms.html` |
+| Кабинет управления `public/cabinet/` | проект «Экосистема» на мосту | `/data/projects/ecosystem/` → `build.py --site` → `site_patch.py` |
 | Статус «приложение вышло» | App Store и Google Play | `scripts/store-status.mjs` (при каждой сборке) |
 | Приём заявок тестировщиков | DZVIN (`aodess/dzvin`) | `server/server.js` → `TESTER_APPS` |
 | Страница переноса профиля ZigZug из Telegram в приложение | ZigZug (`aodess/zigzug-app`, `aodess/zigzug`) | тексты и идентификаторы — `src/content/zigzug-transfer.json` |

@@ -153,6 +153,22 @@ h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.005em;margin-bottom:40p
 .app .actions{display:flex;flex-wrap:wrap;gap:10px}
 .chip{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:4px 10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+/* control cabinet promo */
+.cab{border-radius:var(--radius);overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--card-shadow)}
+.cab-view{position:relative;display:block;aspect-ratio:21/9;background:#0c0d12;overflow:hidden}
+.cab-view img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cab-view:hover img{transform:scale(1.035)}
+.cab-view:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.cab-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#1d1405;background:linear-gradient(180deg,var(--amber-hi),var(--amber));box-shadow:0 10px 40px #000a;transition:transform .25s}
+.cab-play::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid #ffb64866;animation:pulse 2.4s infinite}
+.cab-view:hover .cab-play{transform:scale(1.07)}
+.cab-play svg{width:38px;height:38px;fill:currentColor}
+.cab-text{padding:28px 30px 30px;display:grid;gap:20px}
+.cab-text p{margin:0;color:var(--body);font-size:17px;max-width:760px}
+.cab-text .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cab-text .btn{margin-top:0}
+.cab-link{margin-top:16px!important}
+@media(max-width:720px){.cab-view{aspect-ratio:4/3}.cab-text{padding:22px 20px 24px}.cab-play{width:72px;height:72px}}
 /* tech */
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .feat{padding:26px;border-radius:18px;background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--line);box-shadow:var(--card-shadow)}

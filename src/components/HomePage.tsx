@@ -182,6 +182,28 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>
 
+        {/* A promo of the control cabinet: public/cabinet/ is a page of its own, built in the "ecosystem" project (docs/MAP.md). */}
+        <section className="block" id="cabinet">
+          <div className="wrap">
+            <h2 className="sec reveal">{t("cab.h")}</h2>
+            <div className="cab reveal">
+              <a className="cab-view" href={`${asset("/cabinet/")}?lang=${locale}#show`} target="_blank" rel="noopener" aria-label={t("cab.play")}>
+                <img src={asset("/cabinet/poster.webp")} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+                <span className="cab-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+              </a>
+              <div className="cab-text">
+                <p>{t("cab.p")}</p>
+                <div className="actions">
+                  <a className="btn" href={`${asset("/cabinet/")}?lang=${locale}#show`} target="_blank" rel="noopener">{t("cab.play")}</a>
+                  <a className="btn ghost" href={`${asset("/cabinet/")}?lang=${locale}`} target="_blank" rel="noopener">{t("cab.open")}</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>
+
         <section className="block" id="tech">
           <div className="wrap">
             <h2 className="sec reveal">{t("tech.title")}</h2>

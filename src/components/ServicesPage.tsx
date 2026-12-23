@@ -1,6 +1,6 @@
 import type React from "react";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
-import { SITE_URL } from "@/lib/site";
+import { asset, SITE_URL } from "@/lib/site";
 import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -76,6 +76,9 @@ export function ServicesPage({ locale }: { locale: Locale }) {
               <FeatureIcon name={ICONS[s]} />
               <h2>{t(k(`sv.${s}.h`))}</h2>
               <p>{t(k(`sv.${s}.p`))}</p>
+              {s === "ai" && (
+                <p className="cab-link"><a className="btn ghost" href={`${asset("/cabinet/")}?lang=${locale}`} target="_blank" rel="noopener">{t("cab.open")}</a></p>
+              )}
               {!NO_TIME.has(s) && (
                 <p className="time">
                   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-16v6l4 2" /></svg>
