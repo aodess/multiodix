@@ -306,7 +306,7 @@ export interface TesterSetup {
 
 /** Tester pages on this site, by card id; the page lives at /<slug>/testers/ in every language. */
 export const TESTER_PAGES: Record<string, TesterSetup & { slug: string }> = {
-  zigzug: { slug: "zigzug", name: "ZigZug", icon: "/img/zigzug.webp", playId: "com.aodess.zigzug", group: "https://groups.google.com/g/zigzug-testers", playPending: true, gift: "zz.tstGift", wait: "zz.tstWait" },
+  zigzug: { slug: "zigzug", name: "ZigZug", icon: "/img/zigzug.webp", playId: "com.aodess.zigzug", playPending: true, gift: "zz.tstGift", wait: "zz.tstWait" },
   datinggames: { slug: "dating-games", name: "Dating Games", icon: "/img/dating.webp", playId: "com.aodess.datinggames", group: "https://groups.google.com/g/dating-games-testers" },
 };
 
