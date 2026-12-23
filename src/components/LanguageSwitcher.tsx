@@ -11,6 +11,7 @@ interface Props {
 export function LanguageSwitcher({ locale, path, label }: Props) {
   return (
     <label className="lang">
+      <span className="lang-code" aria-hidden="true">{locale}</span>
       <select aria-label={label} defaultValue={locale} data-lang-path={path} data-base={BASE_PATH} autoComplete="off">
         {LOCALES.map((l) => (
           <option key={l} value={l}>

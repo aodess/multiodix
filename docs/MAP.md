@@ -51,6 +51,7 @@
 | Тестировщики Android | кнопку «Стать тестировщиком» рисует `src/components/HomePage.tsx`, пока приложения нет в Google Play и для него есть запись в `TESTER_PAGES` или `EXTERNAL_TESTER_PAGES` (`apps.ts`); страница — `src/components/TesterPage.tsx` и пара `<адрес>/testers/page.tsx`; приём заявок — список `TESTER_APPS` в проекте DZVIN (`docs/map/LINKS.md`) |
 | Перенос аккаунта ZigZug | `src/components/ZigzugTransfer.tsx`, `src/content/zigzug-transfer.json`, `src/app/(en)/zigzug/` |
 | Поиск и индексация | `src/app/sitemap.ts`, `src/app/robots.ts`, `src/lib/metadata.ts`, `scripts/finish-build.mjs`; правила и консоли — `docs/SEARCH.md` |
+| Шапка «орбита» (планеты-разделы, комета, стрелка назад) | разметка — `SiteHeader.tsx` (список планет `PLANETS`, куда ведёт стрелка — `back`); подписи `nav.*` в 24 словарях; вид — `globals.css` («header: a planet's horizon», высота — `--h-all`, `--h-row`); движение — `site.js` («Orbit header»). Шапка одна на всех страницах, в том числе в политиках и поддержке |
 | Шапка, подвал, контакты | `SiteHeader.tsx`, `SiteFooter.tsx`, `src/lib/site.ts` |
 | Скорость и сборка | `scripts/finish-build.mjs`, `next.config.ts`, `README.md` → «Speed rules» |
 

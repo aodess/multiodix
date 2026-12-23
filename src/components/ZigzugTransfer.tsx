@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import transfer from "@/content/zigzug-transfer.json";
 import status from "@/content/store-status.json";
-import { direction } from "@/lib/i18n";
+import { direction, getTranslator } from "@/lib/i18n";
 import { asset, SITE_URL } from "@/lib/site";
-import { Logo } from "./Logo";
+import { SiteHeader } from "./SiteHeader";
 
 export type TransferLanguage = keyof typeof transfer.languages;
 export const transferLanguages = Object.keys(transfer.languages) as TransferLanguage[];
@@ -28,11 +28,7 @@ export function ZigzugTransfer({ language }: { language: TransferLanguage }) {
   const published = (status.apple as Record<string, boolean>)[transfer.appStoreId] === true;
   return (
     <>
-      <header className="top">
-        <div className="wrap">
-          <Link className="brand" href="/"><Logo />Multiodix</Link>
-        </div>
-      </header>
+      <SiteHeader locale={language} t={getTranslator(language)} back={{ href: "/zigzug/", label: "ZigZug" }} />
       <main className="wrap legal zigzug-transfer" id="main" lang={language} dir={direction(language)}>
         <nav className="zigzug-langs">
           {transferLanguages.map((item) => (

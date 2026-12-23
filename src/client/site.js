@@ -21,6 +21,55 @@
     revealItems.forEach(function (el) { el.classList.add("in"); });
   }
 
+  var root = doc.documentElement;
+
+  // ---- Orbit header: the comet flies along the orbit with the scroll and reaches a planet when its section comes up.
+  // Scrolling down folds the upper row, scrolling up brings it back. The logo's moons speed up with the page. --------
+  var hdr = doc.querySelector("[data-orbit]");
+  if (hdr) (function () {
+    var links = [].slice.call(hdr.querySelectorAll("[data-sec]")).map(function (a) {
+      return { a: a, t: parseFloat(a.style.getPropertyValue("--t")), s: a.getAttribute("href").charAt(0) === "#" ? doc.getElementById(a.getAttribute("data-sec")) : null };
+    });
+    var home = links.some(function (l) { return l.s; });
+    var pos = 0.02, last = window.scrollY, run = false, speed = 0, active = null;
+    var moons = [].slice.call(hdr.querySelectorAll(".moon"));
+    function aim() {
+      var y = window.scrollY, max = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight), now = null, from = [0, 0.02], to = [max, 0.98];
+      if (!home) return [0.02 + 0.96 * Math.min(1, y / max), null];
+      for (var i = 0; i < links.length; i++) {
+        if (!links[i].s) continue;
+        var top = Math.min(max, links[i].s.getBoundingClientRect().top + y - 110);
+        if (y >= top - 2) { now = links[i]; from = [top, links[i].t]; } else { to = [top, links[i].t]; break; }
+      }
+      return [from[1] + (to[1] - from[1]) * Math.min(1, Math.max(0, (y - from[0]) / Math.max(1, to[0] - from[0]))), now];
+    }
+    function frame() {
+      var g = aim(), d = g[0] - pos, still = root.hasAttribute("data-a11y-still") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      pos = still || Math.abs(d) < 0.0006 ? g[0] : pos + d * 0.16;
+      root.style.setProperty("--p", pos.toFixed(4));
+      if (g[1] !== active) {
+        if (active) { active.a.classList.remove("on"); active.a.removeAttribute("aria-current"); }
+        active = g[1];
+        if (active) { active.a.classList.add("on"); active.a.setAttribute("aria-current", "true"); }
+      }
+      speed *= 0.93;
+      moons.forEach(function (m) { if (m.getAnimations) m.getAnimations().forEach(function (x) { x.playbackRate = 1 + Math.min(9, speed); }); });
+      if (pos !== g[0] || speed > 0.02) requestAnimationFrame(frame); else run = false;
+    }
+    function wake() { if (!run) { run = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, d = y - last;
+      speed = Math.min(9, speed + Math.abs(d) * 0.04);
+      if (y < 90) hdr.classList.remove("fold");
+      else if (d > 6) hdr.classList.add("fold");
+      else if (d < -6) hdr.classList.remove("fold");
+      last = y; wake();
+    }, { passive: true });
+    window.addEventListener("resize", wake);
+    window.addEventListener("load", wake);
+    wake();
+  })();
+
   // ---- Glow that follows the mouse on app cards (devices with a mouse only) -----------------------
   if (window.matchMedia("(hover: hover)").matches) {
     doc.querySelectorAll(".app").forEach(function (card) {
@@ -45,7 +94,6 @@
   // ---- Accessibility settings (the tab at the edge of the screen) --------------------------------
   // Each setting is an attribute on <html>; globals.css gives it its look. The settings are kept in
   // this browser only and are put back before the first paint by the small script in <head>.
-  var root = doc.documentElement;
   var onMotionSetting = null; // set by the hero animation below
   function a11yState() {
     try { return JSON.parse(localStorage.getItem("mx-a11y") || "{}"); } catch (e) { return {}; }

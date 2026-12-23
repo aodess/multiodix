@@ -1,7 +1,11 @@
 {
  "nav.apps": "Εφαρμογές",
  "nav.tech": "Τεχνολογία",
- "nav.contact": "Επικοινωνία",
+ "nav.contact": "Επαφή",
+ "nav.sites": "Ιστότοποι",
+ "nav.bots": "Bot",
+ "nav.cab": "Κέντρο",
+ "nav.back": "Πίσω",
  "lang.label": "Γλώσσα",
  "hero.kicker": "Ανάπτυξη εφαρμογών",
  "hero.title": "Εφαρμογές για κάθε πλατφόρμα",

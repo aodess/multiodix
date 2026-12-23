@@ -14,8 +14,8 @@ Animated phone screen for an app page. Pure CSS animation, no video download.
 - **задевает (кто использует):** components/AppPage.tsx
 
 ### src/components/DocPage.tsx · малый
-A plain legal or support page whose HTML lives in src/content/legal/<file>.html.
-- берёт из: components/Logo.tsx, components/SiteFooter.tsx, lib/i18n.ts
+The page the arrow in the header leads to: the app the document belongs to.
+- берёт из: components/SiteFooter.tsx, components/SiteHeader.tsx, lib/i18n.ts
 - **задевает (кто использует):** app/(en)/*
 
 ### src/components/FeatureIcon.tsx · малый
@@ -39,12 +39,12 @@ The date the texts of the policy and the accessibility statement were last chang
 
 ### src/components/LegalPage.tsx · малый
 Privacy policy page. The policy text is the canonical English and Russian version.
-- берёт из: components/Logo.tsx, components/SiteFooter.tsx, content/apps.ts, lib/i18n.ts
+- берёт из: components/SiteFooter.tsx, components/SiteHeader.tsx, content/apps.ts, lib/i18n.ts
 - **задевает (кто использует):** app/(en)/*
 
 ### src/components/Logo.tsx · малый
 Логотип Multiodix.
-- **задевает (кто использует):** app/(en)/*, components/DocPage.tsx, components/LegalPage.tsx, components/SiteHeader.tsx, components/ZigzugTransfer.tsx
+- **задевает (кто использует):** components/SiteHeader.tsx
 
 ### src/components/RootShell.tsx · малый
 One spelling for every language of the site that does not use Latin letters: ru, uk, he, ar, fa, el, zh, ja, ko, hi, th. The other 13 languages write "Multiodix" as it is.
@@ -63,8 +63,8 @@ What the team builds: one section each, with the usual timeline. The keys are sv
 
 ### src/components/SiteHeader.tsx · малый
 Шапка: логотип, разделы, выбор языка.
-- берёт из: components/LanguageSwitcher.tsx, components/Logo.tsx, lib/i18n.ts
-- **задевает (кто использует):** components/AppPage.tsx, components/HomePage.tsx, components/InfoPages.tsx, components/ServicesPage.tsx, components/TesterPage.tsx
+- берёт из: components/LanguageSwitcher.tsx, components/Logo.tsx, lib/i18n.ts, lib/site.ts
+- **задевает (кто использует):** app/(en)/*, components/AppPage.tsx, components/DocPage.tsx, components/HomePage.tsx, components/InfoPages.tsx, components/LegalPage.tsx, components/ServicesPage.tsx, components/TesterPage.tsx, components/ZigzugTransfer.tsx
 
 ### src/components/SiteTools.tsx · малый
 Two small helpers present on every page; their behaviour is in src/client/site.js.
@@ -88,5 +88,5 @@ Technology orbit on the home page: static HTML; the planet, the rings and draggi
 
 ### src/components/ZigzugTransfer.tsx · малый
 Страница переноса аккаунта ZigZug из Telegram в приложение.
-- берёт из: components/Logo.tsx, lib/i18n.ts, lib/site.ts
+- берёт из: components/SiteHeader.tsx, lib/i18n.ts, lib/site.ts
 - **задевает (кто использует):** app/(en)/*

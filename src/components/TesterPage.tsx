@@ -1,6 +1,6 @@
 import type React from "react";
 import { TESTER_PAGES } from "@/content/apps";
-import { getTranslator, type Locale, type MessageKey } from "@/lib/i18n";
+import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { asset, SUPPORT_TELEGRAM } from "@/lib/site";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -18,7 +18,7 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
   ];
   return (
     <>
-      <SiteHeader locale={locale} t={t} path={`/${s.slug}/testers/`} />
+      <SiteHeader locale={locale} t={t} path={`/${s.slug}/testers/`} back={{ href: localePath(locale, `/${s.slug}/`), label: s.name }} />
       <main id="main" className={`wrap page page-testers page-${id}`}>
         <div className="reveal">
           <img className="app-icon" src={asset(s.icon)} alt={s.name} width={84} height={84} />

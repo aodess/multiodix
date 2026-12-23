@@ -1,9 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Logo } from "@/components/Logo";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { getTranslator } from "@/lib/i18n";
 import { asset, SITE_URL } from "@/lib/site";
 
@@ -20,14 +19,7 @@ export default function Page() {
   const html = fs.readFileSync(path.join(process.cwd(), "src/content/legal/dzvin.html"), "utf8");
   return (
     <>
-      <header className="top">
-        <div className="wrap">
-          <Link className="brand" href="/" aria-label="Multiodix">
-            <Logo />
-            Multiodix
-          </Link>
-        </div>
-      </header>
+      <SiteHeader locale="en" t={t} back={{ href: "/dzvin/", label: "DZVIN" }} />
       <main className="wrap legal" dangerouslySetInnerHTML={{ __html: html }} />
       <SiteFooter t={t} />
     </>
