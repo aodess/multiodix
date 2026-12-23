@@ -43,13 +43,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-      # IndexNow: tells Bing, Yandex, Seznam and Naver at once that pages changed (free, no account).
-      # Not on the daily rebuild: the protocol is for real changes only. Google does not take part in it.
+      # IndexNow: tells Bing, Yandex, Seznam and Naver at once which pages changed (free, no account).
+      # Only pages whose text changed since the previous release: the list is made by scripts/search-dates.mjs.
+      # Google does not take part in it.
       - name: Tell search engines about the update (IndexNow)
-        if: github.event_name != 'schedule'
         continue-on-error: true
         run: |
           sleep 30
-          curl -fsS https://multiodix.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | jq -R . \
-            | jq -s '{host:"multiodix.com",key:"90c63b7cd9c5f70fdb1e7a507201b39c",keyLocation:"https://multiodix.com/90c63b7cd9c5f70fdb1e7a507201b39c.txt",urlList:.}' > body.json
+          curl -fsS "https://multiodix.com/indexnow.json?v=${{ github.run_id }}" -o body.json
+          n=$(jq '.urlList | length' body.json); echo "Changed pages: $n"
+          [ "$n" = 0 ] && exit 0
           curl -sS -o /dev/null -w 'IndexNow answered %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' -d @body.json https://api.indexnow.org/indexnow
