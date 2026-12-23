@@ -63,7 +63,7 @@ What the team builds: one section each, with the usual timeline. The keys are sv
 
 ### src/components/SiteHeader.tsx · малый
 Шапка: логотип, разделы, выбор языка.
-- берёт из: components/LanguageSwitcher.tsx, components/Logo.tsx, lib/i18n.ts, lib/site.ts
+- берёт из: components/LanguageSwitcher.tsx, components/Logo.tsx, lib/i18n.ts
 - **задевает (кто использует):** app/(en)/*, components/AppPage.tsx, components/DocPage.tsx, components/HomePage.tsx, components/InfoPages.tsx, components/LegalPage.tsx, components/ServicesPage.tsx, components/TesterPage.tsx, components/ZigzugTransfer.tsx
 
 ### src/components/SiteTools.tsx · малый

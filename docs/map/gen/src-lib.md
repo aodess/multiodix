@@ -23,13 +23,13 @@ The list of languages and helpers that need no texts.
 - **задевает (кто использует):** components/LanguageSwitcher.tsx, lib/fonts.ts, lib/i18n.ts, lib/lang-detect.ts
 
 ### src/lib/metadata.ts · малый
-Metadata for a localized page, with links to the same page in every language.
+Search title of an app page: name plus what the app is, in the page's language (the line already shown on the site).
 - берёт из: lib/i18n.ts, lib/site.ts
 - **задевает (кто использует):** app/(en)/*, app/[lang]/*
 
 ### src/lib/site.ts · малый
 Общие настройки сайта: имя, адрес, почта поддержки, Telegram, путь к файлам.
-- **задевает (кто использует):** 20 файлов — components ×13, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
+- **задевает (кто использует):** 19 файлов — components ×12, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
 
 ### src/lib/themes.ts · малый
 Site colours offered in the accessibility panel (owner, 19.12.2026), from dark to light.

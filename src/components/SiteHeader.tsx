@@ -1,7 +1,6 @@
 import type React from "react";
 import Link from "next/link";
 import { localePath, type Locale, type MessageKey, type Translate } from "@/lib/i18n";
-import { SUPPORT_TELEGRAM } from "@/lib/site";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 
@@ -54,9 +53,6 @@ export function SiteHeader({ locale, t, path, variant = "page", back }: Props) {
         </Link>
         <span className="hgap" />
         <a className="hbtn" href={localePath(locale, "/services/")} aria-current={path === "/services/" ? "page" : undefined}>{t("sv.nav")}</a>
-        <a className="hbtn htg" href={`https://t.me/${SUPPORT_TELEGRAM}`} target="_blank" rel="noopener" aria-label={`Telegram: @${SUPPORT_TELEGRAM}`}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11.2l5.6 2.1L18 7l-7 8 .3 5 3-3.4 4 2.9z" /></svg>
-        </a>
         {path && <LanguageSwitcher locale={locale} path={path} label={t("lang.label")} />}
       </div>
       <nav className="orbit" aria-label="Multiodix">
