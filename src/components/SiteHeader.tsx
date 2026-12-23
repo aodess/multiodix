@@ -7,8 +7,8 @@ import { Logo } from "./Logo";
 /**
  * The header of every page: a planet's horizon with an orbit on it (owner's word 23.12.2026: no plain rectangle).
  * The planets are the sections of the home page, in page order. A comet flies along the orbit with the scroll and
- * reaches a planet exactly when its section comes up (src/client/site.js, "Orbit header"). Scrolling down folds the
- * upper row away, so only the orbit stays on the screen. Inner pages have a small thin arrow back.
+ * reaches a planet exactly when its section comes up (src/client/site.js, "Orbit header"). Scrolling down
+ * hides the upper row and straightens the arc into a thin line at the very top; scrolling up brings everything back. Inner pages have a small thin arrow back.
  */
 const PLANETS: { sec: string; label: MessageKey; look: string }[] = [
   { sec: "apps", label: "nav.apps", look: "violet" },
@@ -37,8 +37,8 @@ export function SiteHeader({ locale, t, path, variant = "page", back }: Props) {
     <header className={`top ${variant === "home" ? "is-home" : "is-page"}`} data-orbit>
       <div className="hz" aria-hidden="true">
         <span className="hz-sky" />
-        <svg className="hz-line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 68Q50 132 100 68" /></svg>
-        <span className="hz-trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 68Q50 132 100 68" /></svg></span>
+        <svg className="hz-line" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0Q50 200 100 0" /></svg>
+        <span className="hz-trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0Q50 200 100 0" /></svg></span>
       </div>
       <div className="wrap hrow">
         <div className="hside">

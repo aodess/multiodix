@@ -24,14 +24,19 @@
   var root = doc.documentElement;
 
   // ---- Orbit header: the comet flies along the orbit with the scroll and reaches a planet when its section comes up.
-  // Scrolling down folds the upper row, scrolling up brings it back. The logo's moons speed up with the page. --------
+  // The page moves the arc like a finger: down, and it straightens into a line at the top; up, and it bends back. The logo's moons speed up with the page. --------
   var hdr = doc.querySelector("[data-orbit]");
   if (hdr) (function () {
     var links = [].slice.call(hdr.querySelectorAll("[data-sec]")).map(function (a) {
       return { a: a, t: parseFloat(a.style.getPropertyValue("--t")), s: a.getAttribute("href").charAt(0) === "#" ? doc.getElementById(a.getAttribute("data-sec")) : null };
     });
     var home = links.some(function (l) { return l.s; });
-    var pos = 0.02, last = window.scrollY, run = false, speed = 0, active = null;
+    var pos = 0.02, last = window.scrollY, run = false, speed = 0, active = null, fold = 0, goal = 0, idle = 0;
+    function bend(f) {
+      fold = f;
+      hdr.style.setProperty("--f", f.toFixed(3));
+      hdr.classList.toggle("fold", f > 0.55);
+    }
     var moons = [].slice.call(hdr.querySelectorAll(".moon"));
     function aim() {
       var y = window.scrollY, max = Math.max(1, doc.documentElement.scrollHeight - window.innerHeight), now = null, from = [0, 0.02], to = [max, 0.98];
@@ -52,21 +57,24 @@
         active = g[1];
         if (active) { active.a.classList.add("on"); active.a.setAttribute("aria-current", "true"); }
       }
+      if (fold !== goal) bend(still || Math.abs(goal - fold) < 0.004 ? goal : fold + (goal - fold) * 0.2);
       speed *= 0.93;
       moons.forEach(function (m) { if (m.getAnimations) m.getAnimations().forEach(function (x) { x.playbackRate = 1 + Math.min(9, speed); }); });
-      if (pos !== g[0] || speed > 0.02) requestAnimationFrame(frame); else run = false;
+      if (pos !== g[0] || fold !== goal || speed > 0.02) requestAnimationFrame(frame); else run = false;
     }
     function wake() { if (!run) { run = true; requestAnimationFrame(frame); } }
     window.addEventListener("scroll", function () {
       var y = window.scrollY, d = y - last;
       speed = Math.min(9, speed + Math.abs(d) * 0.04);
       hdr.classList.toggle("over", y > 24);
-      if (y < 90) hdr.classList.remove("fold");
-      else if (d > 6) hdr.classList.add("fold");
-      else if (d < -6) hdr.classList.remove("fold");
+      goal = y < 12 ? 0 : Math.min(1, Math.max(0, goal + d / 130));
+      clearTimeout(idle); // the finger is gone: finish the move to the nearer end
+      idle = setTimeout(function () { goal = goal > 0.4 && window.scrollY > 60 ? 1 : 0; wake(); }, 140);
       last = y; wake();
     }, { passive: true });
     hdr.classList.toggle("over", last > 24); // a page opened in the middle
+    hdr.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) { goal = 0; wake(); } }); // keyboard: show everything
+    if (last > 120) { goal = 1; bend(1); }
     window.addEventListener("resize", wake);
     window.addEventListener("load", wake);
     wake();
