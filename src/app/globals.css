@@ -154,7 +154,7 @@ h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;m
 .sub{font-size:clamp(16.5px,1.9vw,19px);line-height:1.6;color:var(--body);max-width:640px}
 /* Technology planet between the hero and the projects: three rings of plates, each plate painted as its brand
    (colours in src/content/tech-icons.ts, logos in public/img/tech.svg). Layers: 10-40 far plates, 50 planet, 51 lines, 60-99 near plates. */
-.tech-orbit-section{position:relative;overflow:hidden;padding:0 0 8px}
+.tech-orbit-section{position:relative;overflow:hidden;padding:40px 0 44px}
 .tech-orbit-section .wrap{position:relative}
 .tech-orbit{--card-w:94px;--card-h:66px;--planet-size:330px;--planet-hi:#27333b;--planet-mid:#192229;--planet-lo:#141b22;--planet-land:#c6f2dc;position:relative;isolation:isolate;width:100%;max-width:900px;margin:0 auto;height:430px;outline:none;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab;align-self:center}
 html[data-a11y-theme=graphite] .tech-orbit{--planet-hi:#27333b;--planet-mid:#192229;--planet-lo:#141b22;--planet-land:#c6f2dc}
@@ -189,7 +189,7 @@ html[data-a11y-font] .tech-card{font-family:var(--font)}
 html[data-a11y-contrast] .tech-card{outline:2px solid var(--body)}
 html[data-a11y-still] .techs li .tech-card::after{animation:none}
 @media (max-width:760px){.tech-orbit{--planet-size:290px;height:390px;max-width:600px}}
-@media (max-width:600px){.tech-orbit{--card-w:66px;--card-h:50px;--planet-size:262px;height:350px}.tech-card{font-size:8.5px;gap:4px;border-radius:11px;padding:0 3px}.tech-card svg{width:21px;height:21px}.tech-orbit-section{padding-bottom:4px}}
+@media (max-width:600px){.tech-orbit{--card-w:66px;--card-h:50px;--planet-size:262px;height:350px}.tech-card{font-size:8.5px;gap:4px;border-radius:11px;padding:0 3px}.tech-card svg{width:21px;height:21px}.tech-orbit-section{padding:34px 0 38px}}
 @media (prefers-reduced-motion:reduce){.techs li .tech-card::after{animation:none}}
 /* Buttons: chamfered panels of an audio device.
    Primary: an amber key with a small level meter that plays on hover.
