@@ -1,7 +1,7 @@
 :root{
   --bg:#222429;--bg2:#292b31;--card:#2e3137cc;--line:#43464e;
   /* text colours: warm bone headings, parchment body, amber signal for actions */
-  --text:#ede6d8;--body:#cbc5bb;--muted:#9a948b;--amber:#ffb648;--amber-hi:#ffd27a;--lilac:#bbaeff;--coral:#ff7a4d;
+  --text:#ede6d8;--body:#cbc5bb;--muted:#9a948b;--amber:#ffb648;--amber-hi:#ffd27a;--hole:#000;--hole-ring:#fff9ebe6;--hole-glow:#ffba608c;--lilac:#bbaeff;--coral:#ff7a4d;
   /* site colour (accessibility panel, owner 19.12.2026): Graphite is the default (owner 17:48); the rest are below */
   --bg:#222429;--bg2:#292b31;--card:#2e3137cc;--line:#43464e;--text:#f0ede7;--body:#d0ccc4;--muted:#b0aca4;--accent:#ffb648;--lilac:#c9beff;--coral:#ff7a4d;--a3:#45e3c8;--ok:#7ff0c9;--warn:#ffcfa8;--icon:#c9d0ff;--err:#ff8a7a;--tester:#ffdccb;--strong:#fff;--surf:#2a2d33;--surf2:#33363d;--surf3:#363940;--panel:#2c2f35;--header:#222429b8;--hair0:#ffffff08;--hair1:#ffffff0f;--hair2:#ffffff1a;--hair3:#ffffff26;--hair4:#ffffff38;--shade:#0009;--card-shadow:none;--pressed:#33291a;--glint:#ffffff21;--glow-op:.5;--glow-op-hi:.85;--plate-mix:15%;--rail:#222429b0;--rail-hi:#222429e8;--sep-run:#d6dbff;--ghost-edge:rgba(240,237,231,.26);--ghost-led:#6e6a72;--sky:dark;--sky-word:236,234,228;--sky-star:#e8e4da;
   --a1:#4f6bff;--a2:#9b5cff;--a3:#45e3c8;--radius:22px;
@@ -161,20 +161,28 @@ html[data-a11y-contrast] .hz-sky{background:var(--bg)}
 .inl:hover,.inl:focus-visible{color:#1d1405}.inl:hover::after,.inl:focus-visible::after{background:var(--amber)}
 .inl:hover svg{transform:translateX(3px)}
 /* The black hole of the first screen is the door into the 3D platform (owner, 24.12.2026). The canvas draws the hole, this link lies
-   over it; site.js keeps --hx/--hy/--hr equal to the drawing. The plate is the same one lower on the page (.p3d-a). */
+   over it; site.js keeps --hx/--hy/--hr equal to the drawing. The invitation is not a plate but a comet (18:21): the canvas draws its
+   head and tail, the words .hole-word are part of the link, and site.js flies them along the near side of the hole until the hole swallows
+   the comet. Without scripts the words stand under the hole. A press makes the hole swallow the screen (.dive, site.js). */
 .hero{--hx:73%;--hy:53%;--hr:min(27vw,42svh)}
 [dir=rtl] .hero{--hx:27%}
 .hole{position:absolute;z-index:3;left:var(--hx);top:var(--hy);width:calc(var(--hr)*.8);height:calc(var(--hr)*.46);margin:calc(var(--hr)*-.23) 0 0 calc(var(--hr)*-.4);border-radius:50%;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
-.hole .p3d{position:absolute;left:50%;top:calc(100% + 12px);width:max-content;max-width:calc(100vw - 32px);transform:translateX(-50%);animation:p3din .8s .9s cubic-bezier(.2,.7,.2,1) both}
-@keyframes p3din{from{opacity:0;transform:translate(-50%,10px)}}
-@keyframes p3din2{from{opacity:0;transform:translateY(10px)}}
-/* a narrow computer screen: the text comes close to the hole, so the plate keeps to the outer edge of the screen and the lead leaves it room */
+.hole-word{position:absolute;left:50%;top:calc(100% + 34px);display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:7px 6px;font:650 13.5px/1.25 var(--display);letter-spacing:.03em;color:var(--accent);text-align:center;transform:translateX(-50%);animation:cometin .7s 1.1s both;will-change:transform,opacity}
+.hole.live .hole-word{top:50%;transform:translate(-50%,-50%)}
+@keyframes cometin{from{opacity:0}}
+@media (min-width:861px){.hole-word{font-size:15px;gap:10px}.hole-word .p3d-x{width:16px;height:16px}}
+.hole-word>span{padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent);text-shadow:0 0 5px var(--bg),0 0 16px var(--bg);transition:border-color .2s}
+.hole:is(:hover,:focus-visible) .hole-word>span{border-bottom-color:var(--accent)}
+.hole:hover .hole-word .p3d-x{transform:scale(1.2)}
+.hole:focus-visible .hole-word{outline:2px solid var(--amber);outline-offset:3px}
+/* a narrow computer screen: the text of the first screen comes close to the hole, so the lead leaves the comet's words room */
 @media (min-width:861px) and (max-width:1160px){
-  .hole .p3d{left:auto;right:calc(var(--hx) + var(--hr)*.4 - 100vw + 30px);transform:none;animation-name:p3din2}
-  [dir=rtl] .hole .p3d{right:auto;left:calc(30px - var(--hx) + var(--hr)*.4)}
   .hero .sub{max-width:min(640px,calc(100vw - 400px))}
 }
+/* the press: a black ball grows out of the hole until it covers the screen, then the universe opens (site.js, "dive") */
+.dive{display:none;position:fixed;z-index:399;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:var(--hole);box-shadow:0 0 0 1.5px var(--hole-ring),0 0 16px 5px var(--hole-glow);pointer-events:none;will-change:transform,opacity}
 .p3d-a{display:inline-block;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
+/* the plate lower on the page: the same door */
 .p3d{--c:10px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:46px;max-width:100%;padding:9px 15px 9px 12px;font:650 13.5px/1.2 var(--display);letter-spacing:.02em;color:var(--accent);transition:color .2s}
 .p3d::before,.p3d::after,.p3d-g{content:"";position:absolute;inset:0;z-index:-3;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
 .p3d::before{background:var(--amber)}
@@ -186,11 +194,11 @@ html[data-a11y-contrast] .hz-sky{background:var(--bg)}
 .p3d-i{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .p3d-i ellipse{opacity:.6}.p3d-i circle{fill:var(--bg);transition:fill .2s}
 .p3d-x{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8;transition:transform .25s}
-:is(.hole,.p3d-a):is(:hover,:focus-visible) .p3d{color:#1d1405}
-:is(.hole,.p3d-a):is(:hover,:focus-visible) .p3d::after{background:var(--amber)}
-:is(.hole,.p3d-a):is(:hover,:focus-visible) .p3d-i circle{fill:#1d1405}
-:is(.hole,.p3d-a):hover .p3d-x{transform:scale(1.18)}
-:is(.hole,.p3d-a):focus-visible .p3d{outline:2px solid var(--amber);outline-offset:4px}
+.p3d-a:is(:hover,:focus-visible) .p3d{color:#1d1405}
+.p3d-a:is(:hover,:focus-visible) .p3d::after{background:var(--amber)}
+.p3d-a:is(:hover,:focus-visible) .p3d-i circle{fill:#1d1405}
+.p3d-a:hover .p3d-x{transform:scale(1.18)}
+.p3d-a:focus-visible .p3d{outline:2px solid var(--amber);outline-offset:4px}
 h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;margin:22px 0 22px;max-width:900px;font-weight:720}
 .grad{color:var(--text)}
 .sub{font-size:clamp(16.5px,1.9vw,19px);line-height:1.6;color:var(--body);max-width:640px}

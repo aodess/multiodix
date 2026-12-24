@@ -35,7 +35,7 @@ function Feat({ f, i, t }: { f: { icon: FeatureIconName; title: MessageKey; text
   );
 }
 
-/** The plate that invites into the 3D platform: the same on the black hole of the first screen and lower on the page. */
+/** The plate that invites into the 3D platform lower on the page (on the first screen the invitation is a comet near the black hole). */
 function Plate3D({ label }: { label: string }) {
   return (
     <span className="p3d">
@@ -61,11 +61,15 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="hero">
           {/* Original multilingual sky animation. */}
           <canvas id="sky" aria-hidden="true" />
-          {/* The black hole in the middle of the sky is the door into the 3D platform (owner, 24.12.2026): the hole and the plate
-              under it are one link. site.js opens the live universe over the whole screen, with its sound and texts;
-              without scripts the link opens the same universe as a page of its own. */}
+          {/* The black hole in the middle of the sky is the door into the 3D platform (owner, 24.12.2026): the hole and the words
+              of the comet that flies near it are one link. site.js moves the comet and lets the hole swallow it, and on a press
+              lets the hole swallow the screen: the live universe opens over the whole screen, with its sound and texts.
+              Without scripts the words stand under the hole and the link opens the same universe as a page of its own. */}
           <a className="hole" href={`${asset("/cabinet/")}?lang=${locale}#show`} data-cab>
-            <Plate3D label={t("cab.inv")} />
+            <span className="hole-word">
+              <span>{t("cab.inv")}</span>
+              <svg className="p3d-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" /></svg>
+            </span>
           </a>
           <div className="wrap">
             {/* What we do, said at once (owner, 24.12.2026): the line and the services, in every language and for search */}
