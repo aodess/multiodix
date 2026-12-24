@@ -746,6 +746,31 @@ function createTechGlobe(canvas, scene) {
     win.showPopover();
   });
 
+  // Films inside the phones: silent while the window is open, stopped when it closes; the button turns the sound on from the start.
+  function films(box, on) {
+    box.querySelectorAll("[data-film] video").forEach(function (v) {
+      if (on) { v.muted = true; mark(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else { v.pause(); v.muted = true; mark(v); }
+    });
+  }
+  function mark(v) {
+    var b = v.parentNode.querySelector("[data-snd]");
+    if (b) b.setAttribute("aria-pressed", String(!v.muted));
+  }
+  doc.querySelectorAll(".preview").forEach(function (box) {
+    if (!box.querySelector("[data-film]")) return;
+    if (box.classList.contains("bot-page")) films(box, true);
+    else box.addEventListener("toggle", function (e) { films(box, e.newState === "open"); });
+    box.addEventListener("click", function (e) {
+      var film = e.target.closest("[data-film]");
+      var v = film && film.querySelector("[data-snd]") && film.querySelector("video");
+      if (!v) return;
+      v.muted = !v.muted;
+      if (!v.muted) { v.currentTime = 0; v.play(); }
+      mark(v);
+    });
+  });
+
   doc.querySelectorAll("[data-loop]").forEach(function (strip) {
     var originals = Array.prototype.slice.call(strip.children);
     if (originals.length < 2) return;

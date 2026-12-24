@@ -8,4 +8,4 @@
 - [src-content.md](src-content.md)
 - [src-lib.md](src-lib.md)
 
-Узлов: 41. Без описания (не тесты): 1 — src/components/BotPage.tsx.
+Узлов: 42. Без описания (не тесты): 1 — src/components/BotPage.tsx.

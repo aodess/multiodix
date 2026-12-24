@@ -121,6 +121,7 @@
  "btn.preview": "Preview",
  "btn.open_tg": "Open in Telegram",
  "btn.close": "Close",
+ "btn.sound": "Sound",
  "tester.email": "Your email",
  "tester.send": "Send",
  "tester.ok": "Request received. We will send the invitation to this email.",

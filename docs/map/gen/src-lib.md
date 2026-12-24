@@ -11,7 +11,7 @@ Fonts of the site. The files in public/fonts/ are made by scripts/build-fonts.py
 ### src/lib/i18n.ts · малый
 Подстановка текстов по ключу и языку (работает только при сборке).
 - берёт из: lib/locales.ts
-- **задевает (кто использует):** 21 файлов — components ×15, app ×3, content ×2, lib ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
+- **задевает (кто использует):** 22 файлов — components ×16, app ×3, content ×2, lib ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
 
 ### src/lib/lang-detect.ts · малый
 Where the chosen language is remembered. The same key is written by src/client/site.js.
@@ -29,7 +29,7 @@ Search title of an app page: name plus what the app is, in the page's language (
 
 ### src/lib/site.ts · малый
 Общие настройки сайта: имя, адрес, почта поддержки, Telegram, путь к файлам.
-- **задевает (кто использует):** 21 файлов — components ×14, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
+- **задевает (кто использует):** 22 файлов — components ×15, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
 
 ### src/lib/themes.ts · малый
 Site colours offered in the accessibility panel (owner, 19.12.2026), from dark to light.

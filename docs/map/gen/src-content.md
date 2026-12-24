@@ -16,7 +16,7 @@ Official English text about sign-in and Google user data.
 ### src/content/showcase.ts · малый
 Landing pages and Telegram bots shown on the home page.
 - берёт из: lib/i18n.ts
-- **задевает (кто использует):** app/sitemap.ts, components/BotCard.tsx, components/BotPage.tsx, components/HomePage.tsx
+- **задевает (кто использует):** app/sitemap.ts, components/BotCard.tsx, components/BotPage.tsx, components/BotPhone.tsx, components/HomePage.tsx
 
 ### src/content/tech-icons.ts · малый
 Technologies on the home page orbit: names, brand colours and descriptions (English on every language, owner 22.12.2026).

@@ -206,7 +206,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             {BOTS.filter((b) => b.long).map((b) => (
               <div key={b.id} id={`preview-${b.id}`} className="preview" popover="auto">
-                <BotCard b={b} t={t} />
+                <BotCard b={b} t={t} locale={locale} />
               </div>
             ))}
           </div>

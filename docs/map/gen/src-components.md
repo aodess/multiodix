@@ -1,5 +1,5 @@
 <!-- Сгенерировано tools/map/gen.mjs. Руками не править: запусти `node tools/map/gen.mjs`. -->
-# src/components — узлов: 20
+# src/components — узлов: 21
 
 Назад: [карта проекта](../../MAP.md). Найти один файл: `grep -A6 '^### <путь>' docs/map/gen/src-components.md`.
 
@@ -15,13 +15,18 @@ Animated phone screen for an app page. Pure CSS animation, no video download.
 
 ### src/components/BotCard.tsx · малый
 What the window of a bot shows on the home page; the small page of the bot (BotPage.tsx) shows the same.
-- берёт из: content/showcase.ts, lib/i18n.ts, lib/site.ts
+- берёт из: components/BotPhone.tsx, content/showcase.ts, lib/i18n.ts, lib/site.ts
 - **задевает (кто использует):** components/BotPage.tsx, components/HomePage.tsx
 
 ### src/components/BotPage.tsx · малый
 _(нет описания: добавь первую строку-комментарий в файл или запись в tools/map/notes.json)_
 - берёт из: components/BotCard.tsx, components/SiteFooter.tsx, components/SiteHeader.tsx, content/showcase.ts, lib/i18n.ts, lib/metadata.ts
 - **задевает (кто использует):** app/(en)/*, app/[lang]/*
+
+### src/components/BotPhone.tsx · малый
+One message: `me` is the visitor; `t` is the bot's own text (Telegram HTML), `kb` its buttons; video has sound, `loop` is a silent clip.
+- берёт из: content/showcase.ts, lib/i18n.ts, lib/site.ts
+- **задевает (кто использует):** components/BotCard.tsx
 
 ### src/components/DocPage.tsx · малый
 The page the arrow in the header leads to: the app the document belongs to.

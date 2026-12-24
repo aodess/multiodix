@@ -33,7 +33,7 @@ export function BotPage({ locale, id }: { locale: Locale; id: string }) {
     <>
       <SiteHeader locale={locale} t={t} path={botPath(b)} back={{ href: localePath(locale, "/"), label: "Multiodix" }} />
       <main id="main" className="wrap">
-        <div className="preview bot-page"><BotCard b={b} t={t} page /></div>
+        <div className="preview bot-page"><BotCard b={b} t={t} locale={locale} page /></div>
       </main>
       <SiteFooter t={t} />
     </>

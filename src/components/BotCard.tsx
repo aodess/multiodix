@@ -1,9 +1,10 @@
 import type { Bot } from "@/content/showcase";
-import type { getTranslator } from "@/lib/i18n";
+import type { getTranslator, Locale } from "@/lib/i18n";
 import { asset } from "@/lib/site";
+import { BotPhone } from "./BotPhone";
 
 /** What the window of a bot shows on the home page; the small page of the bot (BotPage.tsx) shows the same. */
-export function BotCard({ b, t, page }: { b: Bot; t: ReturnType<typeof getTranslator>; page?: boolean }) {
+export function BotCard({ b, t, locale, page }: { b: Bot; t: ReturnType<typeof getTranslator>; locale: Locale; page?: boolean }) {
   const Name = page ? "h1" : "h3";
   // In the window the buttons are small and stay at the top while it scrolls (owner, 24.12.2026); on the page the button is under the text.
   const actions = (
@@ -32,6 +33,7 @@ export function BotCard({ b, t, page }: { b: Bot; t: ReturnType<typeof getTransl
         </>
       )}
       {page && actions}
+      {!b.demo && <BotPhone b={b} t={t} locale={locale} />}
     </>
   );
 }
