@@ -813,7 +813,7 @@ function createTechGlobe(canvas, scene) {
   // ---- Hero animation ----------------------------------------------------------------------------
   // A black hole with three orbits and a few greetings on them (owner, 23.12.2026: the core with its rings stays, but
   // lower than the header's arc and with far fewer words; 24.12.2026: the core looks like the black hole of the 3D platform
-  // and opens it — the link .hole lies over it, and this code keeps the link where the hole is drawn).
+  // and opens it — the link .hole with its little flag lies over it, and this code keeps the link where the hole is drawn).
   // The words take turns until every language has been shown.
   // A spark carries a word up to one of the planets on the header's arc, and that planet answers with a jump.
   // Runs only while the hero is on screen and the tab is visible; one still frame with reduced motion.
@@ -876,12 +876,11 @@ function createTechGlobe(canvas, scene) {
       word: "rgb(" + word + ")",
       star: star,
       ring: light ? "rgba(60,70,150,0.2)" : "rgba(150,165,255,0.17)",
-      fall: light ? "rgb(190,110,20)" : "rgb(255,206,140)",
-      comet: light ? "#b86a0c" : "#ffd9a0"
+      fall: light ? "rgb(190,110,20)" : "rgb(255,206,140)"
     };
   }
   var colors = skyColors();
-  var core, spark, disc, ball, cometS;
+  var core, spark, disc, ball;
   // The black hole: a disc of hot matter with streaks (it turns) and a black ball with a ring of light. Drawn once, stamped every frame.
   function makeHole() {
     var S = 512, m = S / 2, seed = 7, i;
@@ -926,9 +925,6 @@ function createTechGlobe(canvas, scene) {
     spark = colors.light
       ? glowSprite(40, [[0, "rgba(15,157,132,0.9)"], [1, "rgba(15,157,132,0)"]])
       : glowSprite(40, [[0, "rgba(180,255,240,0.95)"], [1, "rgba(69,227,200,0)"]]);
-    cometS = colors.light
-      ? glowSprite(48, [[0, "rgba(255,255,255,1)"], [0.25, "rgba(214,130,20,0.9)"], [1, "rgba(214,130,20,0)"]])
-      : glowSprite(48, [[0, "rgba(255,255,255,1)"], [0.22, "rgba(255,214,150,0.95)"], [1, "rgba(255,170,70,0)"]]);
   }
   makeGlows();
   makeHole();
@@ -938,96 +934,25 @@ function createTechGlobe(canvas, scene) {
     holeEl.addEventListener(p[0], function () { hotTo = p[1]; if (reduce) { hot = hotTo; draw(performance.now()); } });
   });
 
-  // ---- The comet with the invitation (owner, 24.12.2026 18:21: not a plate — a comet that flies near the black hole, and it is plain
-  // that the hole pulls it in). It passes slowly along the near side of the hole, where its words are easy to read and to press, then
-  // spirals into the hole; the ring of light flares, and a new comet comes. The words are the link itself (.hole-word inside .hole): this
-  // code only moves them, keeping them clear of the text of the first screen and inside the screen. Under the pointer the comet stops,
-  // so it is easy to press. With "no animation" it stands still under the hole.
-  var cometEl = holeEl && holeEl.querySelector(".hole-word");
-  var C_PASS = 8.4, C_FALL = 2.6, C_GAP = 1.1; // seconds: the slow pass, the fall, the pause before the next comet
-  var cClock = 0, cGone = false, cShown = -1, flashAt = -9, lastT = 0;
-  if (cometEl) {
-    holeEl.classList.add("live");
-    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { cometBounds(); }); // the words are a little wider or narrower in the site's own font
+  // On a narrow computer screen the words of the first screen come close to the hole: the flag steps aside, away from them
+  // (--fs, pixels), as far as the screen lets it.
+  var flagEl = holeEl && holeEl.querySelector(".flag");
+  function placeFlag() {
+    if (!flagEl || !scene) return;
+    var hs = cv.parentElement.style;
+    hs.setProperty("--fs", "0px");
+    if (!scene.wide) return;
+    var f = flagEl.getBoundingClientRect(), edge = rtl ? Infinity : -Infinity, rg = doc.createRange();
+    doc.querySelectorAll(".hero h1, .hero .sub, .hero .kicker, .hero .ktags li").forEach(function (el) {
+      var rs = [el.getBoundingClientRect()], i;
+      if (el.matches("h1, .sub")) { rg.selectNodeContents(el); rs = rg.getClientRects(); }
+      for (i = 0; i < rs.length; i++) if (rs[i].bottom > f.top - 12 && rs[i].top < f.bottom + 12) edge = rtl ? Math.min(edge, rs[i].left) : Math.max(edge, rs[i].right);
+    });
+    var vw = doc.documentElement.clientWidth;
+    var s = rtl ? Math.min(0, Math.max(edge - 18 - f.right, 14 - f.left)) : Math.max(0, Math.min(edge + 18 - f.left, vw - 14 - f.right));
+    if (s) hs.setProperty("--fs", s.toFixed(1) + "px");
   }
-  function cometPos(u) {
-    var ang, rho;
-    if (u < C_PASS) {
-      var f = Math.max(0, u) / C_PASS;
-      ang = 2.8 - 2.55 * f;
-      rho = 0.98 - 0.26 * f;
-    } else {
-      var g = Math.min(1, (u - C_PASS) / C_FALL), e = g * (0.134 + 0.866 * g); // starts at the speed of the slow pass, then faster and faster
-      ang = 0.25 - 5.8 * e;
-      rho = 0.72 * (1 - e) * (1 - 0.3 * e) + 0.1;
-    }
-    return { x: scene.cx + (rtl ? -1 : 1) * Math.cos(ang) * rho * scene.R, y: scene.cy + Math.sin(ang) * rho * scene.R * 0.5, near: Math.sin(ang) >= 0 };
-  }
-  // where the words may stand: right of the text on a wide screen (left of it in right-to-left languages), inside the screen on a phone
-  function cometBounds() {
-    if (!cometEl || !scene) return;
-    var w = cometEl.offsetWidth, W = scene.W, lo, hi;
-    if (scene.wide) {
-      var sub = doc.querySelector(".hero .sub"), left = cv.getBoundingClientRect().left, sr = sub ? sub.getBoundingClientRect() : null;
-      if (rtl) { lo = 18 + w / 2; hi = Math.min(W * 0.44, sr ? sr.left - left - 14 : W) - w / 2; }
-      else { lo = Math.max(W * 0.56, sr ? sr.right - left + 14 : 0) + w / 2; hi = W - 18 - w / 2; }
-    } else { lo = 10 + w / 2; hi = W - 10 - w / 2; }
-    if (lo > hi) lo = hi = (lo + hi) / 2;
-    scene.lo = lo;
-    scene.hi = hi;
-  }
-  // moves the comet on by `dt` seconds, puts the words next to it and returns what to draw (nothing while the hole has it)
-  function comet(dt, t) {
-    if (!cometEl) return null;
-    var cycle = C_PASS + C_FALL + C_GAP, u;
-    if (reduce) u = C_PASS * 0.52;
-    else {
-      cClock += dt * (1 - hot);
-      if (cClock >= cycle) { cClock -= cycle; cGone = false; cometBounds(); }
-      u = cClock;
-      if (u >= C_PASS + C_FALL && !cGone) { cGone = true; flashAt = t; }
-    }
-    var out = u < C_PASS ? 0 : Math.min(1, (u - C_PASS) / 0.5);
-    var a = reduce ? 1 : Math.min(1, u / 0.9) * (1 - out);
-    var p = cometPos(Math.min(u, C_PASS + 0.5));
-    var lx = Math.min(scene.hi, Math.max(scene.lo, p.x)), ly = p.y + 27;
-    cometEl.style.opacity = a < 0.02 ? "0" : a.toFixed(2);
-    cometEl.style.transform = "translate3d(" + (lx - scene.cx).toFixed(1) + "px," + (ly - scene.cy).toFixed(1) + "px,0) translate(-50%,-50%) scale(" + (1 - 0.25 * out).toFixed(3) + ")";
-    var shown = a > 0.25 ? 1 : 0;
-    if (shown !== cShown) { cShown = shown; cometEl.style.pointerEvents = shown ? "" : "none"; }
-    if (u >= C_PASS + C_FALL) return null;
-    var h = cometPos(u);
-    h.u = u;
-    h.a = reduce ? 1 : Math.min(1, u / 0.6);
-    return h;
-  }
-  function drawComet(cm, t) {
-    var n = 22, prev = cm, i;
-    ctx.lineCap = "round";
-    ctx.strokeStyle = colors.comet;
-    for (i = 1; i <= n && cm.u - i * 0.075 >= 0; i++) { // the tail: where the comet was a moment ago
-      var q = cometPos(cm.u - i * 0.075);
-      ctx.globalAlpha = 0.75 * cm.a * (1 - i / n);
-      ctx.lineWidth = 3 * (1 - i / n) + 0.4;
-      ctx.beginPath();
-      ctx.moveTo(prev.x, prev.y);
-      ctx.lineTo(q.x, q.y);
-      ctx.stroke();
-      prev = q;
-    }
-    var hs = 22 + (reduce ? 0 : 4 * Math.sin(t * 5));
-    ctx.globalAlpha = cm.a;
-    ctx.drawImage(cometS, cm.x - hs / 2, cm.y - hs / 2, hs, hs);
-    if (!reduce && cm.u < C_PASS) { // a ring keeps opening around the head: this can be pressed
-      var b = (t * 0.8) % 1;
-      ctx.globalAlpha = cm.a * (1 - b) * 0.55;
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(cm.x, cm.y, 6 + 15 * b, 0, TAU);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
+  if (flagEl && doc.fonts && doc.fonts.ready) doc.fonts.ready.then(placeFlag); // the words are a little wider or narrower in the site's own font
 
   var scene = null;   // sizes and stars for the current canvas size
   var atlas = null;   // all words drawn once, at their largest size, onto one hidden canvas
@@ -1090,7 +1015,7 @@ function createTechGlobe(canvas, scene) {
     hs.setProperty("--hx", scene.cx.toFixed(1) + "px");
     hs.setProperty("--hy", scene.cy.toFixed(1) + "px");
     hs.setProperty("--hr", scene.R.toFixed(1) + "px");
-    cometBounds();
+    placeFlag();
     var px = wide ? 22 : 20;
     if (px !== atlasPx) buildAtlas(px);
     if (reduce || !raf) draw(performance.now());
@@ -1148,22 +1073,15 @@ function createTechGlobe(canvas, scene) {
       ctx.globalAlpha = 1;
     });
     // the black hole: a dim halo, the far half of the disc, the ball with its ring of light, the near half of the disc over the ball.
-    // Rings of light keep falling into it, and so does the comet with the invitation: the hole pulls things in.
-    var dtc = lastT ? Math.min(0.1, Math.max(0, t - lastT)) : 0;
-    lastT = t;
+    // Rings of light keep falling into it: the hole pulls things in.
     hot += (hotTo - hot) * 0.14;
-    var flash = reduce ? 0 : Math.max(0, 1 - (t - flashAt) / 0.8), lit = Math.max(hot, flash); // the hole has just swallowed the comet
-    var cm = comet(dtc, t);
     var glow = scene.R * (1 + 0.05 * Math.sin(t * 2)) * 1.12;
-    ctx.globalAlpha = 0.62 + 0.3 * lit;
+    ctx.globalAlpha = 0.62 + 0.3 * hot;
     ctx.drawImage(core, scene.cx - glow / 2, scene.cy - glow / 2, glow, glow);
     ctx.globalAlpha = 1;
-    var dr = scene.R * 0.4 * (1 + 0.05 * lit), hb = scene.R * 0.2 * (1 + 0.04 * hot + 0.12 * flash);
+    var dr = scene.R * 0.4 * (1 + 0.05 * hot), hb = scene.R * 0.2 * (1 + 0.04 * hot);
     for (var half = 0; half < 2; half++) {
-      if (half) {
-        if (cm && !cm.near) drawComet(cm, t); // behind the hole
-        ctx.drawImage(ball, scene.cx - hb, scene.cy - hb, hb * 2, hb * 2);
-      }
+      if (half) ctx.drawImage(ball, scene.cx - hb, scene.cy - hb, hb * 2, hb * 2);
       ctx.save();
       ctx.translate(scene.cx, scene.cy);
       ctx.rotate(-0.2);
@@ -1185,7 +1103,6 @@ function createTechGlobe(canvas, scene) {
       ctx.drawImage(disc, -dr, -dr, dr * 2, dr * 2);
       ctx.restore();
     }
-    if (cm && cm.near) drawComet(cm, t);
     // each planet of the header casts a little light of its own colour down
     if (!colors.light) scene.planets.forEach(function (p) {
       var c = curve(p.t, 6), r = p.flash && t - p.flash < 0.9 ? 44 + 40 * (1 - (t - p.flash) / 0.9) : 44;

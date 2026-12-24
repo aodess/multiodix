@@ -161,24 +161,33 @@ html[data-a11y-contrast] .hz-sky{background:var(--bg)}
 .inl:hover,.inl:focus-visible{color:#1d1405}.inl:hover::after,.inl:focus-visible::after{background:var(--amber)}
 .inl:hover svg{transform:translateX(3px)}
 /* The black hole of the first screen is the door into the 3D platform (owner, 24.12.2026). The canvas draws the hole, this link lies
-   over it; site.js keeps --hx/--hy/--hr equal to the drawing. The invitation is not a plate but a comet (18:21): the canvas draws its
-   head and tail, the words .hole-word are part of the link, and site.js flies them along the near side of the hole until the hole swallows
-   the comet. Without scripts the words stand under the hole. A press makes the hole swallow the screen (.dive, site.js). */
+   over it; site.js keeps --hx/--hy/--hr equal to the drawing. The invitation is a little flag over the hole (20:03; before it was a
+   plate, then a comet): a pole stands by the hole, the flag with the words flies over it and stirs a little. A press makes the hole
+   swallow the screen (.dive, site.js). */
 .hero{--hx:73%;--hy:53%;--hr:min(27vw,42svh)}
 [dir=rtl] .hero{--hx:27%}
 .hole{position:absolute;z-index:3;left:var(--hx);top:var(--hy);width:calc(var(--hr)*.8);height:calc(var(--hr)*.46);margin:calc(var(--hr)*-.23) 0 0 calc(var(--hr)*-.4);border-radius:50%;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
-.hole-word{position:absolute;left:50%;top:calc(100% + 34px);display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:7px 6px;font:650 13.5px/1.25 var(--display);letter-spacing:.03em;color:var(--accent);text-align:center;transform:translateX(-50%);animation:cometin .7s 1.1s both;will-change:transform,opacity}
-.hole.live .hole-word{top:50%;transform:translate(-50%,-50%)}
-@keyframes cometin{from{opacity:0}}
-@media (min-width:861px){.hole-word{font-size:15px;gap:10px}.hole-word .p3d-x{width:16px;height:16px}}
-.hole-word>span{padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,var(--accent) 50%,transparent);text-shadow:0 0 5px var(--bg),0 0 16px var(--bg);transition:border-color .2s}
-.hole:is(:hover,:focus-visible) .hole-word>span{border-bottom-color:var(--accent)}
-.hole:hover .hole-word .p3d-x{transform:scale(1.2)}
-.hole:focus-visible .hole-word{outline:2px solid var(--amber);outline-offset:3px}
-/* a narrow computer screen: the text of the first screen comes close to the hole, so the lead leaves the comet's words room */
-@media (min-width:861px) and (max-width:1160px){
-  .hero .sub{max-width:min(640px,calc(100vw - 400px))}
-}
+.flag{position:absolute;left:50%;bottom:calc(50% + var(--hr)*.27);width:max-content;max-width:calc(100vw - 28px);transform:translateX(calc(-50% + var(--fs,0px)));animation:flagin .8s .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes flagin{from{opacity:0;transform:translate(calc(-50% + var(--fs,0px)),10px)}}
+/* the pole: from a little above the flag down to the plane of the orbits, fading out at the foot */
+.flag-p{position:absolute;inset-inline-start:0;top:-7px;width:2px;height:calc(100% + 7px + var(--hr)*.27);border-radius:2px;background:linear-gradient(var(--amber) 55%,transparent)}
+.flag-p::before{content:"";position:absolute;left:-2px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--amber)}
+/* the cloth: straight at the pole, a swallow tail at the free end; it stirs around the pole */
+.flag-b{--n:11px;position:relative;isolation:isolate;display:flex;align-items:center;gap:9px;min-height:40px;margin-inline-start:2px;padding:8px 24px 8px 13px;font:650 13.5px/1.2 var(--display);letter-spacing:.02em;color:var(--accent);transform-origin:0 50%;animation:flagw 5s ease-in-out infinite;transition:color .2s}
+[dir=rtl] .flag-b{padding:8px 13px 8px 24px;transform-origin:100% 50%}
+.flag-b::before,.flag-b::after{content:"";position:absolute;inset:0;z-index:-2;clip-path:polygon(0 0,100% 0,calc(100% - var(--n)) 50%,100% 100%,0 100%)}
+[dir=rtl] .flag-b::before,[dir=rtl] .flag-b::after{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,var(--n) 50%)}
+.flag-b::before{background:var(--amber)}
+.flag-b::after{inset:1.5px 3px 1.5px 0;z-index:-1;background:var(--surf);transition:background .2s}
+[dir=rtl] .flag-b::after{inset:1.5px 0 1.5px 3px}
+@keyframes flagw{0%,100%{transform:rotate(-.9deg) skewY(-.6deg)}50%{transform:rotate(1deg) skewY(.7deg)}}
+.hole:is(:hover,:focus-visible) .flag-b{color:#1d1405}
+.hole:is(:hover,:focus-visible) .flag-b::after{background:var(--amber)}
+.hole:hover .flag .p3d-x{transform:scale(1.18)}
+.hole:focus-visible .flag-b{outline:2px solid var(--amber);outline-offset:4px}
+@media (min-width:861px){.flag-b{font-size:14.5px;min-height:44px;gap:10px}}
+/* a narrow computer screen: the words stand in two lines, so the flag is narrow enough to step clear of the title */
+@media (min-width:861px) and (max-width:1000px){.flag{max-width:236px}.flag-b{font-size:13.5px}}
 /* the press: a black ball grows out of the hole until it covers the screen, then the universe opens (site.js, "dive") */
 .dive{display:none;position:fixed;z-index:399;left:0;top:0;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:var(--hole);box-shadow:0 0 0 1.5px var(--hole-ring),0 0 16px 5px var(--hole-glow);pointer-events:none;will-change:transform,opacity}
 .p3d-a{display:inline-block;text-decoration:none;-webkit-tap-highlight-color:transparent;outline:0}
