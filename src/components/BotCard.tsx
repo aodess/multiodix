@@ -5,8 +5,16 @@ import { asset } from "@/lib/site";
 /** What the window of a bot shows on the home page; the small page of the bot (BotPage.tsx) shows the same. */
 export function BotCard({ b, t, page }: { b: Bot; t: ReturnType<typeof getTranslator>; page?: boolean }) {
   const Name = page ? "h1" : "h3";
+  // In the window the buttons are small and stay at the top while it scrolls (owner, 24.12.2026); on the page the button is under the text.
+  const actions = (
+    <div className={page ? "actions" : "actions top"}>
+      <a className={b.closed ? "btn ghost" : "btn"} href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{t("btn.open_tg")}</a>
+      {!page && <button type="button" className="btn ghost" popoverTarget={`preview-${b.id}`} popoverTargetAction="hide">{t("btn.close")}</button>}
+    </div>
+  );
   return (
     <>
+      {!page && actions}
       <div className="preview-head">
         <img src={asset(b.img)} alt="" width={56} height={56} loading={page ? "eager" : "lazy"} decoding="async" />
         <div>
@@ -23,10 +31,7 @@ export function BotCard({ b, t, page }: { b: Bot; t: ReturnType<typeof getTransl
           <p className="note">{t("demo.note")}</p>
         </>
       )}
-      <div className="actions">
-        <a className={b.closed ? "btn ghost" : "btn"} href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{t("btn.open_tg")}</a>
-        {!page && <button type="button" className="btn ghost" popoverTarget={`preview-${b.id}`} popoverTargetAction="hide">{t("btn.close")}</button>}
-      </div>
+      {page && actions}
     </>
   );
 }
