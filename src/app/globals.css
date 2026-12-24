@@ -39,6 +39,8 @@ h1,h2,h3,h4,.brand{font-family:var(--display);color:var(--text)}
 a{color:inherit}
 img,video{max-width:100%;display:block}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
+/* long addresses in text break instead of pushing a small phone screen sideways */
+main :is(p,li,dd)>a:not(.btn){overflow-wrap:anywhere}
 /* header: a planet's horizon with an orbit (SiteHeader.tsx; motion in site.js, "Orbit header") */
 html{--h-row:36px;--h-all:96px;--p:.02;scroll-padding-top:48px}
 /* --f goes from 0 (the full arc with the upper row) to 1 (almost a straight line at the very top); site.js moves it with the finger */
@@ -53,41 +55,47 @@ header.top a,header.top .lang{pointer-events:auto}
 /* over the page the glass clears almost completely (owner, 23.12.2026): the page shows through, only the planets stay */
 .over .hz-sky::before{opacity:.5}.over.fold .hz-sky::before{opacity:.22}
 .over .pl span{color:var(--text);text-shadow:0 0 3px var(--bg),0 0 5px var(--bg),0 0 8px var(--bg),0 1px 10px var(--bg)}
-.over .hback{color:var(--text);filter:drop-shadow(0 0 3px var(--bg)) drop-shadow(0 0 5px var(--bg))}
 .over .brand{filter:drop-shadow(0 0 4px var(--bg)) drop-shadow(0 0 6px var(--bg))}
 .hz-line path,.hz-trail path{fill:none;stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .hz-line path{stroke:var(--muted);opacity:.42;stroke-dasharray:.1 8}
 .hz-trail{position:absolute;top:calc(var(--edge) - 4px);height:calc(var(--dip) + 10px);inset-inline-start:0;width:calc(var(--p)*100%);overflow:hidden}
 .hz .hz-trail svg{top:4px}
 .hz-trail path{stroke:var(--accent);stroke-width:1.6;opacity:.65}
-.hrow{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;height:calc(var(--h-row) + 4px);pointer-events:none}
-.hside{display:flex;align-items:center;gap:10px;min-width:0}.hside:last-child{justify-content:flex-end}
-.hrow>.brand,.hside>:not(.hback){opacity:calc(1 - var(--f)*1.8);transform:translateY(calc(var(--f)*-16px))}
-.fold .hrow>.brand,.fold .hside>:not(.hback){pointer-events:none!important;visibility:hidden}
-/* the arrow back stays in the corner, above the line */
-.hback{transform:translateY(calc(var(--f)*-9px))}.fold .hback span{display:none}
+/* upper row (owner, 24.12.2026): the brand on the start side, a row of small long buttons on the end side, room for more */
+.hrow{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:14px;height:calc(var(--h-row) + 4px);pointer-events:none}
+.hacts{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.hrow>.brand,.hacts{opacity:calc(1 - var(--f)*1.8);transform:translateY(calc(var(--f)*-16px))}
+.fold .hrow>.brand,.fold .hacts{pointer-events:none!important;visibility:hidden}
 .brand{display:flex;align-items:center;gap:9px;font-weight:620;letter-spacing:.075em;text-decoration:none;font-size:15.5px;padding:10px 0}
 .brand svg{width:25px;height:25px;overflow:visible}
 .brand span{background:linear-gradient(100deg,var(--text) 20%,var(--lilac) 75%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (forced-colors:active){.brand span{color:CanvasText;background:none}}
 .moon{animation:moon 9s linear infinite}.moon-2{animation-duration:14s;animation-direction:reverse}
 @keyframes moon{to{transform:rotate(360deg)}}
-.hbtn,.hback{--c:9px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:44px;height:44px;padding:0 12px;font:600 12.5px/1 var(--display);color:var(--text);text-decoration:none;white-space:nowrap}
-.hbtn::before{content:"";position:absolute;inset:7px 0;z-index:-2;background:var(--ghost-edge);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));transition:background .2s}
-.hbtn::after{content:"";position:absolute;inset:8px 1px;z-index:-1;background:var(--surf);clip-path:polygon(8.6px 0,100% 0,100% calc(100% - 8.6px),calc(100% - 8.6px) 100%,0 100%,0 8.6px)}
-.hbtn:hover::before,.hbtn[aria-current]::before{background:var(--amber)}
-.hbtn svg,.hback svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.hback{min-width:36px;padding:0 8px 0 0;gap:6px;color:var(--muted);font:550 13px/1 var(--font);transition:color .2s}
-.hback svg{width:18px;height:18px;stroke-width:1.7;transition:transform .25s}
-.hback:hover{color:var(--text)}
-.hback:hover svg{transform:translateX(-3px)}
-[dir=rtl] .hback svg{transform:scaleX(-1)}[dir=rtl] .hback:hover svg{transform:scaleX(-1) translateX(-3px)}
-.lang{position:relative}
-.lang-code{display:none}
-.lang select{appearance:none;-webkit-appearance:none;height:32px;background:var(--surf);color:var(--text);border:1px solid var(--ghost-edge);border-radius:4px;padding:0 28px 0 12px;font:inherit;font-size:13px;cursor:pointer}
-[dir=rtl] .lang select{padding:0 14px 0 30px}
-.lang::after{content:"";position:absolute;inset-inline-end:13px;top:50%;width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+/* small long buttons of the upper row: a cut corner like the site's other buttons; the edge lights up amber */
+.hchip{--c:7px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;font:650 12px/1 var(--font);color:var(--text);text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hchip::before,.hchip::after{content:"";position:absolute;inset:0;z-index:-2;background:var(--ghost-edge);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));transition:background .2s}
+.hchip::after{inset:1px;z-index:-1;background:var(--surf);clip-path:polygon(calc(var(--c) - .4px) 0,100% 0,100% calc(100% - var(--c) + .4px),calc(100% - var(--c) + .4px) 100%,0 100%,0 calc(var(--c) - .4px))}
+.hchip:hover::before,.hchip:focus-within::before{background:var(--amber)}
+.hchip:active{transform:scale(.97)}
+.hchip svg{flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.lang .globe{width:15px;height:15px;stroke-width:1.5;color:var(--muted)}
+.lang .chev{width:13px;height:13px;stroke-width:2;color:var(--muted);margin-inline-start:-2px}
+.lang-code{font:600 11.5px/1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.lang select{position:absolute;inset:-7px -4px;width:calc(100% + 8px);height:44px;opacity:0;padding:0;border:0;font:inherit;font-size:16px;cursor:pointer;appearance:none;-webkit-appearance:none}
 .lang select option{color:#000}
+/* tech news (the ИИИ channel): a small live light */
+.hnews i{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.hnews i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ok);opacity:0;animation:live 2.8s ease-out infinite}
+@keyframes live{0%{transform:scale(.45);opacity:.85}70%,100%{transform:scale(1.25);opacity:0}}
+.hnews .sm{display:none}
+/* the back tab (inner pages): at the start edge under the header; rides up into the corner when the arc straightens */
+.hback{position:absolute;z-index:2;inset-inline-start:0;top:calc(var(--h-all) + 4px + (8px - var(--h-all) - 4px)*var(--f));display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 12px;border:1px solid var(--hair3);border-inline-start:0;border-radius:0 12px 12px 0;background:var(--panel);color:var(--text);font:600 13px/1 var(--font);text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px var(--shade);transition:padding .25s,color .2s}
+[dir=rtl] .hback{border-radius:12px 0 0 12px;padding:0 12px 0 14px}
+.hback svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.hback:hover svg,.hback:focus-visible svg{transform:translateX(-3px)}
+[dir=rtl] .hback svg{transform:scaleX(-1)}[dir=rtl] .hback:hover svg,[dir=rtl] .hback:focus-visible svg{transform:scaleX(-1) translateX(-3px)}
+.fold .hback{height:34px}.fold .hback span{display:none}.fold .hback{padding:0 10px}
 /* the planets stand on the curve: y = edge + sag * 4t(1 - t) */
 .orbit{position:absolute;inset:0}
 .pl,.comet{position:absolute;inset-inline-start:calc(var(--t)*100%);top:calc(var(--edge) + var(--dip)*4*var(--t)*(1 - var(--t))*1)}
@@ -110,16 +118,14 @@ header.top a,header.top .lang{pointer-events:auto}
 @media (min-width:761px){header.top{--e1:27px;--d1:9px}html{--h-row:50px;--h-all:112px;scroll-padding-top:56px}.pl{width:120px;margin-inline-start:-60px}.brand{font-size:17px}.brand svg{width:27px;height:27px}.pl b{width:12px;height:12px;margin-bottom:4px}.pl span{font-size:13px}}
 @media (max-width:760px){
 .hrow{width:calc(100% - 24px);gap:8px}
-.lang select{position:absolute;inset:-7px -6px;width:calc(100% + 12px);height:44px;opacity:0;padding:0!important}
-.lang::after{display:none}
-.lang-code{display:grid;place-items:center;min-width:36px;height:30px;border:1px solid var(--ghost-edge);border-radius:4px;background:var(--surf);font:600 11.5px/1 var(--display);text-transform:uppercase}
-.lang:focus-within .lang-code{border-color:var(--amber)}
-.hback{padding:0;width:40px;justify-content:flex-start}.hback span{display:none}
-.hbtn{padding:0 10px;font-size:11.5px}
-.brand{gap:8px;font-size:15px}.is-page .hbtn{display:none}
+.hacts{gap:6px}
+.hchip{height:30px;padding:0 10px;gap:6px}
+.hback span{display:none}.hback{height:34px;padding:0 10px;top:calc(var(--h-all) - 10px + (18px - var(--h-all))*var(--f))}
+.brand{gap:8px;font-size:15px}
 .pl{width:14.6vw;margin-inline-start:-7.3vw}.pl span{font-size:min(10.8px,2.7vw)}.is-page .pl span{font-size:min(10.5px,2.6vw)}
 }
-@media (max-width:374px){.hbtn{font-size:11px;padding:0 8px}.brand{font-size:14px;gap:6px}.hrow{gap:6px}}
+@media (max-width:519px){.hnews .lg{display:none}.hnews .sm{display:inline}.lang .globe{display:none}}
+@media (max-width:374px){.hchip{padding:0 8px;font-size:11.5px}.brand{font-size:14px;gap:6px}.hrow{gap:6px}}
 @media (forced-colors:active){.hz-sky{background:Canvas}}
 html[data-a11y-contrast] .hz-sky{background:var(--bg)}
 /* hero */
@@ -131,6 +137,18 @@ html[data-a11y-contrast] .hz-sky{background:var(--bg)}
 .kicker{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--font);letter-spacing:.01em;color:var(--text);border:1px solid var(--hair2);border-radius:4px;padding:8px 13px;background:var(--hair0)}
 .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
+/* what we do (owner, 24.12.2026): the line in the chip, the services as small tags under it */
+.ktags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none;max-width:640px}
+.ktags li{font:550 12.5px/1 var(--font);color:var(--body);padding:7px 10px;border:1px solid var(--hair1);border-radius:4px;background:var(--hair0);animation:tagin .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.25s + var(--i)*.07s)}
+@keyframes tagin{from{opacity:0;transform:translateY(6px)}}
+/* "Development" right after the last words of the lead: a small amber button in the line of text */
+.inl{--c:7px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:7px;vertical-align:1px;margin-inline-start:4px;height:30px;padding:0 11px 0 13px;font:650 13px/1 var(--display);letter-spacing:.02em;color:var(--accent);text-decoration:none;white-space:nowrap;transition:color .2s}
+.inl::before,.inl::after{content:"";position:absolute;inset:0;z-index:-2;background:color-mix(in srgb,var(--amber) 70%,transparent);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+.inl::after{inset:1px;z-index:-1;background:var(--surf);clip-path:polygon(calc(var(--c) - .4px) 0,100% 0,100% calc(100% - var(--c) + .4px),calc(100% - var(--c) + .4px) 100%,0 100%,0 calc(var(--c) - .4px));transition:background .2s}
+.inl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+[dir=rtl] .inl svg{scale:-1 1}
+.inl:hover,.inl:focus-visible{color:#1d1405}.inl:hover::after,.inl:focus-visible::after{background:var(--amber)}
+.inl:hover svg{transform:translateX(3px)}
 h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;margin:22px 0 22px;max-width:900px;font-weight:720}
 .grad{color:var(--text)}
 .sub{font-size:clamp(16.5px,1.9vw,19px);line-height:1.6;color:var(--body);max-width:640px}
@@ -203,10 +221,12 @@ section.block{padding:56px 0;position:relative}
 #apps{padding-top:24px}
 .sep-hero{position:relative;z-index:2}
 h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.005em;margin-bottom:40px;font-weight:700}
+/* a quiet line under a section title: these are only some of the projects (owner, 24.12.2026) */
+.sec-note{margin:-28px 0 34px;max-width:620px;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
 .js .reveal.in{opacity:1;transform:none}
 /* app cards */
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:26px}
 .app{position:relative;border-radius:var(--radius);padding:30px;background:var(--card);border:1px solid var(--line);box-shadow:var(--card-shadow);overflow:hidden;isolation:isolate;transition:transform .35s,border-color .35s}
 .app::before{content:"";position:absolute;inset:-40%;z-index:-1;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),var(--glow),transparent 45%);opacity:var(--glow-op);transition:opacity .35s}
 .app:hover{transform:translateY(-4px);border-color:var(--hair4)}
@@ -237,7 +257,15 @@ h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.005em;margin-bottom:40p
 .cab-text .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .cab-text .btn{margin-top:0}
 .cab-link{margin-top:16px!important}
-@media(max-width:720px){.cab-view{aspect-ratio:4/3}.cab-text{padding:22px 20px 24px}.cab-play{width:72px;height:72px}}
+/* the live visualization in place of the picture (site.js); "full screen" where the browser has no full-screen mode of its own */
+.cab-view.live{cursor:default}
+.cab-view.live:hover img{transform:none}
+.cab-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0c0d12;opacity:0;transition:opacity .6s}
+.cab-view iframe.on{opacity:1}
+.cab-view.live .cab-play{opacity:0;pointer-events:none;transition:opacity .3s}
+.cab-view.full{position:fixed;inset:0;z-index:300;aspect-ratio:auto;width:100%;height:100vh;height:100dvh;border-radius:0}
+html.cab-lock,html.cab-lock body{overflow:hidden;overscroll-behavior:none}
+@media(max-width:720px){.cab-view{aspect-ratio:4/3}.cab-view.live{aspect-ratio:4/5}.cab-text{padding:22px 20px 24px}.cab-play{width:72px;height:72px}}
 /* tech */
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .feat{padding:26px;border-radius:18px;background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--line);box-shadow:var(--card-shadow)}
@@ -344,14 +372,19 @@ footer.bot a{color:var(--muted)}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* --- accessibility: the tab at the edge and its panel (SiteTools.tsx, site.js) --- */
-/* Accessibility tab (owner, 19.12.2026): peeks from the screen edge right under the header, at the top of the page only;
-   it scrolls away with the page and slides under the fixed header (z-index below .top). Pulls out on hover, focus or tap. */
-.a11y-tab{position:absolute;z-index:19;inset-inline-start:0;top:calc(var(--h-all) + 2px);width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid var(--hair3);border-inline-start:0;border-radius:0 12px 12px 0;background:var(--panel);color:var(--text);cursor:pointer;opacity:.75;transform:translateX(-26px);transition:transform .25s ease,opacity .25s}
-[dir=rtl] .a11y-tab{border-radius:12px 0 0 12px;transform:translateX(26px)}
-.a11y-tab svg{margin-inline-start:14px;transition:margin .25s ease}
+/* Accessibility tab (owner, 19.12.2026; moved to the end edge 24.12.2026): peeks from the screen edge right under the header, at the top of the page only;
+   it scrolls away with the page and slides under the fixed header (z-index below .top). Only a small arrow shows; it pulls out on hover, focus or tap.
+   The arrow nods towards the screen now and then, so it is clear the tab can be pulled out. */
+/* the edge box keeps the hidden part of the tab off the page: nothing sticks out past the screen, so the page never grows sideways */
+.a11y-edge{position:absolute;z-index:19;inset-inline-end:0;top:calc(var(--h-all) + 4px);width:48px;height:42px;overflow:hidden;pointer-events:none}
+.a11y-tab{--out:28px;position:absolute;inset-inline-end:0;top:0;pointer-events:auto;width:48px;height:42px;display:flex;align-items:center;gap:3px;padding:0 0 0 3px;border:1px solid var(--hair3);border-inline-end:0;border-radius:12px 0 0 12px;background:var(--panel);color:var(--text);cursor:pointer;opacity:.85;transform:translateX(var(--out));transition:transform .25s ease,opacity .25s;-webkit-tap-highlight-color:transparent}
+[dir=rtl] .a11y-tab{--out:-28px;border-radius:0 12px 12px 0;padding:0 3px 0 0}
+.a11y-tab .pull{flex:none;width:15px;height:15px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:nod 3.6s ease-in-out 1.6s 3}
+[dir=rtl] .a11y-tab .pull{scale:-1 1}
+@keyframes nod{0%,30%,100%{transform:translateX(0)}12%{transform:translateX(-4px)}20%{transform:translateX(-1px)}}
+.a11y-tab .man{flex:none;width:21px;height:21px;margin-inline-start:2px}
 .a11y-tab:hover,.a11y-tab:focus-visible,.a11y-tab:active{transform:none;opacity:1}
-.a11y-tab:hover svg,.a11y-tab:focus-visible svg,.a11y-tab:active svg{margin-inline-start:0}
-.a11y{position:fixed;inset:auto;inset-inline-start:12px;top:calc(var(--h-all) + 4px);margin:0;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - var(--h-all) - 16px);max-height:calc(100dvh - var(--h-all) - 16px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 20px 60px var(--shade)}
+.a11y{position:fixed;inset:auto;inset-inline-end:12px;top:calc(var(--h-all) + 4px);margin:0;width:min(290px,calc(100vw - 24px));max-height:calc(100vh - var(--h-all) - 16px);max-height:calc(100dvh - var(--h-all) - 16px);overflow:auto;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 20px 60px var(--shade)}
 .a11y:popover-open{display:grid;gap:8px}
 .a11y-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
 .a11y-head h2{font-size:17px;font-weight:700}

@@ -13,15 +13,18 @@ import { DEFAULT_THEME, THEMES } from "@/lib/themes";
 export function SiteTools({ locale, t }: { locale: Locale; t: Translate }) {
   return (
     <>
-      <button className="a11y-tab" type="button" popoverTarget="a11y" aria-label={t("a11y.title")} title={t("a11y.title")}>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="4.3" r="2.15" fill="currentColor" />
-          <path
-            fill="currentColor"
-            d="M19.9 7.4a1.3 1.3 0 0 0-1.6-.95L12 8.1 5.7 6.45a1.3 1.3 0 1 0-.66 2.52l4.32 1.14v2.9l-2.6 6.55a1.3 1.3 0 0 0 2.42.96L11.98 15l2.8 5.52a1.3 1.3 0 0 0 2.42-.96l-2.6-6.55v-2.9l4.32-1.14c.7-.18 1.11-.9.98-1.57Z"
-          />
-        </svg>
-      </button>
+      <div className="a11y-edge">
+        <button className="a11y-tab" type="button" popoverTarget="a11y" aria-label={t("a11y.title")} title={t("a11y.title")}>
+          <svg className="pull" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5.5 8.5 12l6.5 6.5" /></svg>
+          <svg className="man" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="4.3" r="2.15" fill="currentColor" />
+            <path
+              fill="currentColor"
+              d="M19.9 7.4a1.3 1.3 0 0 0-1.6-.95L12 8.1 5.7 6.45a1.3 1.3 0 1 0-.66 2.52l4.32 1.14v2.9l-2.6 6.55a1.3 1.3 0 0 0 2.42.96L11.98 15l2.8 5.52a1.3 1.3 0 0 0 2.42-.96l-2.6-6.55v-2.9l4.32-1.14c.7-.18 1.11-.9.98-1.57Z"
+            />
+          </svg>
+        </button>
+      </div>
       <div id="a11y" className="a11y" popover="auto" role="dialog" aria-label={t("a11y.title")}>
         <div className="a11y-head">
           <h2>{t("a11y.title")}</h2>

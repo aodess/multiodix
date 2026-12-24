@@ -77,7 +77,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
               <h2>{t(k(`sv.${s}.h`))}</h2>
               <p>{t(k(`sv.${s}.p`))}</p>
               {s === "ai" && (
-                <p className="cab-link"><a className="btn ghost" href={`${asset("/cabinet/")}?lang=${locale}`} target="_blank" rel="noopener">{t("cab.open")}</a></p>
+                <p className="cab-link"><a className="btn ghost" href={`${asset("/cabinet/")}?lang=${locale}#show`} target="_blank" rel="noopener">{t("cab.view")}</a></p>
               )}
               {!NO_TIME.has(s) && (
                 <p className="time">

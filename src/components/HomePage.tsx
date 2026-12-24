@@ -46,9 +46,23 @@ export function HomePage({ locale }: { locale: Locale }) {
           {/* Original multilingual sky animation. */}
           <canvas id="sky" aria-hidden="true" />
           <div className="wrap">
-            <span className="kicker">{t("hero.kicker")}</span>
+            {/* What we do, said at once (owner, 24.12.2026): the line and the services, in every language and for search */}
+            <div className="kick">
+              <span className="kicker">{t("hero.kicker")}</span>
+              <ul className="ktags">
+                {t("hero.tags").split("|").map((x, i) => (
+                  <li key={x} style={{ "--i": i } as React.CSSProperties}>{x}</li>
+                ))}
+              </ul>
+            </div>
             <h1 className="title grad">{t("hero.title")}</h1>
-            <p className="sub">{t("hero.lead")}</p>
+            <p className="sub">
+              {t("hero.lead")}{" "}
+              <a className="inl" href={localePath(locale, "/services/")}>
+                {t("sv.nav")}
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5" /></svg>
+              </a>
+            </p>
           </div>
         </section>
         <section className="tech-orbit-section">
@@ -60,6 +74,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="block" id="apps">
           <div className="wrap">
             <h2 className="sec reveal">{t("apps.title")}</h2>
+            <p className="sec-note reveal">{t("apps.note")}</p>
             <div className="apps">
               {PROJECTS.map((p) => {
                 const st = projectState(p);
@@ -107,6 +122,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="block" id="landings">
           <div className="wrap">
             <h2 className="sec reveal">{t("landings.title")}</h2>
+            <p className="sec-note reveal">{t("landings.note")}</p>
             <div className="rail">
             <div className="carousel reveal" data-loop>
               {LANDINGS.map((l) => (
@@ -130,6 +146,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="block" id="bots">
           <div className="wrap">
             <h2 className="sec reveal">{t("bots.title")}</h2>
+            <p className="sec-note reveal">{t("bots.note")}</p>
             <div className="rail">
             <div className="carousel bots reveal" data-loop>
               {BOTS.map((b) => {
@@ -182,20 +199,21 @@ export function HomePage({ locale }: { locale: Locale }) {
 
         <div className="sep" aria-hidden="true"><span className="orb"><i /><b /></span></div>
 
-        {/* A promo of the control cabinet: public/cabinet/ is a page of its own, built in the "ecosystem" project (docs/MAP.md). */}
+        {/* The ecosystem visualization: public/cabinet/ is a page of its own, built in the "ecosystem" project (docs/MAP.md).
+            One button (owner, 24.12.2026). site.js puts the live 3D page in place of the picture only after the press, so the home page stays light;
+            "Full screen" inside it asks this page for the whole screen where the browser can't do it itself (iPhone). */}
         <section className="block" id="cabinet">
           <div className="wrap">
             <h2 className="sec reveal">{t("cab.h")}</h2>
-            <div className="cab reveal">
-              <a className="cab-view" href={`${asset("/cabinet/")}?lang=${locale}#show`} target="_blank" rel="noopener" aria-label={t("cab.play")}>
+            <div className="cab reveal" data-cab-box>
+              <a className="cab-view" href={`${asset("/cabinet/")}?lang=${locale}#show`} data-cab aria-label={t("cab.view")}>
                 <img src={asset("/cabinet/poster.webp")} alt="" width={1280} height={720} loading="lazy" decoding="async" />
                 <span className="cab-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
               </a>
               <div className="cab-text">
                 <p>{t("cab.p")}</p>
                 <div className="actions">
-                  <a className="btn" href={`${asset("/cabinet/")}?lang=${locale}#show`} target="_blank" rel="noopener">{t("cab.play")}</a>
-                  <a className="btn ghost" href={`${asset("/cabinet/")}?lang=${locale}`} target="_blank" rel="noopener">{t("cab.open")}</a>
+                  <a className="btn" href={`${asset("/cabinet/")}?lang=${locale}#show`} data-cab>{t("cab.view")}</a>
                 </div>
               </div>
             </div>

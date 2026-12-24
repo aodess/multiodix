@@ -178,6 +178,94 @@
     });
   }
 
+  // ---- Back to the very point of the home page (owner, 24.12.2026) ------------------------------------
+  // The home page notes how far the visitor has scrolled when they leave it. Links back home (data-home: the brand,
+  // the back tab) return there instead of to the top; the back tab simply goes back when the visitor came from that page.
+  (function () {
+    var KEY = "mx-y:";
+    function put(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* storage can be blocked */ } }
+    function get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+    function drop(k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } }
+    if (doc.querySelector("header.is-home")) {
+      var path = location.pathname;
+      var note = function () { put(KEY + path, String(Math.round(window.scrollY))); };
+      window.addEventListener("pagehide", note);
+      doc.addEventListener("visibilitychange", function () { if (doc.hidden) note(); });
+      doc.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("a[href]")) note(); }, true);
+      if (get("mx-go") === path) {
+        drop("mx-go");
+        var y = parseInt(get(KEY + path), 10) || 0;
+        var go = function () { if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, left: 0, behavior: "instant" }); };
+        go();
+        requestAnimationFrame(go);
+        window.addEventListener("load", go, { once: true });
+      }
+      return;
+    }
+    doc.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-home],a[data-back]");
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var to = new URL(a.href, location.href), from = null;
+      try { from = doc.referrer ? new URL(doc.referrer) : null; } catch (x) { from = null; }
+      if (a.hasAttribute("data-back") && from && from.origin === location.origin && from.pathname === to.pathname && history.length > 1) {
+        e.preventDefault();
+        history.back(); // the browser itself puts the page back as it was
+        return;
+      }
+      if (a.hasAttribute("data-home") && get(KEY + to.pathname) !== null) {
+        e.preventDefault();
+        put("mx-go", to.pathname);
+        location.assign(to.pathname);
+      }
+    });
+  })();
+
+  // ---- The ecosystem visualization on the home page (#cabinet) --------------------------------------
+  // The picture turns into the live 3D page only after the press, so the home page stays light. The press also starts
+  // the sound for it (an iPhone plays sound only from a press on the page itself). "Full screen" inside it asks this page
+  // to cover the whole screen when the browser has no full-screen mode of its own (iPhone); off screen it stops drawing.
+  doc.querySelectorAll("[data-cab-box]").forEach(function (box) {
+    var view = box.querySelector(".cab-view"), frame = null, full = false, src = view.getAttribute("href");
+    function tell(m) { if (frame && frame.contentWindow) frame.contentWindow.postMessage(m, location.origin); }
+    function setFull(v) {
+      full = v;
+      view.classList.toggle("full", v);
+      root.classList.toggle("cab-lock", v);
+    }
+    function open(e) {
+      e.preventDefault();
+      if (!frame) {
+        try {
+          var X = window.AudioContext || window.webkitAudioContext;
+          if (X && !window.__mxAudio) window.__mxAudio = new X();
+          if (window.__mxAudio && window.__mxAudio.resume) window.__mxAudio.resume();
+        } catch (x) { /* no sound, the picture still works */ }
+        frame = doc.createElement("iframe");
+        frame.src = src.replace("#show", "") + "&embed=1#show";
+        frame.title = view.getAttribute("aria-label") || "Multiodix";
+        frame.setAttribute("allow", "fullscreen; autoplay");
+        frame.setAttribute("allowfullscreen", "");
+        frame.addEventListener("load", function () { frame.classList.add("on"); });
+        view.classList.add("live");
+        view.removeAttribute("href");
+        view.removeAttribute("aria-label");
+        view.appendChild(frame);
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (es) { tell(es[0].isIntersecting || full ? "mx:vis:1" : "mx:vis:0"); }, { threshold: 0.15 }).observe(view);
+        }
+      }
+      var r = view.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > window.innerHeight) view.scrollIntoView({ block: "center", behavior: stillMotion() ? "auto" : "smooth" });
+    }
+    box.querySelectorAll("[data-cab]").forEach(function (a) { a.addEventListener("click", open); });
+    window.addEventListener("message", function (e) {
+      if (!frame || e.source !== frame.contentWindow || e.origin !== location.origin) return;
+      if (e.data === "mx:full") setFull(true);
+      if (e.data === "mx:small") setFull(false);
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && full) { setFull(false); tell("mx:small"); } });
+  });
+
   // ---- Carousels (landings, bots): endless in both directions, arrows at the sides -----------------
   // The tiles are copied twice on each side. When a swipe settles inside the copies, the strip jumps by
   // exactly one full set, which looks the same, so the visitor never reaches an end. Copies are hidden

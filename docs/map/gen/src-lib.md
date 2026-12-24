@@ -29,7 +29,7 @@ Search title of an app page: name plus what the app is, in the page's language (
 
 ### src/lib/site.ts · малый
 Общие настройки сайта: имя, адрес, почта поддержки, Telegram, путь к файлам.
-- **задевает (кто использует):** 19 файлов — components ×12, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
+- **задевает (кто использует):** 20 файлов — components ×13, app ×3, lib ×3, content ×1. ОБЩИЙ ФАЙЛ: править точечно, после — полный `npm run check`
 
 ### src/lib/themes.ts · малый
 Site colours offered in the accessibility panel (owner, 19.12.2026), from dark to light.
