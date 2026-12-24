@@ -60,18 +60,22 @@ export interface Bot {
   img: string;
   desc: MessageKey;
   closed?: boolean;
-  /** Longer text and a live demo shown in a preview window instead of opening the bot. */
+  /** Longer text (words people search for) shown in a window before the bot opens; `demo` adds a live demo to it. */
   long?: MessageKey;
   demo?: string;
 }
 
 export const BOTS: Bot[] = [
-  { id: "media-clean", name: "Media Clean", user: "AIMediaclean_bot", img: "/img/bots/media-clean.webp", desc: "b.mc" },
-  { id: "media-clean-save", name: "Media Clean Save", user: "MediaCleanSave_bot", img: "/img/bots/media-clean-save.webp", desc: "b.mcs" },
-  { id: "chat-xray", name: "Chat X-Ray", user: "ChatXrayBot", img: "/img/bots/chat-xray.webp", desc: "b.xray" },
-  { id: "games", name: "Couple Games", user: "datingamess_bot", img: "/img/bots/games.webp", desc: "b.games" },
-  { id: "reels", name: "Reels Activ", user: "reels_activ_bot", img: "/img/bots/reels.webp", desc: "b.reels" },
-  { id: "bloggers", name: "Bloggers Market", user: "BloggersMarketBot", img: "/img/bots/bloggers.webp", desc: "b.bloggers" },
-  { id: "zigzug", name: "ZigZug", user: "Zigzug_bot", img: "/img/bots/zigzug.webp", desc: "b.zigzug" },
+  { id: "media-clean", name: "Media Clean", user: "AIMediaclean_bot", img: "/img/bots/media-clean.webp", desc: "b.mc", long: "b.mc.long" },
+  { id: "media-clean-save", name: "Media Clean Save", user: "MediaCleanSave_bot", img: "/img/bots/media-clean-save.webp", desc: "b.mcs", long: "b.mcs.long" },
+  { id: "chat-xray", name: "Chat X-Ray", user: "ChatXrayBot", img: "/img/bots/chat-xray.webp", desc: "b.xray", long: "b.xray.long" },
+  { id: "games", name: "Couple Games", user: "datingamess_bot", img: "/img/bots/games.webp", desc: "b.games", long: "b.games.long" },
+  { id: "reels", name: "Reels Activ", user: "reels_activ_bot", img: "/img/bots/reels.webp", desc: "b.reels", long: "b.reels.long" },
+  { id: "bloggers", name: "Bloggers Market", user: "BloggersMarketBot", img: "/img/bots/bloggers.webp", desc: "b.bloggers", long: "b.bloggers.long" },
+  { id: "promo", name: "Promote & Get Subs", user: "SubsFlowBot_bot", img: "/img/bots/promo.webp", desc: "b.promo", long: "b.promo.long" },
+  { id: "mp3", name: "Video to MP3", user: "VideoToMp3SoundBot", img: "/img/bots/mp3.webp", desc: "b.mp3", long: "b.mp3.long" },
+  { id: "nosave", name: "NoSaveChat", user: "NoSaveChatBot", img: "/img/bots/nosave.webp", desc: "b.nosave", long: "b.nosave.long" },
+  { id: "mail", name: "OneTapMail", user: "OneTapMailBot", img: "/img/bots/mail.webp", desc: "b.mail", long: "b.mail.long" },
+  { id: "zigzug", name: "ZigZug", user: "Zigzug_bot", img: "/img/bots/zigzug.webp", desc: "b.zigzug", long: "b.zigzug.long" },
   { id: "crypto", name: "Crypto Bot", user: "criptoviy_bot", img: "/img/bots/crypto.webp", desc: "b.crypto", closed: true, long: "b.crypto.long", demo: "/demo/crypto/" },
 ];

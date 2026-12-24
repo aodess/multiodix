@@ -189,7 +189,7 @@ export function HomePage({ locale }: { locale: Locale }) {
                     </span>
                   </>
                 );
-                return b.demo ? (
+                return b.long ? (
                   <button key={b.id} type="button" className="tile bot" popoverTarget={`preview-${b.id}`}>
                     {inner}
                   </button>
@@ -203,7 +203,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               <button type="button" className="rail-btn prev" data-step="-1" aria-label={t("car.prev")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
               <button type="button" className="rail-btn next" data-step="1" aria-label={t("car.next")}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
             </div>
-            {BOTS.filter((b) => b.demo).map((b) => (
+            {BOTS.filter((b) => b.long).map((b) => (
               <div key={b.id} id={`preview-${b.id}`} className="preview" popover="auto">
                 <div className="preview-head">
                   <img src={asset(b.img)} alt="" width={56} height={56} loading="lazy" decoding="async" />
@@ -213,12 +213,16 @@ export function HomePage({ locale }: { locale: Locale }) {
                   </div>
                 </div>
                 <p>{t(b.long ?? b.desc)}</p>
-                <div className="phone">
-                  <iframe src={asset(b.demo!)} title={b.name} loading="lazy" />
-                </div>
-                <p className="note">{t("demo.note")}</p>
+                {b.demo && (
+                  <>
+                    <div className="phone">
+                      <iframe src={asset(b.demo)} title={b.name} loading="lazy" />
+                    </div>
+                    <p className="note">{t("demo.note")}</p>
+                  </>
+                )}
                 <div className="actions">
-                  <a className="btn ghost" href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{t("btn.open_tg")}</a>
+                  <a className={b.closed ? "btn ghost" : "btn"} href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{t("btn.open_tg")}</a>
                   <button type="button" className="btn ghost" popoverTarget={`preview-${b.id}`} popoverTargetAction="hide">{t("btn.close")}</button>
                 </div>
               </div>
