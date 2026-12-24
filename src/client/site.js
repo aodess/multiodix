@@ -226,50 +226,65 @@
     });
   })();
 
-  // ---- The ecosystem visualization on the home page (#cabinet) --------------------------------------
-  // The picture turns into the live 3D page only after the press, so the home page stays light. The press also starts
-  // the sound for it (an iPhone plays sound only from a press on the page itself). "Full screen" inside it asks this page
-  // to cover the whole screen when the browser has no full-screen mode of its own (iPhone); off screen it stops drawing.
+  // ---- The ecosystem visualization on the home page (#cabinet): a full-screen game --------------------
+  // The press opens the live 3D page over the whole screen at once, on a phone and on a computer: the browser's own full screen
+  // where it has one, otherwise a layer over the page (iPhone). Only the picture is there; the small cross inside it, Back or Esc
+  // close it. The press also starts the sound (an iPhone plays sound only from a press on the page itself). Closed, it stops
+  // drawing and playing; opened again, it goes on from where it was. The home page stays light: nothing loads before the press.
   doc.querySelectorAll("[data-cab-box]").forEach(function (box) {
-    var view = box.querySelector(".cab-view"), frame = null, full = false, src = view.getAttribute("href");
+    var view = box.querySelector(".cab-view"), src = view.getAttribute("href"), layer = null, frame = null, on = false, fs = false, from = null;
     function tell(m) { if (frame && frame.contentWindow) frame.contentWindow.postMessage(m, location.origin); }
-    function setFull(v) {
-      full = v;
-      view.classList.toggle("full", v);
-      root.classList.toggle("cab-lock", v);
-    }
+    function fsEl() { return doc.fullscreenElement || doc.webkitFullscreenElement; }
     function open(e) {
       e.preventDefault();
-      if (!frame) {
-        try {
-          var X = window.AudioContext || window.webkitAudioContext;
-          if (X && !window.__mxAudio) window.__mxAudio = new X();
-          if (window.__mxAudio && window.__mxAudio.resume) window.__mxAudio.resume();
-        } catch (x) { /* no sound, the picture still works */ }
+      if (on) return;
+      from = e.currentTarget;
+      try {
+        var X = window.AudioContext || window.webkitAudioContext;
+        if (X && !window.__mxAudio) window.__mxAudio = new X();
+        if (window.__mxAudio && window.__mxAudio.resume) window.__mxAudio.resume();
+      } catch (x) { /* no sound, the picture still works */ }
+      if (!layer) {
+        layer = doc.createElement("div");
+        layer.className = "cab-game";
+        var img = view.querySelector("img");
+        if (img) layer.style.backgroundImage = "url(" + (img.currentSrc || img.src) + ")";
         frame = doc.createElement("iframe");
-        frame.src = src.replace("#show", "") + "&embed=1#show";
+        frame.src = src.replace("#show", "") + "&embed=1";
         frame.title = view.getAttribute("aria-label") || "Multiodix";
         frame.setAttribute("allow", "fullscreen; autoplay");
-        frame.setAttribute("allowfullscreen", "");
         frame.addEventListener("load", function () { frame.classList.add("on"); });
-        view.classList.add("live");
-        view.removeAttribute("href");
-        view.removeAttribute("aria-label");
-        view.appendChild(frame);
-        if ("IntersectionObserver" in window) {
-          new IntersectionObserver(function (es) { tell(es[0].isIntersecting || full ? "mx:vis:1" : "mx:vis:0"); }, { threshold: 0.15 }).observe(view);
-        }
-      }
-      var r = view.getBoundingClientRect();
-      if (r.top < 60 || r.bottom > window.innerHeight) view.scrollIntoView({ block: "center", behavior: stillMotion() ? "auto" : "smooth" });
+        layer.appendChild(frame);
+        doc.body.appendChild(layer);
+      } else tell("mx:vis:1");
+      on = true;
+      layer.classList.add("on");
+      root.classList.add("cab-lock");
+      var rq = layer.requestFullscreen || layer.webkitRequestFullscreen;
+      if (rq) { try { var p = rq.call(layer); if (p && p.catch) p.catch(function () {}); } catch (x) { /* stays a layer over the page */ } }
+      try { history.pushState({ mxCab: 1 }, ""); } catch (x) { /* Back then leaves the page as before */ }
+      try { frame.focus(); } catch (x) { /* keys still reach the page */ }
+    }
+    function close(byBack) {
+      if (!on) return;
+      on = false;
+      fs = false;
+      tell("mx:vis:0");
+      layer.classList.remove("on");
+      root.classList.remove("cab-lock");
+      if (fsEl()) { try { (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); } catch (x) { /* already out */ } }
+      if (!byBack && history.state && history.state.mxCab) history.back();
+      if (from && from.focus) from.focus({ preventScroll: true });
     }
     box.querySelectorAll("[data-cab]").forEach(function (a) { a.addEventListener("click", open); });
     window.addEventListener("message", function (e) {
-      if (!frame || e.source !== frame.contentWindow || e.origin !== location.origin) return;
-      if (e.data === "mx:full") setFull(true);
-      if (e.data === "mx:small") setFull(false);
+      if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data === "mx:close") close();
     });
-    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && full) { setFull(false); tell("mx:small"); } });
+    window.addEventListener("popstate", function () { close(true); });
+    ["fullscreenchange", "webkitfullscreenchange"].forEach(function (ev) {
+      doc.addEventListener(ev, function () { if (fsEl() === layer) fs = true; else if (fs) close(); }); // Esc or the system gesture left the full screen
+    });
+    doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && on && !fsEl()) close(); });
   });
 
   // ---- Carousels (landings, bots): endless in both directions, arrows at the sides -----------------

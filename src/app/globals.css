@@ -264,14 +264,16 @@ h2.sec{font-size:clamp(28px,4.4vw,44px);letter-spacing:-.005em;margin-bottom:40p
 .cab-text .btn{margin-top:0}
 .cab-link{margin-top:16px!important}
 /* the live visualization in place of the picture (site.js); "full screen" where the browser has no full-screen mode of its own */
-.cab-view.live{cursor:default}
-.cab-view.live:hover img{transform:none}
-.cab-view iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0c0d12;opacity:0;transition:opacity .6s}
-.cab-view iframe.on{opacity:1}
-.cab-view.live .cab-play{opacity:0;pointer-events:none;transition:opacity .3s}
-.cab-view.full{position:fixed;inset:0;z-index:300;aspect-ratio:auto;width:100%;height:100vh;height:100dvh;border-radius:0}
+/* the visualization opens as a full-screen game (site.js): a layer over the whole page with the live 3D page inside; the picture shows while it loads */
+.cab-game{position:fixed;inset:0;z-index:400;width:100%;height:100vh;height:100dvh;display:none;background:#0c0d12 center/cover no-repeat}
+.cab-game.on{display:block}
+.cab-game::before{content:"";position:absolute;inset:0;background:#0c0d12c7}
+.cab-game iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#0c0d12;opacity:0;transition:opacity .5s}
+.cab-game iframe.on{opacity:1}
+.cab-game:fullscreen{width:100%;height:100%}.cab-game:-webkit-full-screen{width:100%;height:100%}
+html.cab-lock main,html.cab-lock footer,html.cab-lock header.top{visibility:hidden}
 html.cab-lock,html.cab-lock body{overflow:hidden;overscroll-behavior:none}
-@media(max-width:720px){.cab-view{aspect-ratio:4/3}.cab-view.live{aspect-ratio:4/5}.cab-text{padding:22px 20px 24px}.cab-play{width:72px;height:72px}}
+@media(max-width:720px){.cab-view{aspect-ratio:4/3}.cab-text{padding:22px 20px 24px}.cab-play{width:72px;height:72px}}
 /* tech */
 .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .feat{padding:26px;border-radius:18px;background:linear-gradient(160deg,var(--surf2),var(--surf));border:1px solid var(--line);box-shadow:var(--card-shadow)}
