@@ -42,9 +42,10 @@ img,video{max-width:100%;display:block}
 /* long addresses in text break instead of pushing a small phone screen sideways */
 main :is(p,li,dd)>a:not(.btn){overflow-wrap:anywhere}
 /* header: a planet's horizon with an orbit (SiteHeader.tsx; motion in site.js, "Orbit header") */
-html{--h-row:36px;--h-all:96px;--p:.02;scroll-padding-top:48px}
-/* --f goes from 0 (the full arc with the upper row) to 1 (almost a straight line at the very top); site.js moves it with the finger */
-header.top{position:fixed;inset:0 0 auto;height:var(--h-all);z-index:20;pointer-events:none;--f:0;--e1:23px;--d1:7px;--edge:calc(var(--h-all)*.68 + (var(--e1) - var(--h-all)*.68)*var(--f));--dip:calc(var(--h-all)*.32 + (var(--d1) - var(--h-all)*.32)*var(--f))}
+html{--h-row:36px;--h-all:96px;--p:.02;scroll-padding-top:54px}
+/* --f goes from 0 (the full arc with the upper row) to 1 (a shallow arc from the very top corners, owner 24.12.2026); site.js moves it with the finger.
+   Folded, the names hang under the planets (above there is no room at the corners) and a small arrow in the middle leads to the top of the page */
+header.top{position:fixed;inset:0 0 auto;height:var(--h-all);z-index:20;pointer-events:none;--f:0;--e1:0px;--d1:24px;--edge:calc(var(--h-all)*.68 + (var(--e1) - var(--h-all)*.68)*var(--f));--dip:calc(var(--h-all)*.32 + (var(--d1) - var(--h-all)*.32)*var(--f))}
 header.top a,header.top .lang{pointer-events:auto}
 .hz{position:absolute;inset:0;container-type:inline-size}
 .hz svg{position:absolute;top:0;inset-inline-start:0;width:100cqw;height:var(--dip);overflow:visible}
@@ -100,7 +101,7 @@ header.top a,header.top .lang{pointer-events:auto}
 .orbit{position:absolute;inset:0}
 .pl,.comet{position:absolute;inset-inline-start:calc(var(--t)*100%);top:calc(var(--edge) + var(--dip)*4*var(--t)*(1 - var(--t))*1)}
 .pl{width:88px;height:44px;margin-inline-start:-44px;margin-top:-34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.pl span{white-space:nowrap;font:550 13px/1.2 var(--font);color:var(--muted);transition:color .25s}
+.pl span{--drop:17px;white-space:nowrap;font:550 13px/1.2 var(--font);color:var(--muted);transition:color .25s;transform:translateY(calc(var(--f)*(1.2em + var(--drop))));opacity:max(calc(1 - var(--f)*3),calc(var(--f)*3 - 2))}
 .pl b{position:relative;flex:none;width:10px;height:10px;margin-bottom:5px;opacity:.82;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9,transparent 38%),linear-gradient(165deg,var(--c1) 0 34%,var(--c2) 34% 52%,var(--c1) 52% 68%,var(--c2) 68%);transition:transform .45s cubic-bezier(.3,1.7,.5,1),box-shadow .3s,opacity .3s}
 .pl-violet{--c1:#a795ff;--c2:#7a63ea}.pl-amber{--c1:#ffc46b;--c2:#d98527}.pl-rose{--c1:#ff9cc6;--c2:#e0639b}.pl-mint{--c1:#5fe9d0;--c2:#23ab95}.pl-blue{--c1:#86b4ff;--c2:#4a78e0}.pl-moon{--c1:#e9e6df;--c2:#aaa69d}
 .pl-amber b::before,.pl-blue b::before{content:"";position:absolute;inset:1.5px -4px;border:1px solid var(--c1);border-radius:50%;transform:rotate(-22deg);opacity:.75}
@@ -114,15 +115,20 @@ header.top a,header.top .lang{pointer-events:auto}
 .pl.hit b{animation:hit .8s cubic-bezier(.3,1.7,.5,1)}
 @keyframes hit{35%{transform:scale(1.45);box-shadow:0 0 11px 2px var(--c1);opacity:1}}
 @keyframes sat{to{transform:rotate(360deg) translateX(9px)}}
+/* folded: a small arrow in the middle, above the lowest point of the arc — back to the top of the page */
+header.top .htop{position:absolute;z-index:3;left:50%;top:0;width:46px;height:calc(var(--d1) + 4px);margin-left:-23px;display:grid;place-items:center;padding-bottom:6px;color:var(--accent);opacity:calc(var(--f)*3 - 2);visibility:hidden;pointer-events:none;-webkit-tap-highlight-color:transparent}
+header.top.fold .htop{visibility:visible;pointer-events:auto}
+.htop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 3px var(--bg)) drop-shadow(0 0 5px var(--bg));transition:transform .25s}
+.htop:hover svg,.htop:focus-visible svg{transform:translateY(-2px)}.htop:active svg{transform:translateY(-3px) scale(.92)}
 .comet{--t:var(--p);width:6px;height:6px;margin:-3px;border-radius:50%;background:radial-gradient(circle,#fff 20%,var(--amber) 65%);box-shadow:0 0 7px 1px #ffb64899;pointer-events:none}
-@media (min-width:761px){header.top{--e1:27px;--d1:9px}html{--h-row:50px;--h-all:112px;scroll-padding-top:56px}.pl{width:120px;margin-inline-start:-60px}.brand{font-size:17px}.brand svg{width:27px;height:27px}.pl b{width:12px;height:12px;margin-bottom:4px}.pl span{font-size:13px}}
+@media (min-width:761px){header.top{--e1:0px;--d1:30px}html{--h-row:50px;--h-all:112px;scroll-padding-top:66px}.pl span{--drop:19px}.pl{width:120px;margin-inline-start:-60px}.brand{font-size:17px}.brand svg{width:27px;height:27px}.pl b{width:12px;height:12px;margin-bottom:4px}.pl span{font-size:13px}}
 @media (max-width:760px){
 .hrow{width:calc(100% - 24px);gap:8px}
 .hacts{gap:6px}
 .hchip{height:30px;padding:0 10px;gap:6px}
 .hback span{display:none}.hback{height:34px;padding:0 10px;top:calc(var(--h-all) - 10px + (18px - var(--h-all))*var(--f))}
 .brand{gap:8px;font-size:15px}
-.pl{width:14.6vw;margin-inline-start:-7.3vw}.pl span{font-size:min(10.8px,2.7vw)}.is-page .pl span{font-size:min(10.5px,2.6vw)}
+.pl{width:14.6vw;margin-inline-start:-7.3vw}.pl span{font-size:min(10.8px,2.7vw)}.is-page .pl span{font-size:min(10.2px,2.55vw);letter-spacing:-.025em}[dir=rtl] .is-page .pl span{letter-spacing:0}
 }
 @media (max-width:519px){.hnews .lg{display:none}.hnews .sm{display:inline}.lang .globe{display:none}}
 @media (max-width:374px){.hchip{padding:0 8px;font-size:11.5px}.brand{font-size:14px;gap:6px}.hrow{gap:6px}}
@@ -154,7 +160,7 @@ h1.title{font-size:clamp(36px,7vw,76px);line-height:1.06;letter-spacing:-.01em;m
 .sub{font-size:clamp(16.5px,1.9vw,19px);line-height:1.6;color:var(--body);max-width:640px}
 /* Technology planet between the hero and the projects: three rings of plates, each plate painted as its brand
    (colours in src/content/tech-icons.ts, logos in public/img/tech.svg). Layers: 10-40 far plates, 50 planet, 51 lines, 60-99 near plates. */
-.tech-orbit-section{position:relative;overflow:hidden;padding:40px 0 44px}
+.tech-orbit-section{position:relative;overflow:hidden;padding:68px 0 100px}
 .tech-orbit-section .wrap{position:relative}
 .tech-orbit{--card-w:94px;--card-h:66px;--planet-size:330px;--planet-hi:#27333b;--planet-mid:#192229;--planet-lo:#141b22;--planet-land:#c6f2dc;position:relative;isolation:isolate;width:100%;max-width:900px;margin:0 auto;height:430px;outline:none;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:grab;align-self:center}
 html[data-a11y-theme=graphite] .tech-orbit{--planet-hi:#27333b;--planet-mid:#192229;--planet-lo:#141b22;--planet-land:#c6f2dc}
@@ -189,7 +195,7 @@ html[data-a11y-font] .tech-card{font-family:var(--font)}
 html[data-a11y-contrast] .tech-card{outline:2px solid var(--body)}
 html[data-a11y-still] .techs li .tech-card::after{animation:none}
 @media (max-width:760px){.tech-orbit{--planet-size:290px;height:390px;max-width:600px}}
-@media (max-width:600px){.tech-orbit{--card-w:66px;--card-h:50px;--planet-size:262px;height:350px}.tech-card{font-size:8.5px;gap:4px;border-radius:11px;padding:0 3px}.tech-card svg{width:21px;height:21px}.tech-orbit-section{padding:34px 0 38px}}
+@media (max-width:600px){.tech-orbit{--card-w:66px;--card-h:50px;--planet-size:262px;height:350px}.tech-card{font-size:8.5px;gap:4px;border-radius:11px;padding:0 3px}.tech-card svg{width:21px;height:21px}.tech-orbit-section{padding:64px 0 86px}}
 @media (prefers-reduced-motion:reduce){.techs li .tech-card::after{animation:none}}
 /* Buttons: chamfered panels of an audio device.
    Primary: an amber key with a small level meter that plays on hover.

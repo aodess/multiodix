@@ -11,6 +11,7 @@ import { Logo } from "./Logo";
  * reaches a planet exactly when its section comes up (src/client/site.js, "Orbit header"). Scrolling down
  * hides the upper row and straightens the arc into a thin line at the very top; scrolling up brings everything back.
  * Upper row (owner, 24.12.2026): the brand on the start side, small long buttons on the end side (language, tech news; room for more).
+ * Folded (owner, 24.12.2026): the arc runs from the very top corners, the names hang under the planets, a small arrow in the middle leads to the top.
  * Inner pages get a back tab at the start edge right under the header; it rides up into the corner when the arc straightens.
  * Links back to the home page carry data-home: site.js returns the visitor to the very point of the home page they left.
  */
@@ -80,6 +81,9 @@ export function SiteHeader({ locale, t, path, variant = "page", back }: Props) {
         ))}
         <i className="comet" aria-hidden="true" />
       </nav>
+      <a className="htop" href="#top" aria-label={t("nav.top")} title={t("nav.top")} data-top="">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 14.5 12 8l6.5 6.5" /></svg>
+      </a>
     </header>
   );
 }

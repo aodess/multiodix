@@ -73,7 +73,13 @@
       last = y; wake();
     }, { passive: true });
     hdr.classList.toggle("over", last > 24); // a page opened in the middle
-    hdr.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible")) { goal = 0; wake(); } }); // keyboard: show everything
+    hdr.addEventListener("focusin", function (e) { if (e.target.matches(":focus-visible") && !e.target.hasAttribute("data-top")) { goal = 0; wake(); } }); // keyboard: show everything
+    var up = hdr.querySelector("[data-top]"); // the small arrow of the folded arc: back to the top of the page
+    if (up) up.addEventListener("click", function (e) {
+      e.preventDefault();
+      var still = root.hasAttribute("data-a11y-still") || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
+    });
     if (last > 120) { goal = 1; bend(1); }
     window.addEventListener("resize", wake);
     window.addEventListener("load", wake);
