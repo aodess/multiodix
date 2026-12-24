@@ -1,5 +1,5 @@
 <!-- Сгенерировано tools/map/gen.mjs. Руками не править: запусти `node tools/map/gen.mjs`. -->
-# src/components — узлов: 18
+# src/components — узлов: 20
 
 Назад: [карта проекта](../../MAP.md). Найти один файл: `grep -A6 '^### <путь>' docs/map/gen/src-components.md`.
 
@@ -13,6 +13,16 @@ Animated phone screen for an app page. Pure CSS animation, no video download.
 - берёт из: content/apps.ts, lib/site.ts
 - **задевает (кто использует):** components/AppPage.tsx
 
+### src/components/BotCard.tsx · малый
+What the window of a bot shows on the home page; the small page of the bot (BotPage.tsx) shows the same.
+- берёт из: content/showcase.ts, lib/i18n.ts, lib/site.ts
+- **задевает (кто использует):** components/BotPage.tsx, components/HomePage.tsx
+
+### src/components/BotPage.tsx · малый
+_(нет описания: добавь первую строку-комментарий в файл или запись в tools/map/notes.json)_
+- берёт из: components/BotCard.tsx, components/SiteFooter.tsx, components/SiteHeader.tsx, content/showcase.ts, lib/i18n.ts, lib/metadata.ts
+- **задевает (кто использует):** app/(en)/*, app/[lang]/*
+
 ### src/components/DocPage.tsx · малый
 The page the arrow in the header leads to: the app the document belongs to.
 - берёт из: components/SiteFooter.tsx, components/SiteHeader.tsx, lib/i18n.ts
@@ -24,7 +34,7 @@ The page the arrow in the header leads to: the app the document belongs to.
 
 ### src/components/HomePage.tsx · средний
 "How we build" cards, in selling order: what you get, where, how, how fast, then languages and privacy.
-- берёт из: components/FeatureIcon.tsx, components/SiteFooter.tsx, components/SiteHeader.tsx, components/StoreBadges.tsx, components/TechCarousel.tsx, content/apps.ts, content/showcase.ts, lib/fonts.ts, lib/i18n.ts, lib/site.ts
+- берёт из: components/BotCard.tsx, components/FeatureIcon.tsx, components/SiteFooter.tsx, components/SiteHeader.tsx, components/StoreBadges.tsx, components/TechCarousel.tsx, content/apps.ts, content/showcase.ts, lib/fonts.ts, lib/i18n.ts, lib/site.ts
 - **задевает (кто использует):** app/(en)/*, app/[lang]/*
 
 ### src/components/InfoPages.tsx · малый
@@ -59,12 +69,12 @@ What the team builds: one section each, with the usual timeline. The keys are sv
 ### src/components/SiteFooter.tsx · малый
 Подвал: права, политика, доступность, почта.
 - берёт из: lib/i18n.ts, lib/site.ts
-- **задевает (кто использует):** app/(en)/*, components/AppPage.tsx, components/DocPage.tsx, components/HomePage.tsx, components/InfoPages.tsx, components/LegalPage.tsx, components/ServicesPage.tsx, components/TesterPage.tsx
+- **задевает (кто использует):** app/(en)/*, components/AppPage.tsx, components/BotPage.tsx, components/DocPage.tsx, components/HomePage.tsx, components/InfoPages.tsx, components/LegalPage.tsx, components/ServicesPage.tsx, components/TesterPage.tsx
 
 ### src/components/SiteHeader.tsx · малый
 Шапка: логотип, разделы, выбор языка.
 - берёт из: components/LanguageSwitcher.tsx, components/Logo.tsx, lib/i18n.ts, lib/site.ts
-- **задевает (кто использует):** app/(en)/*, components/AppPage.tsx, components/DocPage.tsx, components/HomePage.tsx, components/InfoPages.tsx, components/LegalPage.tsx, components/ServicesPage.tsx, components/TesterPage.tsx, components/ZigzugTransfer.tsx
+- **задевает (кто использует):** app/(en)/*, components/AppPage.tsx, components/BotPage.tsx, components/DocPage.tsx, components/HomePage.tsx, components/InfoPages.tsx, components/LegalPage.tsx, components/ServicesPage.tsx, components/TesterPage.tsx, components/ZigzugTransfer.tsx
 
 ### src/components/SiteTools.tsx · малый
 Two small helpers present on every page; their behaviour is in src/client/site.js.

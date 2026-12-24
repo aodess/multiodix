@@ -1,0 +1,32 @@
+import type { Bot } from "@/content/showcase";
+import type { getTranslator } from "@/lib/i18n";
+import { asset } from "@/lib/site";
+
+/** What the window of a bot shows on the home page; the small page of the bot (BotPage.tsx) shows the same. */
+export function BotCard({ b, t, page }: { b: Bot; t: ReturnType<typeof getTranslator>; page?: boolean }) {
+  const Name = page ? "h1" : "h3";
+  return (
+    <>
+      <div className="preview-head">
+        <img src={asset(b.img)} alt="" width={56} height={56} loading={page ? "eager" : "lazy"} decoding="async" />
+        <div>
+          <Name>{b.name}</Name>
+          {b.closed && <span className="badge static">{t("badge.private")}</span>}
+        </div>
+      </div>
+      <p>{t(b.long ?? b.desc)}</p>
+      {b.demo && (
+        <>
+          <div className="phone">
+            <iframe src={asset(b.demo)} title={b.name} loading="lazy" />
+          </div>
+          <p className="note">{t("demo.note")}</p>
+        </>
+      )}
+      <div className="actions">
+        <a className={b.closed ? "btn ghost" : "btn"} href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{t("btn.open_tg")}</a>
+        {!page && <button type="button" className="btn ghost" popoverTarget={`preview-${b.id}`} popoverTargetAction="hide">{t("btn.close")}</button>}
+      </div>
+    </>
+  );
+}

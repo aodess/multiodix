@@ -737,6 +737,15 @@ function createTechGlobe(canvas, scene) {
     measure();
   });
 
+  // A bot in the strip has a small page of its own; here the same card opens as a window over the page.
+  doc.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-preview]");
+    var win = a && doc.getElementById(a.getAttribute("data-preview"));
+    if (!win || !win.showPopover || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    win.showPopover();
+  });
+
   doc.querySelectorAll("[data-loop]").forEach(function (strip) {
     var originals = Array.prototype.slice.call(strip.children);
     if (originals.length < 2) return;

@@ -2,10 +2,11 @@ import type React from "react";
 import Link from "next/link";
 import { preload } from "react-dom";
 import { appSlug, EXTERNAL_TESTER_PAGES, getApp, PROJECTS, projectState, TESTER_PAGES } from "@/content/apps";
-import { BOTS, LANDINGS, landingUrl } from "@/content/showcase";
+import { BOTS, botPath, LANDINGS, landingUrl } from "@/content/showcase";
 import { getTranslator, localePath, type Locale, type MessageKey } from "@/lib/i18n";
 import { MONO_FONT } from "@/lib/fonts";
 import { asset, CONTACT_EMAIL, SUPPORT_TELEGRAM } from "@/lib/site";
+import { BotCard } from "./BotCard";
 import { FeatureIcon, type FeatureIconName } from "./FeatureIcon";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
@@ -189,12 +190,12 @@ export function HomePage({ locale }: { locale: Locale }) {
                     </span>
                   </>
                 );
-                return b.long ? (
+                return b.long && b.closed ? (
                   <button key={b.id} type="button" className="tile bot" popoverTarget={`preview-${b.id}`}>
                     {inner}
                   </button>
                 ) : (
-                  <a key={b.id} className="tile bot" href={`https://t.me/${b.user}`} target="_blank" rel="noopener">
+                  <a key={b.id} className="tile bot" href={localePath(locale, botPath(b))} data-preview={`preview-${b.id}`}>
                     {inner}
                   </a>
                 );
@@ -205,26 +206,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             </div>
             {BOTS.filter((b) => b.long).map((b) => (
               <div key={b.id} id={`preview-${b.id}`} className="preview" popover="auto">
-                <div className="preview-head">
-                  <img src={asset(b.img)} alt="" width={56} height={56} loading="lazy" decoding="async" />
-                  <div>
-                    <h3>{b.name}</h3>
-                    {b.closed && <span className="badge static">{t("badge.private")}</span>}
-                  </div>
-                </div>
-                <p>{t(b.long ?? b.desc)}</p>
-                {b.demo && (
-                  <>
-                    <div className="phone">
-                      <iframe src={asset(b.demo)} title={b.name} loading="lazy" />
-                    </div>
-                    <p className="note">{t("demo.note")}</p>
-                  </>
-                )}
-                <div className="actions">
-                  <a className={b.closed ? "btn ghost" : "btn"} href={`https://t.me/${b.user}`} target="_blank" rel="noopener">{t("btn.open_tg")}</a>
-                  <button type="button" className="btn ghost" popoverTarget={`preview-${b.id}`} popoverTargetAction="hide">{t("btn.close")}</button>
-                </div>
+                <BotCard b={b} t={t} />
               </div>
             ))}
           </div>

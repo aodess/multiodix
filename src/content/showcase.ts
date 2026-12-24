@@ -79,3 +79,7 @@ export const BOTS: Bot[] = [
   { id: "zigzug", name: "ZigZug", user: "Zigzug_bot", img: "/img/bots/zigzug.webp", desc: "b.zigzug", long: "b.zigzug.long" },
   { id: "crypto", name: "Crypto Bot", user: "criptoviy_bot", img: "/img/bots/crypto.webp", desc: "b.crypto", closed: true, long: "b.crypto.long", demo: "/demo/crypto/" },
 ];
+
+/** Bots with a small page of their own at /bots/<id>/ (in all languages); a closed bot has only its window. */
+export const BOT_PAGES = BOTS.filter((b) => b.long && !b.closed);
+export const botPath = (b: Bot) => `/bots/${b.id}/`;

@@ -592,6 +592,7 @@ a.store:hover{transform:translateY(-2px);box-shadow:0 8px 26px #4f6bff40}
 button.tile{font:inherit;cursor:pointer;padding:0}
 button.tile.bot{padding:22px 18px 20px}
 .preview{margin:auto;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,var(--surf2),var(--surf));color:var(--text);box-shadow:0 30px 90px var(--shade)}
+.preview.bot-page{margin:140px auto 64px;max-height:none}.preview-head h1{font-size:24px;margin:0}
 .preview::backdrop{background:#03040acc;backdrop-filter:blur(6px)}
 .preview-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
 .preview-head img{width:56px;height:56px;border-radius:50%}

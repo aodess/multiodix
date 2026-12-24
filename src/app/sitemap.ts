@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { MetadataRoute } from "next";
 import { LOCALES, localePath } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
+import { BOT_PAGES, botPath } from "@/content/showcase";
 
 export const dynamic = "force-static";
 
@@ -31,7 +32,7 @@ const BUILT = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
-  for (const page of LOCALIZED) {
+  for (const page of [...LOCALIZED, ...BOT_PAGES.map(botPath)]) {
     for (const l of LOCALES) {
       const languages: Record<string, string> = {};
       for (const o of LOCALES) languages[o] = `${SITE_URL}${localePath(o, page)}`;
