@@ -41,6 +41,11 @@ img,video{max-width:100%;display:block}
 .wrap{width:min(1120px,100% - 40px);margin:0 auto}
 /* long addresses in text break instead of pushing a small phone screen sideways */
 main :is(p,li,dd)>a:not(.btn){overflow-wrap:anywhere}
+/* the skin of the site: a barely visible living universe far behind everything (site.js adds the video after the page has loaded; dark themes only) */
+.skin{position:fixed;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;mix-blend-mode:screen;transition:opacity 3s}
+.skin.on{opacity:.17}
+html[data-a11y-theme=mist] .skin,html[data-a11y-theme=sand] .skin,html[data-a11y-theme=white] .skin,html[data-a11y-contrast] .skin,html[data-a11y-still] .skin,html.cab-lock .skin{display:none}
+@media (prefers-reduced-motion:reduce){.skin{display:none}}
 /* header: a planet's horizon with an orbit (SiteHeader.tsx; motion in site.js, "Orbit header") */
 html{--h-row:36px;--h-all:96px;--p:.02;scroll-padding-top:54px}
 /* --f goes from 0 (the full arc with the upper row) to 1 (a shallow arc from the very top corners, owner 24.12.2026); site.js moves it with the finger.

@@ -226,6 +226,41 @@
     });
   })();
 
+  // ---- The skin of the site: a barely visible living universe far behind everything (owner, 24.12.2026) ----
+  // A short dim loop filmed from the 3D ecosystem (public/bg/universe.mp4, no text). It is added only after the page has loaded
+  // and rested, so it costs the first screen nothing; not on light themes, with motion switched off, or on a saving connection.
+  (function () {
+    var v = null, quiet = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function fits() {
+      var th = root.getAttribute("data-a11y-theme");
+      return !(th === "mist" || th === "sand" || th === "white") && !root.hasAttribute("data-a11y-still") && !root.hasAttribute("data-a11y-contrast") &&
+        !quiet.matches && !doc.hidden && !root.classList.contains("cab-lock");
+    }
+    function sync() {
+      if (!fits()) { if (v && !v.paused) v.pause(); return; }
+      if (!v) {
+        var c = navigator.connection;
+        if (c && (c.saveData || /2g/.test(c.effectiveType || ""))) return;
+        v = doc.createElement("video");
+        v.className = "skin";
+        v.muted = true; v.loop = true; v.playsInline = true;
+        v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.setAttribute("tabindex", "-1");
+        v.setAttribute("disablepictureinpicture", ""); v.setAttribute("disableremoteplayback", "");
+        v.preload = "auto";
+        v.poster = "/bg/universe.jpg";
+        v.src = "/bg/universe.mp4";
+        doc.body.insertBefore(v, doc.body.firstChild);
+        requestAnimationFrame(function () { requestAnimationFrame(function () { v.classList.add("on"); }); });
+      }
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* the phone saves power: the still picture stays */ });
+    }
+    function later() { setTimeout(sync, 1400); }
+    if (doc.readyState === "complete") later(); else window.addEventListener("load", later);
+    doc.addEventListener("visibilitychange", function () { if (v) sync(); });
+    if ("MutationObserver" in window) new MutationObserver(function () { if (v) sync(); }).observe(root, { attributes: true, attributeFilter: ["data-a11y-theme", "data-a11y-still", "data-a11y-contrast", "class"] });
+  })();
+
   // ---- The ecosystem visualization on the home page (#cabinet): a full-screen game --------------------
   // The press opens the live 3D page over the whole screen at once, on a phone and on a computer: the browser's own full screen
   // where it has one, otherwise a layer over the page (iPhone). Only the picture is there; the small cross inside it, Back or Esc
