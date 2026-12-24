@@ -261,13 +261,16 @@
     if ("MutationObserver" in window) new MutationObserver(function () { if (v) sync(); }).observe(root, { attributes: true, attributeFilter: ["data-a11y-theme", "data-a11y-still", "data-a11y-contrast", "class"] });
   })();
 
-  // ---- The ecosystem visualization on the home page (#cabinet): a full-screen game --------------------
-  // The press opens the live 3D page over the whole screen at once, on a phone and on a computer: the browser's own full screen
-  // where it has one, otherwise a layer over the page (iPhone). Only the picture is there; the small cross inside it, Back or Esc
-  // close it. The press also starts the sound (an iPhone plays sound only from a press on the page itself). Closed, it stops
-  // drawing and playing; opened again, it goes on from where it was. The home page stays light: nothing loads before the press.
-  doc.querySelectorAll("[data-cab-box]").forEach(function (box) {
-    var view = box.querySelector(".cab-view"), src = view.getAttribute("href"), layer = null, frame = null, on = false, fs = false, from = null;
+  // ---- The 3D platform: a full-screen game ----------------------------------------------------------
+  // Every plate with data-cab (the black hole of the first screen and the one lower on the page) opens the live 3D page over the
+  // whole screen at once, on a phone and on a computer: the browser's own full screen where it has one, otherwise a layer over
+  // the page (iPhone). Only the picture is there; the small cross inside it, Back or Esc close it. The press also starts the sound
+  // (an iPhone plays sound only from a press on the page itself). Closed, it stops drawing and playing; opened again, it goes on
+  // from where it was. The page stays light: nothing loads before the press.
+  (function () {
+    var links = doc.querySelectorAll("[data-cab]");
+    if (!links.length) return;
+    var layer = null, frame = null, on = false, fs = false, from = null;
     function tell(m) { if (frame && frame.contentWindow) frame.contentWindow.postMessage(m, location.origin); }
     function fsEl() { return doc.fullscreenElement || doc.webkitFullscreenElement; }
     function open(e) {
@@ -280,13 +283,13 @@
         if (window.__mxAudio && window.__mxAudio.resume) window.__mxAudio.resume();
       } catch (x) { /* no sound, the picture still works */ }
       if (!layer) {
+        var src = from.getAttribute("href");
         layer = doc.createElement("div");
         layer.className = "cab-game";
-        var img = view.querySelector("img");
-        if (img) layer.style.backgroundImage = "url(" + (img.currentSrc || img.src) + ")";
+        layer.style.backgroundImage = "url(" + src.split("?")[0] + "poster.webp)";
         frame = doc.createElement("iframe");
         frame.src = src.replace("#show", "") + "&embed=1";
-        frame.title = view.getAttribute("aria-label") || "Multiodix";
+        frame.title = (from.textContent || "").trim() || "Multiodix 3D";
         frame.setAttribute("allow", "fullscreen; autoplay");
         frame.addEventListener("load", function () { frame.classList.add("on"); });
         layer.appendChild(frame);
@@ -311,7 +314,7 @@
       if (!byBack && history.state && history.state.mxCab) history.back();
       if (from && from.focus) from.focus({ preventScroll: true });
     }
-    box.querySelectorAll("[data-cab]").forEach(function (a) { a.addEventListener("click", open); });
+    links.forEach(function (a) { a.addEventListener("click", open); });
     window.addEventListener("message", function (e) {
       if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data === "mx:close") close();
     });
@@ -320,7 +323,7 @@
       doc.addEventListener(ev, function () { if (fsEl() === layer) fs = true; else if (fs) close(); }); // Esc or the system gesture left the full screen
     });
     doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && on && !fsEl()) close(); });
-  });
+  })();
 
   // ---- Carousels (landings, bots): endless in both directions, arrows at the sides -----------------
   // The tiles are copied twice on each side. When a swipe settles inside the copies, the strip jumps by
@@ -784,8 +787,10 @@ function createTechGlobe(canvas, scene) {
   });
 
   // ---- Hero animation ----------------------------------------------------------------------------
-  // A glowing core with three orbits and a few greetings on them (owner, 23.12.2026: the core with its rings stays, but
-  // lower than the header's arc and with far fewer words). The words take turns until every language has been shown.
+  // A black hole with three orbits and a few greetings on them (owner, 23.12.2026: the core with its rings stays, but
+  // lower than the header's arc and with far fewer words; 24.12.2026: the core looks like the black hole of the 3D platform
+  // and opens it — the link .hole lies over it, and this code keeps the link where the hole is drawn).
+  // The words take turns until every language has been shown.
   // A spark carries a word up to one of the planets on the header's arc, and that planet answers with a jump.
   // Runs only while the hero is on screen and the tab is visible; one still frame with reduced motion.
   var cv = doc.getElementById("sky");
@@ -850,7 +855,44 @@ function createTechGlobe(canvas, scene) {
     };
   }
   var colors = skyColors();
-  var core, spark;
+  var core, spark, disc, ball;
+  // The black hole: a disc of hot matter with streaks (it turns) and a black ball with a ring of light. Drawn once, stamped every frame.
+  function makeHole() {
+    var S = 512, m = S / 2, seed = 7, i;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    disc = makeCanvas(S, S);
+    var g = disc.getContext("2d"), grad = g.createRadialGradient(m, m, m * 0.34, m, m, m);
+    [[0, "rgba(255,240,205,0)"], [0.08, "rgba(255,240,205,0.95)"], [0.3, "rgba(255,176,72,0.62)"], [0.62, "rgba(255,110,64,0.24)"], [1, "rgba(255,90,60,0)"]]
+      .forEach(function (s) { grad.addColorStop(s[0], s[1]); });
+    g.fillStyle = grad;
+    g.fillRect(0, 0, S, S);
+    g.globalCompositeOperation = "lighter";
+    g.lineCap = "round";
+    for (i = 0; i < 70; i++) {
+      var r = m * (0.4 + rnd() * 0.55), a = rnd() * TAU;
+      g.strokeStyle = "rgba(255,226,170," + (0.05 + rnd() * 0.22).toFixed(2) + ")";
+      g.lineWidth = 1 + rnd() * 2.6;
+      g.beginPath();
+      g.arc(m, m, r, a, a + 0.25 + rnd() * 1.3);
+      g.stroke();
+    }
+    var H = 192, h = H / 2, rb = h * 0.58;
+    ball = makeCanvas(H, H);
+    var q = ball.getContext("2d"), halo = q.createRadialGradient(h, h, rb * 0.9, h, h, h);
+    [[0, "rgba(255,246,222,0)"], [0.1, "rgba(255,246,222,0.9)"], [0.34, "rgba(255,190,110,0.3)"], [1, "rgba(255,170,90,0)"]]
+      .forEach(function (s) { halo.addColorStop(s[0], s[1]); });
+    q.fillStyle = halo;
+    q.fillRect(0, 0, H, H);
+    q.fillStyle = "#000";
+    q.beginPath();
+    q.arc(h, h, rb, 0, TAU);
+    q.fill();
+    q.strokeStyle = "rgba(255,249,235,0.96)";
+    q.lineWidth = 2.4;
+    q.beginPath();
+    q.arc(h, h, rb + 0.6, 0, TAU);
+    q.stroke();
+  }
   function makeGlows() {
     core = colors.light
       ? glowSprite(256, [[0, "rgba(255,255,255,0.9)"], [0.16, "rgba(140,120,255,0.5)"], [0.45, "rgba(155,92,255,0.16)"], [1, "rgba(69,227,200,0)"]])
@@ -860,6 +902,12 @@ function createTechGlobe(canvas, scene) {
       : glowSprite(40, [[0, "rgba(180,255,240,0.95)"], [1, "rgba(69,227,200,0)"]]);
   }
   makeGlows();
+  makeHole();
+  // the pointer or the keyboard is on the hole: it burns a little brighter
+  var holeEl = doc.querySelector(".hole"), hot = 0, hotTo = 0;
+  if (holeEl) [["pointerenter", 1], ["focus", 1], ["pointerleave", 0], ["blur", 0]].forEach(function (p) {
+    holeEl.addEventListener(p[0], function () { hotTo = p[1]; if (reduce) { hot = hotTo; draw(performance.now()); } });
+  });
 
   var scene = null;   // sizes and stars for the current canvas size
   var atlas = null;   // all words drawn once, at their largest size, onto one hidden canvas
@@ -917,6 +965,11 @@ function createTechGlobe(canvas, scene) {
         return { a: a, t: parseFloat(a.style.getPropertyValue("--t")), tint: tints[i] };
       }) : []
     };
+    // the link over the hole stands exactly where the hole is drawn
+    var hs = cv.parentElement.style;
+    hs.setProperty("--hx", scene.cx.toFixed(1) + "px");
+    hs.setProperty("--hy", scene.cy.toFixed(1) + "px");
+    hs.setProperty("--hr", scene.R.toFixed(1) + "px");
     var px = wide ? 22 : 20;
     if (px !== atlasPx) buildAtlas(px);
     if (reduce || !raf) draw(performance.now());
@@ -973,8 +1026,26 @@ function createTechGlobe(canvas, scene) {
       ctx.fill();
       ctx.globalAlpha = 1;
     });
+    // the black hole: a dim halo, the far half of the disc, the ball with its ring of light, the near half of the disc over the ball
+    hot += (hotTo - hot) * 0.14;
     var glow = scene.R * (1 + 0.05 * Math.sin(t * 2)) * 1.12;
+    ctx.globalAlpha = 0.62 + 0.3 * hot;
     ctx.drawImage(core, scene.cx - glow / 2, scene.cy - glow / 2, glow, glow);
+    ctx.globalAlpha = 1;
+    var dr = scene.R * 0.4 * (1 + 0.05 * hot), hb = scene.R * 0.2 * (1 + 0.04 * hot);
+    for (var half = 0; half < 2; half++) {
+      if (half) ctx.drawImage(ball, scene.cx - hb, scene.cy - hb, hb * 2, hb * 2);
+      ctx.save();
+      ctx.translate(scene.cx, scene.cy);
+      ctx.rotate(-0.2);
+      ctx.beginPath();
+      ctx.rect(-dr, half ? 0 : -dr, dr * 2, dr);
+      ctx.clip();
+      ctx.scale(1, 0.3);
+      ctx.rotate(reduce ? 0.6 : t * 0.2);
+      ctx.drawImage(disc, -dr, -dr, dr * 2, dr * 2);
+      ctx.restore();
+    }
     // each planet of the header casts a little light of its own colour down
     if (!colors.light) scene.planets.forEach(function (p) {
       var c = curve(p.t, 6), r = p.flash && t - p.flash < 0.9 ? 44 + 40 * (1 - (t - p.flash) / 0.9) : 44;
