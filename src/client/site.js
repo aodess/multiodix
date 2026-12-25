@@ -847,7 +847,7 @@ function createTechGlobe(canvas, scene) {
   // ---- Hero animation ----------------------------------------------------------------------------
   // A black hole with three orbits and a few greetings on them (owner, 23.12.2026: the core with its rings stays, but
   // lower than the header's arc and with far fewer words; 24.12.2026: the core looks like the black hole of the 3D platform
-  // and opens it — the link .hole with its little flag lies over it, and this code keeps the link where the hole is drawn).
+  // and opens it — the link .hole with a few small words under the ball lies over it, and this code keeps the link where the hole is drawn).
   // The words take turns until every language has been shown.
   // A spark carries a word up to one of the planets on the header's arc, and that planet answers with a jump.
   // Runs only while the hero is on screen and the tab is visible; one still frame with reduced motion.
@@ -968,25 +968,29 @@ function createTechGlobe(canvas, scene) {
     holeEl.addEventListener(p[0], function () { hotTo = p[1]; if (reduce) { hot = hotTo; draw(performance.now()); } });
   });
 
-  // On a narrow computer screen the words of the first screen come close to the hole: the flag steps aside, away from them
-  // (--fs, pixels), as far as the screen lets it.
-  var flagEl = holeEl && holeEl.querySelector(".flag");
-  function placeFlag() {
-    if (!flagEl || !scene) return;
-    var hs = cv.parentElement.style;
+  // The small words under the hole ("Enter 3D"). On a narrow computer screen the text of the first screen comes close to the hole:
+  // the words step aside, away from it (--fs, pixels), as far as the screen lets them. `cap` is where they stand on the canvas:
+  // the greetings that drift behind them are dimmed there, so the small words stay easy to read.
+  var capEl = holeEl && holeEl.querySelector(".tap3d"), cap = null;
+  function placeCap() {
+    if (!capEl || !scene) return;
+    var hs = cv.parentElement.style, s = 0;
     hs.setProperty("--fs", "0px");
-    if (!scene.wide) return;
-    var f = flagEl.getBoundingClientRect(), edge = rtl ? Infinity : -Infinity, rg = doc.createRange();
-    doc.querySelectorAll(".hero h1, .hero .sub, .hero .kicker, .hero .ktags li").forEach(function (el) {
-      var rs = [el.getBoundingClientRect()], i;
-      if (el.matches("h1, .sub")) { rg.selectNodeContents(el); rs = rg.getClientRects(); }
-      for (i = 0; i < rs.length; i++) if (rs[i].bottom > f.top - 12 && rs[i].top < f.bottom + 12) edge = rtl ? Math.min(edge, rs[i].left) : Math.max(edge, rs[i].right);
-    });
-    var vw = doc.documentElement.clientWidth;
-    var s = rtl ? Math.min(0, Math.max(edge - 18 - f.right, 14 - f.left)) : Math.max(0, Math.min(edge + 18 - f.left, vw - 14 - f.right));
-    if (s) hs.setProperty("--fs", s.toFixed(1) + "px");
+    var f = capEl.getBoundingClientRect(), box = cv.getBoundingClientRect();
+    if (scene.wide) {
+      var edge = rtl ? Infinity : -Infinity, rg = doc.createRange();
+      doc.querySelectorAll(".hero h1, .hero .sub, .hero .kicker, .hero .ktags li").forEach(function (el) {
+        var rs = [el.getBoundingClientRect()], i;
+        if (el.matches("h1, .sub")) { rg.selectNodeContents(el); rs = rg.getClientRects(); }
+        for (i = 0; i < rs.length; i++) if (rs[i].bottom > f.top - 12 && rs[i].top < f.bottom + 12) edge = rtl ? Math.min(edge, rs[i].left) : Math.max(edge, rs[i].right);
+      });
+      var vw = doc.documentElement.clientWidth;
+      s = rtl ? Math.min(0, Math.max(edge - 18 - f.right, 14 - f.left)) : Math.max(0, Math.min(edge + 18 - f.left, vw - 14 - f.right));
+      if (s) hs.setProperty("--fs", s.toFixed(1) + "px");
+    }
+    cap = { x: f.left + f.width / 2 + s - box.left, y: f.top + f.height / 2 - box.top, w: f.width, h: f.height };
   }
-  if (flagEl && doc.fonts && doc.fonts.ready) doc.fonts.ready.then(placeFlag); // the words are a little wider or narrower in the site's own font
+  if (capEl && doc.fonts && doc.fonts.ready) doc.fonts.ready.then(placeCap); // the words are a little wider or narrower in the site's own font
 
   var scene = null;   // sizes and stars for the current canvas size
   var atlas = null;   // all words drawn once, at their largest size, onto one hidden canvas
@@ -1049,7 +1053,7 @@ function createTechGlobe(canvas, scene) {
     hs.setProperty("--hx", scene.cx.toFixed(1) + "px");
     hs.setProperty("--hy", scene.cy.toFixed(1) + "px");
     hs.setProperty("--hr", scene.R.toFixed(1) + "px");
-    placeFlag();
+    placeCap();
     var px = wide ? 22 : 20;
     if (px !== atlasPx) buildAtlas(px);
     if (reduce || !raf) draw(performance.now());
@@ -1137,6 +1141,16 @@ function createTechGlobe(canvas, scene) {
       ctx.drawImage(disc, -dr, -dr, dr * 2, dr * 2);
       ctx.restore();
     }
+    if (!reduce) { // a ring keeps opening around the ball: it can be pressed
+      var pw = (t * 0.42) % 1;
+      ctx.globalAlpha = (1 - pw) * (1 - pw) * (colors.light ? 0.5 : 0.6);
+      ctx.strokeStyle = colors.fall;
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(scene.cx, scene.cy, scene.R * (0.125 + 0.2 * pw), 0, TAU);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
     // each planet of the header casts a little light of its own colour down
     if (!colors.light) scene.planets.forEach(function (p) {
       var c = curve(p.t, 6), r = p.flash && t - p.flash < 0.9 ? 44 + 40 * (1 - (t - p.flash) / 0.9) : 44;
@@ -1174,6 +1188,7 @@ function createTechGlobe(canvas, scene) {
       var scale = (0.6 + p.depth * 0.36) / dpr, w = p.w.sw * scale, h = p.w.sh * scale;
       var x = Math.min(W - w / 2 - 8, Math.max(w / 2 + 8, p.x));
       ctx.globalAlpha = p.a * (0.36 + p.depth * 0.56);
+      if (cap && Math.abs(x - cap.x) < (cap.w + w) / 2 + 4 && Math.abs(p.y - cap.y) < (cap.h + h) / 2) ctx.globalAlpha *= 0.14; // behind the small words under the hole
       ctx.drawImage(atlas, 0, p.w.sy, p.w.sw, p.w.sh, x - w / 2, p.y - h / 2, w, h);
     });
     ctx.globalAlpha = 1;

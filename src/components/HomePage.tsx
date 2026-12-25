@@ -36,7 +36,7 @@ function Feat({ f, i, t }: { f: { icon: FeatureIconName; title: MessageKey; text
   );
 }
 
-/** The plate that invites into the 3D platform lower on the page (on the first screen the invitation is a little flag over the black hole). */
+/** The plate that invites into the 3D platform lower on the page (on the first screen the invitation is a few small words under the black hole). */
 function Plate3D({ label }: { label: string }) {
   return (
     <span className="p3d">
@@ -62,17 +62,14 @@ export function HomePage({ locale }: { locale: Locale }) {
         <section className="hero">
           {/* Original multilingual sky animation. */}
           <canvas id="sky" aria-hidden="true" />
-          {/* The black hole in the middle of the sky is the door into the 3D platform (owner, 24.12.2026): the hole and the little
-              flag over it are one link (20:03: a flag, not a comet). On a press site.js lets the hole swallow the screen, and the
-              live universe opens over the whole screen, with its sound and texts. Without scripts the link opens the same
-              universe as a page of its own. */}
+          {/* The black hole in the middle of the sky is the door into the 3D platform (owner, 24.12.2026): the hole and the small
+              words under it are one link (25.12: small words with an arrow at the ball — after a plate, a comet and a flag).
+              On a press site.js lets the hole swallow the screen, and the live universe opens over the whole screen, with its
+              sound and texts. Without scripts the link opens the same universe as a page of its own. */}
           <a className="hole" href={`${asset("/cabinet/")}?lang=${locale}#show`} data-cab>
-            <span className="flag">
-              <i className="flag-p" aria-hidden="true" />
-              <span className="flag-b">
-                <span>{t("cab.inv")}</span>
-                <svg className="p3d-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" /></svg>
-              </span>
+            <span className="tap3d">
+              <svg viewBox="0 0 14 9" aria-hidden="true"><path d="M1.5 7.5 7 2l5.5 5.5" /></svg>
+              <span>{t("cab.enter")}</span>
             </span>
           </a>
           <div className="wrap">
