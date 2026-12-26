@@ -325,12 +325,15 @@ export interface TesterSetup {
   /** Extra lines in the site dictionary: what the tester gets, and the note shown while the Play test is pending. */
   gift?: MessageKey;
   wait?: MessageKey;
+  /** Two steps instead of three: the Play test page has the download link itself. The text of step two, how to go on playing, and the browser version. */
+  short?: { step2: MessageKey; next: MessageKey; web: MessageKey; webButton: MessageKey; webUrl: string };
 }
 
 /** Tester pages on this site, by card id; the page lives at /<slug>/testers/ in every language. */
 export const TESTER_PAGES: Record<string, TesterSetup & { slug: string }> = {
   zigzug: { slug: "zigzug", name: "ZigZug", icon: "/img/zigzug.webp", playId: "com.aodess.zigzug", playPending: true, gift: "zz.tstGift", wait: "zz.tstWait" },
-  datinggames: { slug: "dating-games", name: "Dating Games", icon: "/img/dating.webp", playId: "com.aodess.datinggames", group: "https://groups.google.com/g/dating-games-testers" },
+  datinggames: { slug: "dating-games", name: "Dating Games", icon: "/img/dating.webp", playId: "com.aodess.datinggames", group: "https://groups.google.com/g/dating-games-testers/about",
+    short: { step2: "tst.dg2p", next: "tst.dgNext", web: "tst.dgWeb", webButton: "tst.dgWebB", webUrl: "https://datinggames.multiodix.com/?from=testers" } },
 };
 
 /** Tester pages kept by the app's own project; "?lang=" and the visitor's language are added. */

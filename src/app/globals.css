@@ -633,7 +633,8 @@ button.tile.bot{padding:22px 18px 20px}
 /* Tester page: three numbered steps, each with its own link */
 .page-testers .tst-soon{display:inline-block;margin:0 0 8px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,179,71,.35);background:rgba(255,179,71,.08);color:var(--accent)}
 .tst-steps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media (max-width:900px){.tst-steps{grid-template-columns:1fr}}
+.tst-steps.two{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.tst-steps,.tst-steps.two{grid-template-columns:1fr}}
 .tst-steps li{position:relative;display:flex;flex-direction:column}
 .tst-steps li p{flex:1}
 .tst-steps .btn{align-self:flex-start;margin-top:14px}

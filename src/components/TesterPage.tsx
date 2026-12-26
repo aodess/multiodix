@@ -5,7 +5,7 @@ import { asset, SUPPORT_TELEGRAM } from "@/lib/site";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
-/** "Become a tester" for Android: three steps, each a link (Google group, the Play test, the download). */
+/** "Become a tester" for Android: three steps, each a link (Google group, the Play test, the download); two when the app says so (`short`). */
 export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
   const t = getTranslator(locale);
   const s = TESTER_PAGES[id];
@@ -13,9 +13,10 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
   const ready = Boolean(s.group);
   const steps: [MessageKey, MessageKey, MessageKey, string | undefined][] = [
     ["tst.s1h", "tst.s1p", "tst.s1b", s.group],
-    ["tst.s2h", "tst.s2p", "tst.s2b", `https://play.google.com/apps/testing/${s.playId}`],
+    ["tst.s2h", s.short?.step2 ?? "tst.s2p", "tst.s2b", `https://play.google.com/apps/testing/${s.playId}`],
     ["tst.s3h", "tst.s3p", "tst.s3b", `https://play.google.com/store/apps/details?id=${s.playId}`],
   ];
+  if (s.short) steps.pop(); // the test page itself leads to the download
   return (
     <>
       <SiteHeader locale={locale} t={t} path={`/${s.slug}/testers/`} back={{ href: localePath(locale, `/${s.slug}/`), label: s.name }} />
@@ -28,7 +29,7 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
           <p className="lead">{tx(s.playPending && s.wait ? s.wait : "tst.note")}</p>
           {!ready && <p className="tst-soon">{tx("tst.soon")}</p>}
         </div>
-        <ol className="tst-steps">
+        <ol className={`tst-steps${s.short ? " two" : ""}`}>
           {steps.map(([h, p, b, href], i) => (
             <li key={h} className="feat reveal" style={{ ["--d" as string]: `${i * 0.12}s` } as React.CSSProperties}>
               <span className="tst-n" aria-hidden="true">{i + 1}</span>
@@ -42,6 +43,13 @@ export function TesterPage({ locale, id }: { locale: Locale; id: string }) {
             </li>
           ))}
         </ol>
+        {s.short && (
+          <div className="tst-help reveal">
+            <p>{tx(s.short.next)}</p>
+            <p>{tx(s.short.web)}</p>
+            <a className="btn ghost" href={s.short.webUrl}>{tx(s.short.webButton)}</a>
+          </div>
+        )}
         <p className="tst-help reveal">
           {tx("tst.help")}{" "}
           <a className="mail" dir="ltr" href={`https://t.me/${SUPPORT_TELEGRAM}`} target="_blank" rel="noopener">@{SUPPORT_TELEGRAM}</a>
