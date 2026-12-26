@@ -51,7 +51,7 @@ function IconScreen({ app }: { app: AppId }) {
         <span /><span /><span />
         <img src={asset(getApp(app).icon)} alt="" width={96} height={96} />
       </div>
-      {app === "zehoze" ? (
+      {app === "universe" ? null : app === "zehoze" ? (
         /* A document app: lines of a lease being written instead of a voice waveform. */
         <div className="lines">
           <b /><b /><b />

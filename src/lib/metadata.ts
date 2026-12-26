@@ -13,6 +13,7 @@ const TITLE_LINES: Record<string, string> = {
   "/ride/": "ride.tag",
   "/dating-games/": "dating.h1",
   "/zehoze/": "zehoze.tag",
+  "/universe/": "universe.tag",
 };
 
 /** Metadata for a localized page, with links to the same page in every language. */

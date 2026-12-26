@@ -33,6 +33,7 @@
 | CHUYOU Ride | 6840959029 (живое с 16.12.2026) | — | aodess/chuyou-ride |
 | Dating Games | 6848487269 (1.0 на проверке Apple с 18.12.2026, `review: true`) | com.aodess.datinggames (закрытый тест) | aodess/truth-dare-app |
 | ZeHoze | 6849663438 (1.0 на проверке Apple, `review: true`) | com.aodess.zehoze (в Google Play ещё нет) | aodess/depo |
+| Multiodix (вселенная, `/universe/`) | записи в App Store ещё нет | ещё нет | aodess/multiodix-app, aodess/multiodix-universe |
 
 Статус «Production» и ссылки в магазины включаются сами: `scripts/store-status.mjs` перед каждой сборкой
 спрашивает App Store (itunes lookup) и Google Play. Руками ничего переключать не нужно. Флаг `review: true`

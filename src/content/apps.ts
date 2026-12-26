@@ -2,7 +2,7 @@ import type { FeatureIconName } from "@/components/FeatureIcon";
 import type { MessageKey } from "@/lib/i18n";
 import storeStatus from "./store-status.json";
 
-export type AppId = "chuyou" | "worldtalk" | "dzvin" | "ride" | "datinggames" | "zehoze";
+export type AppId = "chuyou" | "worldtalk" | "dzvin" | "ride" | "datinggames" | "zehoze" | "universe";
 
 export interface AppInfo {
   id: AppId;
@@ -196,6 +196,28 @@ export const APPS: AppInfo[] = [
       { label: "Support", href: "https://zehoze.multiodix.com/support" },
     ],
   },
+  {
+    // The Multiodix app: the 3D universe of the site (public/cabinet/) as an app of its own, plus the directory
+    // where anyone connects a site, bot or channel by API (api.multiodix.com). Sources: aodess/multiodix-universe, aodess/multiodix-app.
+    id: "universe",
+    name: "Multiodix",
+    icon: "/img/multiodix-app.webp",
+    chips: ["iPhone", "Android", "Web", "Open API", "3D"],
+    stack: ["TypeScript", "React Native", "Expo", "Expo Router", "three.js", "WebGL", "Cloudflare Workers", "D1", "OpenAPI"],
+    keys: { tag: "universe.tag", desc: "universe.desc", h1: "universe.h1", steps: ["universe.s1", "universe.s2", "universe.s3"] },
+    features: [
+      { icon: "radar", t: "universe.f1t", d: "universe.f1d" },
+      { icon: "bolt", t: "universe.f2t", d: "universe.f2d" },
+      { icon: "code", t: "universe.f3t", d: "universe.f3d" },
+      { icon: "dev", t: "universe.f4t", d: "universe.f4d" },
+    ],
+    links: [
+      { label: "Open the universe", href: "/cabinet/" },
+      { label: "Connect your world", href: "https://api.multiodix.com/" },
+      { label: "Web version", href: "/app/" },
+      { label: "API guide", href: "https://api.multiodix.com/llms.txt" },
+    ],
+  },
 ];
 
 export function appSlug(app: AppInfo): string {
@@ -262,6 +284,7 @@ const GLOW: Record<AppId, string> = {
   ride: "#e2365b88",
   datinggames: "#e0307a88",
   zehoze: "#5262f088",
+  universe: "#ffb64888",
 };
 
 export const PROJECTS: ProjectCard[] = APPS.map((a): ProjectCard => ({
