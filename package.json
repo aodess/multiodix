@@ -9,7 +9,7 @@
     "postbuild": "node scripts/finish-build.mjs && node scripts/search-dates.mjs",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
-    "prebuild": "node scripts/fetch-legal.mjs && node scripts/store-status.mjs"
+    "prebuild": "node scripts/fetch-legal.mjs && node scripts/store-status.mjs && node scripts/universe-youtube.mjs"
   },
   "engines": {
     "node": ">=20"
