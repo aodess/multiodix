@@ -7,6 +7,8 @@ on:
   # (scripts/store-status.mjs) and the current CHUYOU terms. Public repo, so the minutes are free.
   schedule:
     - cron: "23 4 * * *"
+    # every three hours: fresh map of connected worlds and YouTube views (scripts/universe-*.mjs)
+    - cron: "47 */3 * * *"
   workflow_dispatch:
 
 permissions:
