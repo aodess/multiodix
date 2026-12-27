@@ -41,7 +41,7 @@ export function ZigzugTransfer({ language }: { language: TransferLanguage }) {
         <a className="btn" href="zigzug://link">{content.open}</a>
         {published ? (
           <>
-            <p><a href={`https://apps.apple.com/il/app/id${transfer.appStoreId}`}>{content.install}</a></p>
+            <p><a href={`https://apps.apple.com/app/id${transfer.appStoreId}`}>{content.install}</a></p>
             <p>{content.afterInstall}</p>
           </>
         ) : <p>{content.testing}</p>}
