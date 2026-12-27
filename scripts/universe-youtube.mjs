@@ -1,8 +1,8 @@
-// Галактика YouTube во вселенной (/cabinet/): открытые ленты каналов (RSS, без ключа и без входа) -> public/cabinet/yt.json.
+// Галактика YouTube во вселенной (/cabinet/): открытые ленты каналов (RSS, без ключа и без входа) -> public/cabinet/full/yt.json.
 // Запускается при каждой сборке сайта, то есть не реже раза в сутки. Канал не ответил — остаются его прежние ролики.
 // Файл: {t: когда собран, ch: [[id, имя, тема, [[ролик, название, просмотры, дата в секундах, 1 — вертикальный], …]], …]}
 import { readFileSync, writeFileSync } from 'node:fs';
-const OUT = new URL('../public/cabinet/yt.json', import.meta.url);
+const OUT = new URL('../public/cabinet/full/yt.json', import.meta.url);
 const CH = {
   show: 'UCX6OQ3DkcsbYNE6H8uQQuVA UCRijo3ddMTht_IHyNSNXpNQ UC8M5YVWQan_3Elm-URehz9w UCWeg2Pkate69NFdBeuRFTAw UCZf__ehlCEBPop-_sldpBUQ',
   sci: 'UCHnyfMqiRRG1u-2MsSQLbXA UCsXVk37bltHxD1rDPwtNM8Q UCY1kMZp36IQSyNx_9h4mpCg UC6107grRI4m0o2-emgoDnAA UC6nSFpj9HTCZ5t-N3Rm3-HA UCbdSYaPD-lr1kW27UJuk8Pw UC2Ru64PHqW4FxoP0xhQRvJg',

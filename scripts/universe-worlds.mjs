@@ -1,8 +1,8 @@
-// Общая карта вселенной (/cabinet/): снимок справочника подключённых миров -> public/cabinet/worlds.json.
+// Общая карта вселенной (/cabinet/): снимок справочника подключённых миров -> public/cabinet/full/worlds.json.
 // Зритель берёт этот файл с сайта, а из api.multiodix.com только то, что появилось позже (after = next): тысячи зрителей не нагружают базу.
 // Справочник не ответил — остаётся прежний снимок. Убранные и скрытые по жалобам миры уходят из снимка при следующей сборке.
 import { writeFileSync } from 'node:fs';
-const API = process.env.MX_API || 'https://api.multiodix.com', OUT = new URL('../public/cabinet/worlds.json', import.meta.url);
+const API = process.env.MX_API || 'https://api.multiodix.com', OUT = new URL('../public/cabinet/full/worlds.json', import.meta.url);
 try {
   const worlds = [];
   let after = 0;

@@ -46,6 +46,12 @@ export interface AppInfo {
   features?: { icon: FeatureIconName; t: MessageKey; d: MessageKey }[];
 }
 
+/**
+ * false: the site shows the simple ecosystem scheme, the full universe and the web version of the app have no links here
+ * (owner, 27.12.2026). They stay at /cabinet/full/ and /app/. To bring them back: true here and in public/cabinet/index.html.
+ */
+const FULL_UNIVERSE = false;
+
 export const APPS: AppInfo[] = [
   {
     id: "chuyou",
@@ -205,7 +211,7 @@ export const APPS: AppInfo[] = [
     name: "Multiodix",
     icon: "/img/multiodix-app.webp",
     chips: ["iPhone", "Android", "Web", "Open API", "3D"],
-    web: "/app/",
+    web: FULL_UNIVERSE ? "/app/" : undefined,
     stack: ["TypeScript", "React Native", "Expo", "Expo Router", "three.js", "WebGL", "Cloudflare Workers", "D1", "OpenAPI"],
     keys: { tag: "universe.tag", desc: "universe.desc", h1: "universe.h1", steps: ["universe.s1", "universe.s2", "universe.s3"] },
     features: [
@@ -215,9 +221,9 @@ export const APPS: AppInfo[] = [
       { icon: "dev", t: "universe.f4t", d: "universe.f4d" },
     ],
     links: [
-      { label: "Open the universe", href: "/cabinet/" },
+      ...(FULL_UNIVERSE ? [{ label: "Open the universe", href: "/cabinet/" }] : []),
       { label: "Connect your world", href: "https://api.multiodix.com/" },
-      { label: "Web version", href: "/app/" },
+      ...(FULL_UNIVERSE ? [{ label: "Web version", href: "/app/" }] : []),
       { label: "API guide", href: "https://api.multiodix.com/llms.txt" },
     ],
   },
