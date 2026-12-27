@@ -23,6 +23,8 @@ export interface AppInfo {
   playUrl?: string;
   /** Made for iPhone only: the site shows no Google Play badge. */
   iosOnly?: boolean;
+  /** The web version of the app on this site: a button under the store badges opens it right in the browser. */
+  web?: string;
   /** Short platform and technology tags on the home page card. */
   chips: string[];
   /** Full technology stack on the app page. */
@@ -203,6 +205,7 @@ export const APPS: AppInfo[] = [
     name: "Multiodix",
     icon: "/img/multiodix-app.webp",
     chips: ["iPhone", "Android", "Web", "Open API", "3D"],
+    web: "/app/",
     stack: ["TypeScript", "React Native", "Expo", "Expo Router", "three.js", "WebGL", "Cloudflare Workers", "D1", "OpenAPI"],
     keys: { tag: "universe.tag", desc: "universe.desc", h1: "universe.h1", steps: ["universe.s1", "universe.s2", "universe.s3"] },
     features: [

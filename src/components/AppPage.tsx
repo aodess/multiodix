@@ -41,6 +41,7 @@ export function AppPage({ locale, id }: { locale: Locale; id: AppId }) {
             <h1 className="grad">{t(app.keys.h1)}</h1>
             <p className="lead">{t(app.keys.desc)}</p>
             <StoreBadges locale={locale} t={t} appStore={st.storeUrl} googlePlay={st.playUrl} review={app.review} noPlay={app.iosOnly} />
+            {app.web && <a className="btn web-open" href={asset(app.web)} data-dive>{t("btn.web")}</a>}
           </div>
           <AppScreen app={id} />
         </div>

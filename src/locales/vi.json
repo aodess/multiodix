@@ -117,6 +117,7 @@
  "b.mail": "Email tạm thời trong 10 phút để đăng ký tài khoản",
  "b.mail.long": "Tạo email tạm thời trong 10 phút để đăng ký tài khoản mà không bị làm phiền bởi thư rác. Bot cung cấp cho bạn một địa chỉ email chỉ với một chạm, đồng thời các mã xác minh và liên kết sẽ chuyển thẳng vào khung chat Telegram của bạn. Không cần để lộ hộp thư cá nhân, tạo tài khoản phức tạp hay mở các trang web chứa đầy quảng cáo.",
  "btn.gp": "Tải trên Google Play",
+ "btn.web": "Mở trong trình duyệt",
  "b.crypto.long": "Bot riêng tư giao dịch spot trên Binance. Bot tìm điểm vào lệnh theo xu hướng, đặt lệnh cắt lỗ trên sàn cho mỗi giao dịch, báo cáo từng giao dịch và hiển thị mọi thông tin trong Mini App riêng. Chỉ truy cập khi được mời.",
  "demo.note": "Bản demo với dữ liệu mẫu",
  "btn.preview": "Xem trước",

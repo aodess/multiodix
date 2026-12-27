@@ -533,6 +533,7 @@ html[data-a11y-still] *,html[data-a11y-still] *::before,html[data-a11y-still] *:
 /* Store badges */
 .stores{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 .page .stores{margin-top:30px}
+.web-open{margin-top:4px}
 .store{position:relative;display:inline-flex;border-radius:10px;transition:transform .25s,box-shadow .25s}
 .store img{height:44px;width:auto;display:block}
 a.store:hover{transform:translateY(-2px);box-shadow:0 8px 26px #4f6bff40}

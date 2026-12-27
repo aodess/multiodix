@@ -117,6 +117,7 @@
  "b.mail": "Email temporar pentru 10 minute pentru înregistrări",
  "b.mail.long": "Email temporar pentru 10 minute: o adresă de poștă electronică de unică folosință pentru înregistrări fără spam. Botul îți oferă o adresă dintr-o singură atingere, iar codurile de verificare și linkurile sosesc direct în chatul tău de Telegram. Nu trebuie să îți arăți inboxul personal, să creezi un cont sau să deschizi site-uri pline de reclame.",
  "btn.gp": "Descarcă din Google Play",
+ "btn.web": "Deschide în browser",
  "b.crypto.long": "Un bot privat pentru tranzacționare spot pe Binance. Caută intrări în direcția trendului, plasează pe bursă un ordin stop de protecție pentru fiecare tranzacție, anunță fiecare tranzacție și arată totul în Mini App-ul său. Acces doar pe bază de invitație.",
  "demo.note": "Demo cu date de exemplu",
  "btn.preview": "Previzualizare",

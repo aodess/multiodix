@@ -117,6 +117,7 @@
  "b.mail": "Temporary email for 10 minutes for sign-ups",
  "b.mail.long": "Temp mail for 10 minutes: a disposable email address for sign-ups without spam. The bot gives you an address in one tap, and verification codes and links arrive right in your Telegram chat. No need to show your personal inbox, create an account or open websites full of ads.",
  "btn.gp": "Get it on Google Play",
+ "btn.web": "Open in the browser",
  "b.crypto.long": "A private bot for spot trading on Binance. It looks for entries along the trend, puts a protective stop order on the exchange for every trade, reports each trade and shows everything in its Mini App. Access by invitation only.",
  "demo.note": "Demo with sample data",
  "btn.preview": "Preview",

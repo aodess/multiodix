@@ -117,6 +117,7 @@
  "b.mail": "E-mail temporário de 10 minutos para cadastros",
  "b.mail.long": "E-mail temporário de dez minutos para criar cadastros sem spam. O bot fornece um endereço com um toque e os códigos de verificação e links chegam diretamente no seu chat do Telegram. Não é preciso expor sua caixa de entrada pessoal, criar contas ou navegar por sites cheios de anúncios.",
  "btn.gp": "Disponível no Google Play",
+ "btn.web": "Abrir no navegador",
  "b.crypto.long": "Um bot privado de trading spot na Binance. Procura entradas a favor da tendência, coloca uma ordem stop de proteção na corretora para cada operação, avisa sobre cada operação e mostra tudo no seu Mini App. Acesso apenas por convite.",
  "demo.note": "Demonstração com dados de exemplo",
  "btn.preview": "Prévia",

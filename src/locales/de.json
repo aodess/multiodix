@@ -117,6 +117,7 @@
  "b.mail.long": "Temporäre E Mail Adresse für zehn Minuten zur Registrierung ohne Spam. Der Bot erstellt mit einem Tippen eine Adresse und Bestätigungscodes sowie Links kommen direkt im Telegram Chat an. Keine Notwendigkeit, das persönliche Postfach preiszugeben, Konten zu erstellen oder werbeverseuchte Webseiten zu öffnen.",
  "b.xray.long": "Wer manipuliert im Chat? Analysieren Sie WhatsApp- und Telegram-Verläufe online auf Druck, Lügen und toxisches Verhalten. Exportieren Sie den Chat, senden Sie die Datei an den Bot und erhalten Sie einen Bericht mit konkreten Beispielen aus dem Verlauf: Hinweise auf Manipulation, Narzissmus oder eine toxische Beziehung. Dies ist ein Hinweis und keine Diagnose. Kostenlos.",
  "btn.gp": "Jetzt bei Google Play",
+ "btn.web": "Im Browser öffnen",
  "b.crypto.long": "Ein privater Bot für Spot-Handel auf Binance. Er sucht Einstiege mit dem Trend, setzt für jeden Trade eine schützende Stop-Order an der Börse, meldet jeden Trade und zeigt alles in seiner Mini-App. Zugang nur auf Einladung.",
  "demo.note": "Demo mit Beispieldaten",
  "btn.preview": "Vorschau",

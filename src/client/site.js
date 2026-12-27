@@ -268,8 +268,8 @@
   // (an iPhone plays sound only from a press on the page itself). Closed, it stops drawing and playing; opened again, it goes on
   // from where it was. The page stays light: nothing loads before the press.
   (function () {
-    var links = doc.querySelectorAll("[data-cab]");
-    if (!links.length) return;
+    var links = doc.querySelectorAll("[data-cab]"), dives = doc.querySelectorAll("[data-dive]");
+    if (!links.length && !dives.length) return;
     var layer = null, frame = null, on = false, fs = false, from = null;
     function tell(m) { if (frame && frame.contentWindow) frame.contentWindow.postMessage(m, location.origin); }
     function fsEl() { return doc.fullscreenElement || doc.webkitFullscreenElement; }
@@ -339,6 +339,17 @@
       if (from && from.focus) from.focus({ preventScroll: true });
     }
     links.forEach(function (a) { a.addEventListener("click", open); });
+    // A plain link with data-dive (the web version of the Multiodix app, owner 27.12.2026) is entered the same way: the black ball
+    // grows out of the black hole on the app icon (out of the button when the icon is off the screen), then the page opens.
+    dives.forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (stillMotion() || diving || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        e.preventDefault();
+        var ic = doc.querySelector(".app-icon"), r = ic && ic.getBoundingClientRect();
+        dive(r && r.bottom > 0 && r.top < window.innerHeight ? ic : a, function () { location.href = a.href; });
+      });
+    });
+    window.addEventListener("pageshow", function () { if (ball && !on) { ball.style.display = "none"; diving = false; } }); // back from that page
     window.addEventListener("message", function (e) {
       if (frame && e.source === frame.contentWindow && e.origin === location.origin && e.data === "mx:close") close();
     });

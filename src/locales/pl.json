@@ -117,6 +117,7 @@
  "b.mail": "Tymczasowy e-mail na 10 minut do rejestracji",
  "b.mail.long": "Tymczasowa poczta na 10 minut zapewnia jednorazowy adres e-mail do rejestracji bez spamu. Bot nadaje adres jednym dotknięciem, a kody weryfikacyjne i linki trafiają bezpośrednio na czat w Telegram. Nie musisz pokazywać swojej prywatnej skrzynki, zakładać konta ani otwierać stron pełnych reklam.",
  "btn.gp": "Pobierz z Google Play",
+ "btn.web": "Otwórz w przeglądarce",
  "b.crypto.long": "Prywatny bot do handlu spot na Binance. Szuka wejść zgodnie z trendem, dla każdej transakcji stawia na giełdzie ochronne zlecenie stop, informuje o każdej transakcji i pokazuje wszystko w swojej Mini App. Dostęp tylko na zaproszenie.",
  "demo.note": "Demo z przykładowymi danymi",
  "btn.preview": "Podgląd",

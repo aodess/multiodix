@@ -117,6 +117,7 @@
  "b.mail": "Email temporanea di 10 minuti per registrazioni",
  "b.mail.long": "Come usare un indirizzo email temporaneo e usa e getta per iscrizioni rapide senza ricevere spam. Il bot fornisce un indirizzo con un solo tocco, mentre codici di verifica e link di attivazione arrivano direttamente nella chat di Telegram. Non serve mostrare la casella di posta personale, creare account o aprire siti web pieni di pubblicità.",
  "btn.gp": "Disponibile su Google Play",
+ "btn.web": "Apri nel browser",
  "b.crypto.long": "Un bot privato per il trading spot su Binance. Cerca ingressi seguendo il trend, piazza un ordine stop di protezione sull'exchange per ogni operazione, segnala ogni operazione e mostra tutto nella sua Mini App. Accesso solo su invito.",
  "demo.note": "Demo con dati di esempio",
  "btn.preview": "Anteprima",
