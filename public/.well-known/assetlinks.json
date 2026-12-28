@@ -1,0 +1,1 @@
+[{ "relation": ["delegate_permission/common.handle_all_urls"], "target": { "namespace": "android_app", "package_name": "com.aodess.multiodix", "sha256_cert_fingerprints": ["15:C8:3E:E7:55:2F:B9:F4:8D:46:38:17:C8:F4:6D:E3:5C:04:D7:73:A1:8D:50:29:A1:05:EF:7F:0D:25:62:4A"] } }]
