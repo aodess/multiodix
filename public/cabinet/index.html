@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>/* The whole universe lives next door, in full/: the app (?app=1) and links to people's worlds (?w=, ?from=, #g=) go there.
-   To show it to every visitor of the site again, write true here and in FULL_UNIVERSE of src/content/apps.ts (owner, 27.12.2026: hidden on the site for now). */
-var FULL=false;if(FULL||/[?&](app=1|w=|from=)/.test(location.search)||/^#g=/.test(location.hash))location.replace("full/"+location.search+location.hash)</script>
+<script>/* The app (?app=1) opens the creatures' world, mind/ (owner, 28.12.2026: the old universes are cancelled, the new one is built only by creatures and people).
+   The old universe with companies stays next door, in full/, and links to people's worlds (?w=, ?from=, #g=) still go there. To give it back to the app, write true in OLD.
+   To show it to every visitor of the site again, write true in FULL and in FULL_UNIVERSE of src/content/apps.ts (owner, 27.12.2026: hidden on the site for now). */
+var FULL=false,OLD=false,A=/[?&]app=1/.test(location.search);if(A&&!OLD&&!FULL)location.replace("mind/?app=1"+location.hash);else if(FULL||A||/[?&](w=|from=)/.test(location.search)||/^#g=/.test(location.hash))location.replace("full/"+location.search+location.hash)</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Multiodix</title>
