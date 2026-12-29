@@ -3,7 +3,7 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://multiodix.c
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const CONTACT_EMAIL = "support@multiodix.com";
 /** Support manager Avia in Telegram (the company's Telegram account). */
-export const SUPPORT_TELEGRAM = "avia_iii";
+export const SUPPORT_TELEGRAM = "Avia_Odix";
 /** The company's tech news channel ИИИ in Telegram (one channel; Telegram translates the posts into the reader's language). */
 export const NEWS_CHANNEL = "introvertplusai";
 
