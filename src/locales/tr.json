@@ -117,6 +117,7 @@
  "b.mail": "Kayıtlar için 10 dakikalık geçici e-posta",
  "b.mail.long": "10 dakikalık geçici e-posta: spam almadan kayıt olmak için tek kullanımlık adres. Bot tek dokunuşla adres verir; doğrulama kodları ve bağlantılar doğrudan Telegram sohbetinize gelir. Kişisel adresinizi paylaşmanız, hesap açmanız veya reklam dolu sitelere girmeniz gerekmez.",
  "btn.gp": "Google Play'den alın",
+ "btn.apk": "Android için indir",
  "btn.web": "Tarayıcıda aç",
  "b.crypto.long": "Binance'te spot işlem için özel bir bot. Trend yönünde giriş arar, her işlem için borsada koruyucu bir stop emri koyar, her işlemi bildirir ve her şeyi Mini App'inde gösterir. Yalnızca davetle erişim.",
  "demo.note": "Örnek verilerle demo",

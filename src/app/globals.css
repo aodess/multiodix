@@ -537,6 +537,8 @@ html[data-a11y-still] *,html[data-a11y-still] *::before,html[data-a11y-still] *:
 .store{position:relative;display:inline-flex;border-radius:10px;transition:transform .25s,box-shadow .25s}
 .store img{height:44px;width:auto;display:block}
 a.store:hover{transform:translateY(-2px);box-shadow:0 8px 26px #4f6bff40}
+.store.apk{align-items:center;gap:9px;height:44px;padding:0 16px;box-sizing:border-box;background:#000;border:1px solid #a6a6a6;color:#fff;font:600 15px/1 var(--font);text-decoration:none;white-space:nowrap}
+.store.apk svg{color:#3ddc84;flex:none}
 .store.soon img{opacity:.45;filter:grayscale(.6)}
 .store.soon em{position:absolute;top:-9px;inset-inline-end:-6px;font:600 11px/1.4 var(--font);font-style:normal;color:#1d1405;background:var(--amber);border-radius:3px;padding:2px 8px;white-space:nowrap}
 

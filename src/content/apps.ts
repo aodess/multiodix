@@ -21,6 +21,8 @@ export interface AppInfo {
   google?: boolean;
   /** Google Play page; without it the Google Play badge shows "Coming soon". */
   playUrl?: string;
+  /** Page of this site where the Android app is downloaded; shown until the app is in Google Play. */
+  apk?: string;
   /** Made for iPhone only: the site shows no Google Play badge. */
   iosOnly?: boolean;
   /** The web version of the app on this site: a button under the store badges opens it right in the browser. */
@@ -212,6 +214,8 @@ export const APPS: AppInfo[] = [
     icon: "/img/multiodix-app.webp",
     chips: ["iPhone", "Android", "Web", "Open API", "3D"],
     web: FULL_UNIVERSE ? "/app/" : undefined,
+    apk: "/android/",
+    appStoreId: "6852544166",
     stack: ["TypeScript", "React Native", "Expo", "Expo Router", "three.js", "WebGL", "Cloudflare Workers", "D1", "OpenAPI"],
     keys: { tag: "universe.tag", desc: "universe.desc", h1: "universe.h1", steps: ["universe.s1", "universe.s2", "universe.s3"] },
     features: [
@@ -259,6 +263,7 @@ export interface ProjectCard {
   /** Store links known in advance (apps that were published before the automatic check). */
   storeUrl?: string;
   playUrl?: string;
+  apk?: string;
   /** Made for iPhone only: no Google Play badge. */
   iosOnly?: boolean;
   /** App Store Connect app id and Google Play package, checked at build time. */
@@ -306,6 +311,7 @@ export const PROJECTS: ProjectCard[] = APPS.map((a): ProjectCard => ({
   page: a.id,
   storeUrl: a.storeUrl,
   playUrl: a.playUrl,
+  apk: a.apk,
   iosOnly: a.iosOnly,
   appStoreId: a.appStoreId,
   playId: a.playId,
