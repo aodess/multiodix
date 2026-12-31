@@ -216,6 +216,7 @@ export const APPS: AppInfo[] = [
     web: FULL_UNIVERSE ? "/app/" : undefined,
     apk: "/android/",
     appStoreId: "6852544166",
+    review: true,
     stack: ["TypeScript", "React Native", "Expo", "Expo Router", "three.js", "WebGL", "Cloudflare Workers", "D1", "OpenAPI"],
     keys: { tag: "universe.tag", desc: "universe.desc", h1: "universe.h1", steps: ["universe.s1", "universe.s2", "universe.s3"] },
     features: [
