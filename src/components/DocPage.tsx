@@ -5,7 +5,7 @@ import { SiteHeader } from "./SiteHeader";
 import { getTranslator } from "@/lib/i18n";
 
 /** The page the arrow in the header leads to: the app the document belongs to. */
-const APPS: Record<string, string> = { chuyou: "CHUYOU", dzvin: "DZVIN", ride: "CHUYOU Ride", zigzug: "ZigZug" };
+const APPS: Record<string, string> = { chuyou: "CHUYOU", dzvin: "DZVIN", ride: "CHUYOU Ride", zigzug: "ZigZug", universe: "Multiodix" };
 function backOf(file: string) {
   const app = file.split("-")[0];
   return APPS[app] && file !== "zigzug" ? { href: `/${app}/`, label: APPS[app] } : { href: "/", label: "Multiodix" };
